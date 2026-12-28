@@ -1,0 +1,52 @@
+{
+  "LibraryAX": {
+    "code": "original",
+    "control": "LibraryA",
+    "other_library_sha256": "91e0691e2d365a669c1b51745f4c6fcec0b9c4ea0b605f49bedbc201688250cd",
+    "other_pcd_sha256": "313be953a81193bc6481323b3f175daabe15573720c7904319971c59fd5a06cb",
+    "poses_csv_sha256": "269575badf937fe7d14f35d5f308d9c3336b20ebecab49436cc04911fef4c0ef",
+    "same_all_xyz": true,
+    "same_lio_positions_and_optimized_positions": true,
+    "same_pcd_bytes": true
+  },
+  "LibraryKX": {
+    "code": "phase13",
+    "control": "LibraryK",
+    "other_library_sha256": "a9c5c968357e8d322e72b25665029a6e6ca32a6c969a958190ca65b43ece68fc",
+    "other_pcd_sha256": "0c20d60bdd6711a046dbe4b854cc3660d0c5cf9e9bf85114b57f0aa9c045980b",
+    "poses_csv_sha256": "abeabc5ec2ddd4d0b5d4a08e7ee84b3ece26fb86749f08cadd5df65453fdd65f",
+    "same_all_xyz": true,
+    "same_lio_positions_and_optimized_positions": true,
+    "same_pcd_bytes": true
+  },
+  "MidKX": {
+    "code": "phase13",
+    "control": "MidK",
+    "other_library_sha256": "a9c5c968357e8d322e72b25665029a6e6ca32a6c969a958190ca65b43ece68fc",
+    "other_pcd_sha256": "509690dec46f81a48a74157953b8067c1e7ed03a60be59ce2c3863eda3a005d5",
+    "poses_csv_sha256": "5e38103be94eab13c1b61327a09ab9d772a5936d13166ee2b8b63ead010cd797",
+    "same_all_xyz": true,
+    "same_lio_positions_and_optimized_positions": true,
+    "same_pcd_bytes": true
+  },
+  "OfficeA": {
+    "code": "originalx",
+    "control": "OfficeAX",
+    "other_library_sha256": "aeed1e0d475c7f4dea164363136cd4309e6dbbb0f6c65299e2bae9de068fa891",
+    "other_pcd_sha256": "5bcf10c85ac412ec599e78ee052648807ca22fb1b9de989b59628098a8563d46",
+    "poses_csv_sha256": "fa88a6b7e71db520d9b7b7fd14cc66b95a2db7a21a80ea1d7ba252a9bbf263b6",
+    "same_all_xyz": true,
+    "same_lio_positions_and_optimized_positions": true,
+    "same_pcd_bytes": false
+  },
+  "OfficeKX": {
+    "code": "phase13",
+    "control": "OfficeK",
+    "other_library_sha256": "a9c5c968357e8d322e72b25665029a6e6ca32a6c969a958190ca65b43ece68fc",
+    "other_pcd_sha256": "18adfb68bcf6bf50e10062095fb791026828ac8f57bd5c298909eee530b8fa12",
+    "poses_csv_sha256": "90b7e2db1ac67bdd8674260049a8045612624cf723dc9e9190cfd1a88b204b61",
+    "same_all_xyz": true,
+    "same_lio_positions_and_optimized_positions": true,
+    "same_pcd_bytes": false
+  }
+}

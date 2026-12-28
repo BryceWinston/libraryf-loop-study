@@ -1,0 +1,2 @@
+tag,code,config,bag,points,keyframes,path_m,pose_z_range_m,loop_edges,retained,warnings_or_errors,accepted,attempted,max_gap_sec,functional_pass,unchanged_map,map_elapsed_sec,loc_elapsed_sec,peak_rss_kib
+LibraryK,phase13,test_denser_m20.yaml,library,1677276,719,1405.3761,7.54109,32,12,191,5228,5228,0.40843,True,True,606.6678,616.8198,828620

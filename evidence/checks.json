@@ -1,0 +1,288 @@
+{
+  "LibraryAX": {
+    "map": {
+      "all_sensor_messages": true,
+      "bag_sha256": "2d94aebf7d43c017c54a88d80d1420b68a8a0a9e542e912e8ef21fccfe9834a0",
+      "cfg_sha256": "dcf9cf4fa30258975c24b25ddb640a80d8174206bf876138f80ada719648713c",
+      "cpu_s": 243.4482,
+      "diagnostic_lines": 191,
+      "elapsed_wall_s": 254.8579,
+      "global.pcd": {
+        "bytes": 17492723,
+        "sha256": "313be953a81193bc6481323b3f175daabe15573720c7904319971c59fd5a06cb"
+      },
+      "height_span_m": 5.001086139003135,
+      "input_seen": {
+        "/IMU": 213167,
+        "/LIDAR/POINTS": 11098
+      },
+      "keyframes": 718,
+      "lib_sha256": "aeed1e0d475c7f4dea164363136cd4309e6dbbb0f6c65299e2bae9de068fa891",
+      "loops_at_last": 51,
+      "outliers_at_last": [
+        17,
+        51
+      ],
+      "path_length_m": 1396.586699847891,
+      "peak_rss_KiB": 593484,
+      "places.bin": {
+        "bytes": 3486636,
+        "sha256": "061483eb47151044621311b0a43a1b7f57414589689ec92692ab120c76f7f6a1"
+      },
+      "points": 1192803,
+      "points_sha256": "d9e818bf618094e75c50dbabc878b4f2b9310dd6663a76eea3767c6e27c3172e",
+      "views_sha256": "9af4488934559c705ca7c7f48474446231ddd7764905e6154938f13f6b3e1cc4"
+    },
+    "tracking": {
+      "attempted": 5222,
+      "cpu_s": 281.9621,
+      "elapsed_wall_s": 279.1743,
+      "full_input": true,
+      "max_gap_s": 0.40831851959228516,
+      "median_confidence": 2.854125,
+      "negative_deltas": 0,
+      "peak_rss_KiB": 347404,
+      "same_recording_replay": true,
+      "tracking_gate": true,
+      "unchanged_map": true,
+      "valid": 5222
+    }
+  },
+  "LibraryKX": {
+    "map": {
+      "all_sensor_messages": true,
+      "bag_sha256": "2d94aebf7d43c017c54a88d80d1420b68a8a0a9e542e912e8ef21fccfe9834a0",
+      "cfg_sha256": "1432c451519486ea800e4c9d9285f2759e1c54ed162a55fd2043c0a534456637",
+      "cpu_s": 528.6518,
+      "diagnostic_lines": 191,
+      "elapsed_wall_s": 542.3352,
+      "global.pcd": {
+        "bytes": 24748726,
+        "sha256": "0c20d60bdd6711a046dbe4b854cc3660d0c5cf9e9bf85114b57f0aa9c045980b"
+      },
+      "height_span_m": 7.541087113805795,
+      "input_seen": {
+        "/IMU": 213167,
+        "/LIDAR/POINTS": 11098
+      },
+      "keyframes": 719,
+      "lib_sha256": "73ff4bb065c5cd3d80dc4cac004866e561b59d75d7fa701c09cd2395c749af98",
+      "loops_at_last": 32,
+      "outliers_at_last": [
+        20,
+        32
+      ],
+      "path_length_m": 1405.3761446728681,
+      "peak_rss_KiB": 835484,
+      "places.bin": {
+        "bytes": 3491492,
+        "sha256": "4d2f180ab655ab4586b6f5762e9a9777115b8c8f8e133451f3901e4afdefacc3"
+      },
+      "points": 1677276,
+      "points_sha256": "89ab5388bb576d5cf52df53da0f40102dc219bf30723f59297c438c0f844eba4",
+      "views_sha256": "604880507eca694ce9243a72f8aa1af8f9bbe66a20a8b2b60e707d1319f165c4"
+    },
+    "tracking": {
+      "attempted": 5228,
+      "cpu_s": 627.6374,
+      "elapsed_wall_s": 633.7837,
+      "full_input": true,
+      "max_gap_s": 0.4084296226501465,
+      "median_confidence": 2.924465,
+      "negative_deltas": 0,
+      "peak_rss_KiB": 430428,
+      "same_recording_replay": true,
+      "tracking_gate": true,
+      "unchanged_map": true,
+      "valid": 5228
+    }
+  },
+  "MidA": {
+    "map": {
+      "all_sensor_messages": true,
+      "bag_sha256": "ded5023226679368666c5fb51c0bcbea5de0d451ad5317b9794e2dcc69e62097",
+      "cfg_sha256": "36b9939af930d9c0a4ba02620263b6470f900230146733d24a5c0e6b3bc726c9",
+      "cpu_s": 17.6697,
+      "diagnostic_lines": 0,
+      "elapsed_wall_s": 18.0771,
+      "global.pcd": {
+        "bytes": 3744894,
+        "sha256": "509690dec46f81a48a74157953b8067c1e7ed03a60be59ce2c3863eda3a005d5"
+      },
+      "height_span_m": 26.694097055040814,
+      "input_seen": {
+        "/livox/imu": 19302,
+        "/livox/lidar": 965
+      },
+      "keyframes": 139,
+      "lib_sha256": "91e0691e2d365a669c1b51745f4c6fcec0b9c4ea0b605f49bedbc201688250cd",
+      "loops_at_last": null,
+      "outliers_at_last": null,
+      "path_length_m": 136.06593826137933,
+      "peak_rss_KiB": 174852,
+      "places.bin": {
+        "bytes": 675012,
+        "sha256": "b89f9587fe9a6f508bdec60e8b792cf065bd83800587cb0bec7cba287ad71a4f"
+      },
+      "points": 255797,
+      "points_sha256": "7b12a1004f20d330ee75c4960ac6b78cda4f120a944b35723aca28992ca79306"
+    },
+    "tracking": {
+      "attempted": 479,
+      "cpu_s": 25.103,
+      "elapsed_wall_s": 25.043,
+      "full_input": true,
+      "max_gap_s": 0.301830530166626,
+      "median_confidence": 2.84196,
+      "negative_deltas": 0,
+      "peak_rss_KiB": 152832,
+      "same_recording_replay": true,
+      "tracking_gate": true,
+      "unchanged_map": true,
+      "valid": 479
+    }
+  },
+  "MidKX": {
+    "map": {
+      "all_sensor_messages": true,
+      "bag_sha256": "ded5023226679368666c5fb51c0bcbea5de0d451ad5317b9794e2dcc69e62097",
+      "cfg_sha256": "36b9939af930d9c0a4ba02620263b6470f900230146733d24a5c0e6b3bc726c9",
+      "cpu_s": 16.3577,
+      "diagnostic_lines": 0,
+      "elapsed_wall_s": 16.8772,
+      "global.pcd": {
+        "bytes": 3744894,
+        "sha256": "509690dec46f81a48a74157953b8067c1e7ed03a60be59ce2c3863eda3a005d5"
+      },
+      "height_span_m": 26.694097055040814,
+      "input_seen": {
+        "/livox/imu": 19302,
+        "/livox/lidar": 965
+      },
+      "keyframes": 139,
+      "lib_sha256": "73ff4bb065c5cd3d80dc4cac004866e561b59d75d7fa701c09cd2395c749af98",
+      "loops_at_last": null,
+      "outliers_at_last": null,
+      "path_length_m": 136.06593826137933,
+      "peak_rss_KiB": 173636,
+      "places.bin": {
+        "bytes": 675012,
+        "sha256": "b89f9587fe9a6f508bdec60e8b792cf065bd83800587cb0bec7cba287ad71a4f"
+      },
+      "points": 255797,
+      "points_sha256": "7b12a1004f20d330ee75c4960ac6b78cda4f120a944b35723aca28992ca79306",
+      "views_sha256": "bbd0b3ab5843709907440cd8fd8d475b89635fc8bab07890ca5b57993edfc665"
+    },
+    "tracking": {
+      "attempted": 479,
+      "cpu_s": 21.5383,
+      "elapsed_wall_s": 20.6059,
+      "full_input": true,
+      "max_gap_s": 0.301830530166626,
+      "median_confidence": 2.84239,
+      "negative_deltas": 0,
+      "peak_rss_KiB": 153568,
+      "same_recording_replay": true,
+      "tracking_gate": true,
+      "unchanged_map": true,
+      "valid": 479
+    }
+  },
+  "OfficeA": {
+    "map": {
+      "all_sensor_messages": true,
+      "bag_sha256": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+      "cfg_sha256": "dcf9cf4fa30258975c24b25ddb640a80d8174206bf876138f80ada719648713c",
+      "cpu_s": 19.7788,
+      "diagnostic_lines": 53,
+      "elapsed_wall_s": 20.5941,
+      "global.pcd": {
+        "bytes": 1514505,
+        "sha256": "6c6578e05a2633e5104e24c26eef9e7e5d909d4da09f3e2ca42ee907f27604e5"
+      },
+      "height_span_m": 0.3410878353841572,
+      "input_seen": {
+        "/IMU": 8301,
+        "/LIDAR/POINTS": 452
+      },
+      "keyframes": 39,
+      "lib_sha256": "91e0691e2d365a669c1b51745f4c6fcec0b9c4ea0b605f49bedbc201688250cd",
+      "loops_at_last": 1,
+      "outliers_at_last": [
+        0,
+        1
+      ],
+      "path_length_m": 35.18136344932861,
+      "peak_rss_KiB": 146496,
+      "places.bin": {
+        "bytes": 189412,
+        "sha256": "336d9472808e96ed667b28b13115d0e005ac53b42d348f9f134b2cc4427ae0c6"
+      },
+      "points": 71776,
+      "points_sha256": "6f81e06c670498638d64cc2c10fe1a1c5ae880bd261a6c0967f2f4eaf9a3e61c"
+    },
+    "tracking": {
+      "attempted": 210,
+      "cpu_s": 19.7469,
+      "elapsed_wall_s": 19.7011,
+      "full_input": true,
+      "max_gap_s": 0.3032209873199463,
+      "median_confidence": 2.98849,
+      "negative_deltas": 0,
+      "peak_rss_KiB": 142496,
+      "same_recording_replay": true,
+      "tracking_gate": true,
+      "unchanged_map": true,
+      "valid": 210
+    }
+  },
+  "OfficeKX": {
+    "map": {
+      "all_sensor_messages": true,
+      "bag_sha256": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+      "cfg_sha256": "1432c451519486ea800e4c9d9285f2759e1c54ed162a55fd2043c0a534456637",
+      "cpu_s": 25.4551,
+      "diagnostic_lines": 53,
+      "elapsed_wall_s": 26.2973,
+      "global.pcd": {
+        "bytes": 1876862,
+        "sha256": "38e43b494a015b9396c442755904774a38f49d934cd3d260eecd3a722bd7d714"
+      },
+      "height_span_m": 0.2819401606555832,
+      "input_seen": {
+        "/IMU": 8301,
+        "/LIDAR/POINTS": 452
+      },
+      "keyframes": 39,
+      "lib_sha256": "73ff4bb065c5cd3d80dc4cac004866e561b59d75d7fa701c09cd2395c749af98",
+      "loops_at_last": 2,
+      "outliers_at_last": [
+        1,
+        2
+      ],
+      "path_length_m": 35.339669909845064,
+      "peak_rss_KiB": 181240,
+      "places.bin": {
+        "bytes": 189412,
+        "sha256": "07c1446ac9351aee10cd37a4458346b23f85303e2163fb65867c9e845621ebe8"
+      },
+      "points": 84954,
+      "points_sha256": "228485f408adaa2563f4257c21c48a885d93d285dd0d4947887ea98986fb0382",
+      "views_sha256": "3fd965514c23df12abf9ca0e2ebc86d050a004c01ef4aee60ddd78c2aaddc59b"
+    },
+    "tracking": {
+      "attempted": 210,
+      "cpu_s": 25.5084,
+      "elapsed_wall_s": 25.4978,
+      "full_input": true,
+      "max_gap_s": 0.3032209873199463,
+      "median_confidence": 2.911495,
+      "negative_deltas": 0,
+      "peak_rss_KiB": 147484,
+      "same_recording_replay": true,
+      "tracking_gate": true,
+      "unchanged_map": true,
+      "valid": 210
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "building3": {
+    "bytes": 394657792,
+    "counts": {
+      "/livox/imu": 19302,
+      "/livox/lidar": 965
+    },
+    "input": "building3_0.db3",
+    "sha256": "ded5023226679368666c5fb51c0bcbea5de0d451ad5317b9794e2dcc69e62097"
+  },
+  "library": {
+    "bytes": 12143210496,
+    "counts": {
+      "/IMU": 213167,
+      "/LIDAR/POINTS": 11098,
+      "/tf": 11098
+    },
+    "input": "libraryf_0.db3",
+    "sha256": "2d94aebf7d43c017c54a88d80d1420b68a8a0a9e542e912e8ef21fccfe9834a0"
+  },
+  "office": {
+    "bytes": 1150758912,
+    "counts": {
+      "/IMU": 8301,
+      "/LIDAR/POINTS": 452
+    },
+    "input": "lidar_data_bag_0.db3",
+    "sha256": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb"
+  }
+}

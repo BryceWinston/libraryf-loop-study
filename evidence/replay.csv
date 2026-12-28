@@ -1,0 +1,7 @@
+tag,code,config,bag,points,keyframes,path_m,pose_z_range_m,loop_edges,retained,warnings_or_errors,accepted,attempted,max_gap_sec,functional_pass,unchanged_map,map_elapsed_sec,loc_elapsed_sec,peak_rss_kib
+LibraryAX,originalx,reference_m20.yaml,library,1192803,718,1396.5867,5.00109,51,34,191,5222,5222,0.408319,True,True,254.8579,279.1743,593484
+LibraryKX,phase12x,test_denser_m20.yaml,library,1677276,719,1405.3761,7.54109,32,12,191,5228,5228,0.40843,True,True,542.3352,633.7837,835484
+OfficeA,original,reference_m20.yaml,office,71776,39,35.1814,0.34109,1,1,53,210,210,0.303221,True,True,20.5941,19.7011,146496
+OfficeKX,phase12x,test_denser_m20.yaml,office,84954,39,35.3397,0.28194,2,1,53,210,210,0.303221,True,True,26.2973,25.4978,181240
+MidA,original,headless_mid360.yaml,building3,255797,139,136.0659,26.6941,0,0,0,479,479,0.301831,True,True,18.0771,25.043,174852
+MidKX,phase12x,headless_mid360.yaml,building3,255797,139,136.0659,26.6941,0,0,0,479,479,0.301831,True,True,16.8772,20.6059,173636
