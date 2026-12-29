@@ -1,0 +1,29 @@
+{
+  "grass2": {
+    "bytes": 790945792,
+    "counts": {
+      "/livox/imu": 38672,
+      "/livox/lidar": 1934
+    },
+    "input": "grass2_0.db3",
+    "sha256": "7efc33842b4cf74137c7ef3957b63da6a18f303f5d882197e157aabeb0bb10e3"
+  },
+  "building2": {
+    "bytes": 691105792,
+    "counts": {
+      "/livox/imu": 33804,
+      "/livox/lidar": 1690
+    },
+    "input": "building2_0.db3",
+    "sha256": "e4c8e427fc20d181dca70dcb493d67fdaa57153c71b5360a3758efafb1616707"
+  },
+  "building1": {
+    "bytes": 3664396288,
+    "counts": {
+      "/livox/imu": 179212,
+      "/livox/lidar": 8961
+    },
+    "input": "building1_0.db3",
+    "sha256": "e5cd59bc2f26342342cd4cb714cfdada411c955087b2f303a8432f536afdf939"
+  }
+}

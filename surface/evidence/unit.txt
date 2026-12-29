@@ -1,0 +1,16 @@
+heading=13.0000 case=0 applied=1 support=328 repeats=82 rms_deg=1.9799 -> 0.2390 PASS
+heading=13.0000 case=1 applied=0 support=164 repeats=0 PASS
+heading=13.0000 case=2 applied=0 support=328 repeats=0 PASS
+heading=13.0000 case=3 applied=0 support=328 repeats=82 PASS
+heading=13.0000 case=4 applied=0 support=0 repeats=0 PASS
+heading=44.0000 case=0 applied=1 support=328 repeats=82 rms_deg=1.9799 -> 0.2390 PASS
+heading=44.0000 case=1 applied=0 support=164 repeats=0 PASS
+heading=44.0000 case=2 applied=0 support=328 repeats=0 PASS
+heading=44.0000 case=3 applied=0 support=328 repeats=82 PASS
+heading=44.0000 case=4 applied=0 support=0 repeats=0 PASS
+heading=-63.0000 case=0 applied=1 support=328 repeats=82 rms_deg=1.9799 -> 0.2390 PASS
+heading=-63.0000 case=1 applied=0 support=164 repeats=0 PASS
+heading=-63.0000 case=2 applied=0 support=328 repeats=0 PASS
+heading=-63.0000 case=3 applied=0 support=328 repeats=82 PASS
+heading=-63.0000 case=4 applied=0 support=0 repeats=0 PASS
+short sequence skipped PASS
