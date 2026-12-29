@@ -1,0 +1,17 @@
+{
+  "places.bin": {
+    "offline": "c56fb74c5efd2b0f78cd16d4acccf01733bb840fe88cdd81e463258f846dc3ac",
+    "online": "c56fb74c5efd2b0f78cd16d4acccf01733bb840fe88cdd81e463258f846dc3ac",
+    "identical": true
+  },
+  "global.pcd": {
+    "offline": "f444bf6c138ce1d421a2349a9d692a3a6a5d1eae7e45213f402321507d1859d0",
+    "online": "f444bf6c138ce1d421a2349a9d692a3a6a5d1eae7e45213f402321507d1859d0",
+    "identical": true
+  },
+  "views.xyzbin": {
+    "offline": "26111a56a29e43f8b14ca4078aa77fdd217acfb65e1cb2323c49818b69112b11",
+    "online": "26111a56a29e43f8b14ca4078aa77fdd217acfb65e1cb2323c49818b69112b11",
+    "identical": true
+  }
+}

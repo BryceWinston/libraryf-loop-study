@@ -1,0 +1,17 @@
+{
+  "records": 719,
+  "equal_features": true,
+  "pose_components_different": 5033,
+  "places_identical": false,
+  "map_identical": false,
+  "shift_m": {
+    "median": 1.987763447338036,
+    "p95": 10.69271864500123,
+    "maximum": 22.861428463267554
+  },
+  "rotation_deg": {
+    "median": 1.014631846520384,
+    "p95": 7.919915043688124,
+    "maximum": 15.103016075026162
+  }
+}

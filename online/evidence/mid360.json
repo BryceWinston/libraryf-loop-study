@@ -1,0 +1,310 @@
+{
+  "building3": {
+    "bag": "building3",
+    "input_sha256": "ded5023226679368666c5fb51c0bcbea5de0d451ad5317b9794e2dcc69e62097",
+    "online_config": "97385ca07a6242afb4cad730452735e461e6777d20f42bf7c2953e1f956d1ff4",
+    "offline_config": "36b9939af930d9c0a4ba02620263b6470f900230146733d24a5c0e6b3bc726c9",
+    "reference": {
+      "offline": {
+        "global.pcd": "509690dec46f81a48a74157953b8067c1e7ed03a60be59ce2c3863eda3a005d5",
+        "places.bin": "b89f9587fe9a6f508bdec60e8b792cf065bd83800587cb0bec7cba287ad71a4f"
+      },
+      "online": {
+        "global.pcd": "509690dec46f81a48a74157953b8067c1e7ed03a60be59ce2c3863eda3a005d5",
+        "places.bin": "b89f9587fe9a6f508bdec60e8b792cf065bd83800587cb0bec7cba287ad71a4f"
+      },
+      "comparison": {
+        "records": 139,
+        "equal_features": true,
+        "pose_components_different": 0,
+        "places_identical": true,
+        "map_identical": true,
+        "shift_m": {
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "rotation_deg": {
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      }
+    },
+    "candidate": {
+      "offline": {
+        "global.pcd": "509690dec46f81a48a74157953b8067c1e7ed03a60be59ce2c3863eda3a005d5",
+        "places.bin": "b89f9587fe9a6f508bdec60e8b792cf065bd83800587cb0bec7cba287ad71a4f"
+      },
+      "online": {
+        "global.pcd": "509690dec46f81a48a74157953b8067c1e7ed03a60be59ce2c3863eda3a005d5",
+        "places.bin": "b89f9587fe9a6f508bdec60e8b792cf065bd83800587cb0bec7cba287ad71a4f"
+      },
+      "comparison": {
+        "records": 139,
+        "equal_features": true,
+        "pose_components_different": 0,
+        "places_identical": true,
+        "map_identical": true,
+        "shift_m": {
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "rotation_deg": {
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      }
+    },
+    "between_online": {
+      "records": 139,
+      "equal_features": true,
+      "pose_components_different": 0,
+      "places_identical": true,
+      "map_identical": true,
+      "shift_m": {
+        "median": 0.0,
+        "p95": 0.0,
+        "maximum": 0.0
+      },
+      "rotation_deg": {
+        "median": 0.0,
+        "p95": 0.0,
+        "maximum": 0.0
+      }
+    }
+  },
+  "building2": {
+    "bag": "building2",
+    "input_sha256": "e4c8e427fc20d181dca70dcb493d67fdaa57153c71b5360a3758efafb1616707",
+    "online_config": "97385ca07a6242afb4cad730452735e461e6777d20f42bf7c2953e1f956d1ff4",
+    "offline_config": "36b9939af930d9c0a4ba02620263b6470f900230146733d24a5c0e6b3bc726c9",
+    "reference": {
+      "offline": {
+        "global.pcd": "bdad44fd590c9bae6e0c22f9b10f629bb80490a6be962f58681ca8d498caef19",
+        "places.bin": "4bbee9e9cfe9bff87b9b03b3aeb4cb0811406501b32ac3e2a79b162bb48a4d45"
+      },
+      "online": {
+        "global.pcd": "0c81bf7ea4c1fac3aa2b4d7baf1e00ed45caddf3c3597fa72970bf3f52076823",
+        "places.bin": "25d0f1e866420248df847b0030fe2765dd53777cb338c26a3a2f8235119eb0cc"
+      },
+      "comparison": {
+        "records": 258,
+        "equal_features": true,
+        "pose_components_different": 1806,
+        "places_identical": false,
+        "map_identical": false,
+        "shift_m": {
+          "median": 1.370783108538428,
+          "p95": 2.4856363239741723,
+          "maximum": 2.81553065624348
+        },
+        "rotation_deg": {
+          "median": 7.795668500482384,
+          "p95": 8.618797023938496,
+          "maximum": 8.887766312241412
+        }
+      }
+    },
+    "candidate": {
+      "offline": {
+        "global.pcd": "0e76d747716b3cc7122ecb5bd00f02dc58e5711e99574bc90ce058ef62a7e9e3",
+        "places.bin": "8a80e98f202f7ed5b4a1b62e4aee0fd1cd06e6eef95d9bcab0eb66ca1d3296c9"
+      },
+      "online": {
+        "global.pcd": "0e76d747716b3cc7122ecb5bd00f02dc58e5711e99574bc90ce058ef62a7e9e3",
+        "places.bin": "8a80e98f202f7ed5b4a1b62e4aee0fd1cd06e6eef95d9bcab0eb66ca1d3296c9"
+      },
+      "comparison": {
+        "records": 258,
+        "equal_features": true,
+        "pose_components_different": 0,
+        "places_identical": true,
+        "map_identical": true,
+        "shift_m": {
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "rotation_deg": {
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      }
+    },
+    "between_online": {
+      "records": 258,
+      "equal_features": true,
+      "pose_components_different": 1806,
+      "places_identical": false,
+      "map_identical": false,
+      "shift_m": {
+        "median": 3.8924668023953695,
+        "p95": 9.050584028771004,
+        "maximum": 9.144022669875659
+      },
+      "rotation_deg": {
+        "median": 8.149544377638064,
+        "p95": 12.877820234906629,
+        "maximum": 14.005343925643896
+      }
+    }
+  },
+  "grass2": {
+    "bag": "grass2",
+    "input_sha256": "7efc33842b4cf74137c7ef3957b63da6a18f303f5d882197e157aabeb0bb10e3",
+    "online_config": "97385ca07a6242afb4cad730452735e461e6777d20f42bf7c2953e1f956d1ff4",
+    "offline_config": "36b9939af930d9c0a4ba02620263b6470f900230146733d24a5c0e6b3bc726c9",
+    "reference": {
+      "offline": {
+        "global.pcd": "bc155cb626b8a516b4d2ff0c46cc5c8ecef7362e13c7f28db3f77aabd8e8a1df",
+        "places.bin": "d869cf2165465e4d64faf25b6bc8230ff5321e3e8185881c76c3deeb282c825e"
+      },
+      "online": {
+        "global.pcd": "43b03b5cd25420a52f8079a9960ca23728c7c58ace83c860acb6023380bd641a",
+        "places.bin": "93a1bf60cbb261389ec5ccca4546cfe9df6314f3a27f008f997752f1dcde0298"
+      },
+      "comparison": {
+        "records": 247,
+        "equal_features": true,
+        "pose_components_different": 1729,
+        "places_identical": false,
+        "map_identical": false,
+        "shift_m": {
+          "median": 2.919592661445415e-06,
+          "p95": 3.88174955301697e-06,
+          "maximum": 4.088427693067968e-06
+        },
+        "rotation_deg": {
+          "median": 6.779348448778989e-06,
+          "p95": 8.932079098690785e-06,
+          "maximum": 1.1639245753993334e-05
+        }
+      }
+    },
+    "candidate": {
+      "offline": {
+        "global.pcd": "3c0f0c4b1e997c9fceddb58f44d75f6941c5fb81642e3192880caf51a200b211",
+        "places.bin": "66424ea8ad62c0198e77fedc4a2993b98aaefba148b1e633571f18012fa705fb"
+      },
+      "online": {
+        "global.pcd": "3c0f0c4b1e997c9fceddb58f44d75f6941c5fb81642e3192880caf51a200b211",
+        "places.bin": "66424ea8ad62c0198e77fedc4a2993b98aaefba148b1e633571f18012fa705fb"
+      },
+      "comparison": {
+        "records": 247,
+        "equal_features": true,
+        "pose_components_different": 0,
+        "places_identical": true,
+        "map_identical": true,
+        "shift_m": {
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "rotation_deg": {
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      }
+    },
+    "between_online": {
+      "records": 247,
+      "equal_features": true,
+      "pose_components_different": 1729,
+      "places_identical": false,
+      "map_identical": false,
+      "shift_m": {
+        "median": 0.09534072053012829,
+        "p95": 0.1385776143768393,
+        "maximum": 0.3632185917685621
+      },
+      "rotation_deg": {
+        "median": 0.3775374599689158,
+        "p95": 1.300015006363731,
+        "maximum": 1.3587336254302709
+      }
+    }
+  },
+  "building1": {
+    "bag": "building1",
+    "input_sha256": "e5cd59bc2f26342342cd4cb714cfdada411c955087b2f303a8432f536afdf939",
+    "online_config": "97385ca07a6242afb4cad730452735e461e6777d20f42bf7c2953e1f956d1ff4",
+    "offline_config": "36b9939af930d9c0a4ba02620263b6470f900230146733d24a5c0e6b3bc726c9",
+    "reference": {
+      "offline": {
+        "global.pcd": "ae549d3ff684746c193aad3187ad9a6f1eb970d33de6df5f36c3ecc5263f1005",
+        "places.bin": "a31f8178c4eb0344ba3a754bfaab6c73144f3e60d28c57f3a409c767e80d8418"
+      },
+      "online": {
+        "global.pcd": "709b34c0beea24cd604b09ae780bd99a3ca57ee7f715ae95a266fee87533263b",
+        "places.bin": "1b52e91bd8a0e292f821ee2cdfec80d5d08030d03fd581b985ce6edb244b3e7d"
+      },
+      "comparison": {
+        "records": 1238,
+        "equal_features": true,
+        "pose_components_different": 8666,
+        "places_identical": false,
+        "map_identical": false,
+        "shift_m": {
+          "median": 0.6780310440473065,
+          "p95": 5.639146854493306,
+          "maximum": 12.489585215726251
+        },
+        "rotation_deg": {
+          "median": 1.6429226552972342,
+          "p95": 6.25901206807761,
+          "maximum": 6.25901206807764
+        }
+      }
+    },
+    "candidate": {
+      "offline": {
+        "global.pcd": "ccca2e2fac587a0e89969dbcd9322cca07dae3666f46ee3264e6fd381d3c4193",
+        "places.bin": "1d533b75af3518c81bca3f5e80203b716ee89a486430303a68e3ca7423345caa"
+      },
+      "online": {
+        "global.pcd": "ccca2e2fac587a0e89969dbcd9322cca07dae3666f46ee3264e6fd381d3c4193",
+        "places.bin": "1d533b75af3518c81bca3f5e80203b716ee89a486430303a68e3ca7423345caa"
+      },
+      "comparison": {
+        "records": 1238,
+        "equal_features": true,
+        "pose_components_different": 0,
+        "places_identical": true,
+        "map_identical": true,
+        "shift_m": {
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        },
+        "rotation_deg": {
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      }
+    },
+    "between_online": {
+      "records": 1238,
+      "equal_features": true,
+      "pose_components_different": 8666,
+      "places_identical": false,
+      "map_identical": false,
+      "shift_m": {
+        "median": 6.952821400664083,
+        "p95": 22.73269681868751,
+        "maximum": 24.582900076952296
+      },
+      "rotation_deg": {
+        "median": 16.824484726141904,
+        "p95": 18.414670056585738,
+        "maximum": 18.89197455447694
+      }
+    }
+  }
+}
