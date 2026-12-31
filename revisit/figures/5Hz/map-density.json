@@ -1,0 +1,83 @@
+[
+ {
+  "label": "Upstream",
+  "source": "LBStock5",
+  "cloud": {
+   "cell_m": 0.41,
+   "saturation_count": 16,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 1293073,
+   "density_sha256": "7a413ff3cb0a60a0ec0ff3cc64403ada51c3f03f41fabf38e163102f5e1c5226"
+  },
+  "crop": {
+   "cell_m": 0.16,
+   "saturation_count": 10,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 152388,
+   "density_sha256": "42e3aaabd68e475cb13845c371be2556bf1402cb6acb29d09e60a0a86ce9c473"
+  },
+  "keyframes": 792,
+  "map": "a1c79d9c20b7a3b4d01126c0ea9c3a1293754339f9a04d121b73587f86f68c29",
+  "views": "79d70b6fc88bc5c3b0befc3ff4da79ba836a4a6055f600b80eb454a43920d71c"
+ },
+ {
+  "label": "PR 10",
+  "source": "LBP105",
+  "cloud": {
+   "cell_m": 0.41,
+   "saturation_count": 16,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 1096170,
+   "density_sha256": "dfcc00758390de13f9e9bb36710f54e8e0729699ca3f71203580caae469ae6ac"
+  },
+  "crop": {
+   "cell_m": 0.16,
+   "saturation_count": 10,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 186820,
+   "density_sha256": "386b7de87321c1f2ab82b6d1a1941ab2cb104843c26f6fc190214831ab43340c"
+  },
+  "keyframes": 694,
+  "map": "1861fce4b7f3f933c18a09ba2427ff11d484015c60538bb71dd99769eb2462b8",
+  "views": "e76fc7104ed5f6012b3641f765d52aba59a55aac0e52553f05487b4418a4da9a"
+ },
+ {
+  "label": "M217",
+  "source": "LB217c",
+  "cloud": {
+   "cell_m": 0.41,
+   "saturation_count": 16,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 1096855,
+   "density_sha256": "56feb970fb6f91ac0fb27be90f7ac92cfc6fa7227392a0ba6d8a116b4bb66e13"
+  },
+  "crop": {
+   "cell_m": 0.16,
+   "saturation_count": 10,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 187887,
+   "density_sha256": "b9a5bbde45a8afb2947f954d9450fcb0494791b2460d3962c5308dc3d769b512"
+  },
+  "keyframes": 695,
+  "map": "de812dd6b16a8ccbc614da5d6f45927719a691ba34ccca04d99ebd76df7ae96d",
+  "views": "d1f0edce2d6390111265551011f04c1711daed160db5319aea11841340199b85"
+ }
+]

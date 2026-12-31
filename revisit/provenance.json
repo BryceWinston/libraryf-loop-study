@@ -1,0 +1,24 @@
+{
+ "upstream": "DeepRoboticsLab/lightning-lm-deep-robotics",
+ "base": "9eb9f9381ca5aea8d3d0008a3ca94e6265c9ecbf",
+ "code_from": "https://github.com/DeepRoboticsLab/lightning-lm-deep-robotics/pull/10",
+ "contributor": "wjq0825",
+ "commit": "30852f09cdc5e9df4ce984c6e29e5cb7e7b920e8",
+ "license": "BSD-3-Clause",
+ "inputs": [
+  203,
+  204,
+  206,
+  208,
+  209,
+  212,
+  213,
+  216,
+  217
+ ],
+ "program": "M217",
+ "map_sha": "273dafa6d73c0cc35a86ca15bab85c14a4c9921caac6fff4566f0ed1d3b7fd9e",
+ "layer_sha": "6c3c5822c299b13ae400ef3ddb2203907089e62ce44cfde09d03e47a6fee8d55",
+ "verified_source": "788606edcfce58151c14976c682f47c8c583e92579acba62a89522cecf8f2566",
+ "implementation": "OpenAI Codex assisted the integration, development, tests and writing."
+}

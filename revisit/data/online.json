@@ -1,0 +1,689 @@
+{
+ "Origin5A": {
+  "bag": "library",
+  "release": "origin",
+  "tag": "Origin5A",
+  "cores": "0,2,6,12",
+  "source": "2d94aebf7d43c017c54a88d80d1420b68a8a0a9e542e912e8ef21fccfe9834a0",
+  "library": "91e0691e2d365a669c1b51745f4c6fcec0b9c4ea0b605f49bedbc201688250cd",
+  "stride": 2,
+  "profile": "loopback and private SHM, reliable publisher and vendor best_effort subscriber",
+  "player_cpu": 20,
+  "environment_notes": {
+   "slam": {
+    "shm_warning": false,
+    "start_failed": false
+   }
+  },
+  "slam": {
+   "sent": [
+    11098,
+    213167
+   ],
+   "received": [
+    11098,
+    213167
+   ],
+   "worker": [
+    11098,
+    213167
+   ],
+   "queue_events": 0,
+   "queued_loss": 0,
+   "zero": 0,
+   "updates": 5452,
+   "lidar_backsteps": 191,
+   "imu_gaps": 0,
+   "complete_processing": true,
+   "delay_99_s": 0.0017867641570046544,
+   "max_delay_s": 0.19847827998455614,
+   "save_result": 0,
+   "save_s": 1.4365752990124747,
+   "end_gap_m": 295.6700678595703,
+   "signed_height_m": -20.966598986916154,
+   "keyframes": 792,
+   "pcd_sha": "3b40c3f02ad0e6214432627be5d3a2c061021df40c3f5b3517e0bc39277672a9",
+   "places_sha": "8cbae205c6a70824e7e9dfde1fe990ee6df0a6c110479fce3400d8b7a52a6170",
+   "output_xyz_sha256": "d4ad142f7279003d184f7da89173cf1b5849e8f587a4439c9c1cba29842c4696",
+   "shift_review": []
+  },
+  "pair": {
+   "n": 792,
+   "offline_n": 792,
+   "same_global_pcd": false,
+   "same_index": false,
+   "same_points": false,
+   "by_index_difference_m": {
+    "median": 0.06175948451123292,
+    "p90": 0.09165340101613971,
+    "peak": 0.12158869949537361
+   },
+   "native": {
+    "valid": false
+   }
+  }
+ },
+ "Map217A": {
+  "bag": "library",
+  "release": "M217",
+  "tag": "Map217A",
+  "cores": "0,1,3,12",
+  "source": "2d94aebf7d43c017c54a88d80d1420b68a8a0a9e542e912e8ef21fccfe9834a0",
+  "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+  "stride": 2,
+  "profile": "loopback and private SHM, reliable publisher and vendor best_effort subscriber",
+  "player_cpu": 22,
+  "environment_notes": {
+   "slam": {
+    "shm_warning": false,
+    "start_failed": false
+   },
+   "loc": {
+    "shm_warning": false,
+    "start_failed": false
+   }
+  },
+  "slam": {
+   "sent": [
+    11098,
+    213167
+   ],
+   "received": [
+    11098,
+    213167
+   ],
+   "worker": [
+    11098,
+    213167
+   ],
+   "queue_events": 0,
+   "queued_loss": 0,
+   "zero": 0,
+   "updates": 5547,
+   "lidar_backsteps": 0,
+   "imu_gaps": 0,
+   "complete_processing": true,
+   "delay_99_s": 5.769712349209003,
+   "max_delay_s": 10.578716351999901,
+   "save_result": 0,
+   "save_s": 2.458445725031197,
+   "end_gap_m": 228.0039267440016,
+   "signed_height_m": -1.4397061824537356,
+   "keyframes": 695,
+   "pcd_sha": "1be7a59be9d915b6db2e1f40493a53b06ae8fe13f12b1e6770f2b4892b2b1753",
+   "places_sha": "0fccfbdc458aac12e0ad0886f7f63f4384982808e291dfcbe2358d5b39c02d8b",
+   "output_xyz_sha256": "de812dd6b16a8ccbc614da5d6f45927719a691ba34ccca04d99ebd76df7ae96d",
+   "shift_review": [
+    "structural adjustment: applied 1 wall families 119/108 revisit edges 208 maximum step residual 0.0278167 peak yaw in degrees 3.98391",
+    "surface correction applied 1 equations 328 held cells 6627 residual 4.47648 -> 3.09653 peak 0.0331589 step 0.0064374 max slope 0.00264578 slope step 0.000189914",
+    "multi-view solve applied 1 planes 7/9 validation 701 loss 37.6523 -> 29.6994 peak 0.338242 yaw 0.678632 max step 0.0175309",
+    "revisit slope applied 1 tiles 1943/16314 links 1128 held 5176 loss 10.4521 -> 8.52289 max 0.0184389 tilt 0.00452474 jump 0.01511"
+   ]
+  },
+  "loc": {
+   "sent": [
+    11098,
+    213167
+   ],
+   "received": [
+    11098,
+    213167
+   ],
+   "full_reception": true,
+   "localization": [
+    5547,
+    5079,
+    5079
+   ],
+   "negative": 0,
+   "max_gap": 0.416914701461792,
+   "poses": 5079
+  },
+  "unchanged": true,
+  "pair": {
+   "n": 695,
+   "offline_n": 695,
+   "same_global_pcd": true,
+   "same_index": true,
+   "same_points": true,
+   "by_index_difference_m": {
+    "median": 0.0,
+    "p90": 0.0,
+    "peak": 0.0
+   },
+   "native": {
+    "valid": true,
+    "angles": [
+     90.02826396482652,
+     89.93970393205481,
+     89.88058284350456,
+     90.15144925961413
+    ],
+    "errors_deg": [
+     0.028263964826521715,
+     -0.06029606794518827,
+     -0.11941715649544449,
+     0.15144925961412525
+    ],
+    "rms": 0.1020193646085019,
+    "worst": 0.15144925961412525,
+    "ratio": 1.027904376366641,
+    "mean_rms_m": 0.3327135048113921,
+    "share": 0.6847774706392622,
+    "length": [
+     103.55495064791785,
+     101.10988708352347,
+     103.87195397477835,
+     101.05215656531897
+    ]
+   }
+  }
+ },
+ "Field217A": {
+  "bag": "field",
+  "release": "M217",
+  "tag": "Field217A",
+  "cores": "8",
+  "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+  "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+  "stride": 2,
+  "profile": "loopback and private SHM, reliable publisher and vendor best_effort subscriber",
+  "player_cpu": 21,
+  "environment_notes": {
+   "slam": {
+    "shm_warning": false,
+    "start_failed": false
+   },
+   "loc": {
+    "shm_warning": false,
+    "start_failed": false
+   }
+  },
+  "slam": {
+   "sent": [
+    3575,
+    71464
+   ],
+   "received": [
+    3575,
+    71464
+   ],
+   "worker": [
+    3575,
+    71464
+   ],
+   "queue_events": 0,
+   "queued_loss": 0,
+   "zero": 0,
+   "updates": 1785,
+   "lidar_backsteps": 0,
+   "imu_gaps": 0,
+   "complete_processing": true,
+   "delay_99_s": 0.00222717403434217,
+   "max_delay_s": 0.04634086391888559,
+   "save_result": 0,
+   "save_s": 1.9093881519511342,
+   "end_gap_m": 0.8518405560631996,
+   "signed_height_m": 0.45934319457244316,
+   "keyframes": 247,
+   "pcd_sha": "43a5c94116c32474706adaf11e2934d3f95521fad3b0c5387f50b56dab0fce5c",
+   "places_sha": "6cee89ae056b1c925c1167f75e92d0aec84a279f35928cfe98b070ed3b2b1d12",
+   "output_xyz_sha256": "2a8d7701f47e5a0e56e599eabce11e9accacc1e3edcca5ca9e5f32db80fc78e6",
+   "shift_review": [
+    "structural adjustment: applied 1 wall families 131/44 revisit edges 12 maximum step residual 0.0200409 peak yaw in degrees 0.798542",
+    "surface correction applied 0 equations 25 held cells 280 residual 0 -> 0 peak 0 step 0 max slope 0 slope step 0",
+    "multi-view solve applied 0 planes 0/10 validation 0 loss 0 -> 0 peak 0 yaw 0 max step 0",
+    "revisit slope applied 0 tiles 35/6751 links 37 held 64 loss 0 -> 0 max 0 tilt 0 jump 0"
+   ]
+  },
+  "loc": {
+   "sent": [
+    3575,
+    71464
+   ],
+   "received": [
+    3575,
+    71464
+   ],
+   "full_reception": true,
+   "localization": [
+    1785,
+    1786,
+    1786
+   ],
+   "negative": 0,
+   "max_gap": 0.20055389404296875,
+   "poses": 1786
+  },
+  "unchanged": true
+ },
+ "Map217B": {
+  "bag": "library",
+  "release": "M217",
+  "tag": "Map217B",
+  "cores": "4,5,16,17",
+  "source": "2d94aebf7d43c017c54a88d80d1420b68a8a0a9e542e912e8ef21fccfe9834a0",
+  "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+  "stride": 2,
+  "profile": "loopback and private SHM, reliable publisher and vendor best_effort subscriber",
+  "player_cpu": 23,
+  "environment_notes": {
+   "slam": {
+    "shm_warning": false,
+    "start_failed": false
+   }
+  },
+  "recording_read_ahead_mib": 160,
+  "slam": {
+   "sent": [
+    11098,
+    213167
+   ],
+   "received": [
+    11098,
+    213167
+   ],
+   "worker": [
+    11098,
+    213167
+   ],
+   "queue_events": 0,
+   "queued_loss": 0,
+   "zero": 0,
+   "updates": 5547,
+   "lidar_backsteps": 0,
+   "imu_gaps": 0,
+   "complete_processing": true,
+   "delay_99_s": 0.001210354119539261,
+   "max_delay_s": 0.044822403928264976,
+   "save_result": 0,
+   "save_s": 2.0262118050595745,
+   "end_gap_m": 228.0039267440016,
+   "signed_height_m": -1.4397061824537356,
+   "keyframes": 695,
+   "pcd_sha": "1be7a59be9d915b6db2e1f40493a53b06ae8fe13f12b1e6770f2b4892b2b1753",
+   "places_sha": "0fccfbdc458aac12e0ad0886f7f63f4384982808e291dfcbe2358d5b39c02d8b",
+   "output_xyz_sha256": "de812dd6b16a8ccbc614da5d6f45927719a691ba34ccca04d99ebd76df7ae96d",
+   "shift_review": [
+    "structural adjustment: applied 1 wall families 119/108 revisit edges 208 maximum step residual 0.0278167 peak yaw in degrees 3.98391",
+    "surface correction applied 1 equations 328 held cells 6627 residual 4.47648 -> 3.09653 peak 0.0331589 step 0.0064374 max slope 0.00264578 slope step 0.000189914",
+    "multi-view solve applied 1 planes 7/9 validation 701 loss 37.6523 -> 29.6994 peak 0.338242 yaw 0.678632 max step 0.0175309",
+    "revisit slope applied 1 tiles 1943/16314 links 1128 held 5176 loss 10.4521 -> 8.52289 max 0.0184389 tilt 0.00452474 jump 0.01511"
+   ]
+  },
+  "pair": {
+   "n": 695,
+   "offline_n": 695,
+   "same_global_pcd": true,
+   "same_index": true,
+   "same_points": true,
+   "by_index_difference_m": {
+    "median": 0.0,
+    "p90": 0.0,
+    "peak": 0.0
+   },
+   "native": {
+    "valid": true,
+    "angles": [
+     90.02826396482652,
+     89.93970393205481,
+     89.88058284350456,
+     90.15144925961413
+    ],
+    "errors_deg": [
+     0.028263964826521715,
+     -0.06029606794518827,
+     -0.11941715649544449,
+     0.15144925961412525
+    ],
+    "rms": 0.1020193646085019,
+    "worst": 0.15144925961412525,
+    "ratio": 1.027904376366641,
+    "mean_rms_m": 0.3327135048113921,
+    "share": 0.6847774706392622,
+    "length": [
+     103.55495064791785,
+     101.10988708352347,
+     103.87195397477835,
+     101.05215656531897
+    ]
+   }
+  }
+ },
+ "Map217Ten": {
+  "bag": "library",
+  "release": "M217",
+  "tag": "Map217Ten",
+  "cores": "7,13,14,15",
+  "source": "2d94aebf7d43c017c54a88d80d1420b68a8a0a9e542e912e8ef21fccfe9834a0",
+  "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+  "stride": 0,
+  "profile": "loopback and private SHM, reliable publisher and vendor best_effort subscriber",
+  "player_cpu": 18,
+  "environment_notes": {
+   "slam": {
+    "shm_warning": false,
+    "start_failed": false
+   }
+  },
+  "slam": {
+   "sent": [
+    11098,
+    213167
+   ],
+   "received": [
+    11098,
+    213167
+   ],
+   "worker": [
+    11098,
+    213167
+   ],
+   "queue_events": 0,
+   "queued_loss": 0,
+   "zero": 0,
+   "updates": 11095,
+   "lidar_backsteps": 0,
+   "imu_gaps": 0,
+   "complete_processing": true,
+   "delay_99_s": 0.0015790117159485816,
+   "max_delay_s": 0.6272974030580372,
+   "save_result": 0,
+   "save_s": 3.798331436002627,
+   "end_gap_m": 228.17681190807878,
+   "signed_height_m": -1.8290753057707427,
+   "keyframes": 720,
+   "pcd_sha": "27330c5d0a83cb57963735fb931bf6b645f0a1d6e541233b845a9cc385a3c335",
+   "places_sha": "d8208bde1ac42733c244c94d55b91b38e0bb0737300e0757f6c067e80d66dd45",
+   "output_xyz_sha256": "f8960e09178c485f8028d12ca97d2d3af9c4535e23c85f07ee206229377cc08b",
+   "shift_review": [
+    "structural adjustment: applied 1 wall families 130/117 revisit edges 220 maximum step residual 0.0330014 peak yaw in degrees 4.29053",
+    "surface correction applied 1 equations 307 held cells 6079 residual 6.96728 -> 3.35493 peak 0.081382 step 0.0202572 max slope 0.00292122 slope step 0.000305356",
+    "multi-view solve applied 1 planes 6/15 validation 761 loss 49.7773 -> 35.1133 peak 0.432284 yaw 0.97511 max step 0.0157642",
+    "revisit slope applied 1 tiles 1806/16412 links 1110 held 4728 loss 11.7641 -> 7.88157 max 0.0395601 tilt 0.0060362 jump 0.0190629"
+   ]
+  },
+  "pair": {
+   "n": 720,
+   "offline_n": 720,
+   "same_global_pcd": true,
+   "same_index": true,
+   "same_points": true,
+   "by_index_difference_m": {
+    "median": 0.0,
+    "p90": 0.0,
+    "peak": 0.0
+   },
+   "native": {
+    "valid": true,
+    "angles": [
+     90.03926843728838,
+     89.9393285104836,
+     90.00966298778302,
+     90.011740064445
+    ],
+    "errors_deg": [
+     0.039268437288384916,
+     -0.06067148951639467,
+     0.009662987783016774,
+     0.011740064444992981
+    ],
+    "rms": 0.03692642093839155,
+    "worst": 0.06067148951639467,
+    "ratio": 1.0115848118329145,
+    "mean_rms_m": 0.3329088918447003,
+    "share": 0.6986195649982103,
+    "length": [
+     101.38535993083933,
+     102.55989024825041,
+     101.47666484779613,
+     102.52196132715572
+    ]
+   }
+  }
+ },
+ "Field217B": {
+  "bag": "field",
+  "release": "M217",
+  "tag": "Field217B",
+  "cores": "8",
+  "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+  "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+  "stride": 2,
+  "profile": "loopback and private SHM, reliable publisher and vendor best_effort subscriber",
+  "player_cpu": 21,
+  "environment_notes": {
+   "slam": {
+    "shm_warning": false,
+    "start_failed": false
+   }
+  },
+  "slam": {
+   "sent": [
+    3575,
+    71464
+   ],
+   "received": [
+    3575,
+    71464
+   ],
+   "worker": [
+    3575,
+    71464
+   ],
+   "queue_events": 0,
+   "queued_loss": 0,
+   "zero": 0,
+   "updates": 1785,
+   "lidar_backsteps": 0,
+   "imu_gaps": 0,
+   "complete_processing": true,
+   "delay_99_s": 0.0012837585899978876,
+   "max_delay_s": 0.11495057307183743,
+   "save_result": 0,
+   "save_s": 1.4518384400289506,
+   "end_gap_m": 0.8518405560631996,
+   "signed_height_m": 0.45934319457244316,
+   "keyframes": 247,
+   "pcd_sha": "43a5c94116c32474706adaf11e2934d3f95521fad3b0c5387f50b56dab0fce5c",
+   "places_sha": "6cee89ae056b1c925c1167f75e92d0aec84a279f35928cfe98b070ed3b2b1d12",
+   "output_xyz_sha256": "2a8d7701f47e5a0e56e599eabce11e9accacc1e3edcca5ca9e5f32db80fc78e6",
+   "shift_review": [
+    "structural adjustment: applied 1 wall families 131/44 revisit edges 12 maximum step residual 0.0200409 peak yaw in degrees 0.798542",
+    "surface correction applied 0 equations 25 held cells 280 residual 0 -> 0 peak 0 step 0 max slope 0 slope step 0",
+    "multi-view solve applied 0 planes 0/10 validation 0 loss 0 -> 0 peak 0 yaw 0 max step 0",
+    "revisit slope applied 0 tiles 35/6751 links 37 held 64 loss 0 -> 0 max 0 tilt 0 jump 0"
+   ]
+  }
+ },
+ "Map210A": {
+  "bag": "library",
+  "release": "M210",
+  "tag": "Map210A",
+  "cores": "4,5,16,17",
+  "source": "2d94aebf7d43c017c54a88d80d1420b68a8a0a9e542e912e8ef21fccfe9834a0",
+  "library": "c7092301e9959121d27dddb713d567c326a08a91b8a910d4c258499227778354",
+  "stride": 2,
+  "profile": "loopback and private SHM, reliable publisher and vendor best_effort subscriber",
+  "player_cpu": 23,
+  "environment_notes": {
+   "slam": {
+    "shm_warning": false,
+    "start_failed": false
+   },
+   "loc": {
+    "shm_warning": false,
+    "start_failed": false
+   }
+  },
+  "slam": {
+   "sent": [
+    11098,
+    213167
+   ],
+   "received": [
+    11098,
+    213167
+   ],
+   "worker": [
+    11098,
+    213167
+   ],
+   "queue_events": 0,
+   "queued_loss": 0,
+   "zero": 0,
+   "updates": 5547,
+   "lidar_backsteps": 0,
+   "imu_gaps": 0,
+   "complete_processing": true,
+   "delay_99_s": 0.1747579321078956,
+   "max_delay_s": 0.588442973094061,
+   "save_result": 0,
+   "save_s": 1.8450307400198653,
+   "end_gap_m": 228.70880252299156,
+   "signed_height_m": -0.7385466149825115,
+   "keyframes": 691,
+   "pcd_sha": "0f5e5adac6bcee2c1e58ae85c8471828b2090909dad63603c2032e916cc2aff1",
+   "places_sha": "9f1dd242949d7dd25edb18478cd547a31727bd4b6c274657e1fdaf821d904e1b",
+   "output_xyz_sha256": "6483865a3daa9fa6463574fb56689f9fac3a8785bbf45826bc6857a8e8aa9d86",
+   "shift_review": [
+    "multi-view solve applied 1 planes 6/13 validation 695 loss 47.3463 -> 29.8756 peak 0.361825 yaw 0.924164 max step 0.0203461",
+    "revisit slope applied 1 tiles 1926/16722 links 1114 held 4881 loss 9.64463 -> 7.69222 max 0.0562462 tilt 0.00313507 jump 0.0150581"
+   ]
+  },
+  "loc": {
+   "sent": [
+    11098,
+    213167
+   ],
+   "received": [
+    11098,
+    213167
+   ],
+   "full_reception": true,
+   "localization": [
+    5547,
+    5072,
+    5072
+   ],
+   "negative": 0,
+   "max_gap": 0.4140450954437256,
+   "poses": 5072
+  },
+  "unchanged": true,
+  "pair": {
+   "n": 691,
+   "offline_n": 691,
+   "same_global_pcd": true,
+   "same_index": true,
+   "same_points": true,
+   "by_index_difference_m": {
+    "median": 0.0,
+    "p90": 0.0,
+    "peak": 0.0
+   },
+   "native": {
+    "valid": true,
+    "angles": [
+     90.198340213934,
+     89.80920446666134,
+     89.92803512704204,
+     90.06442019236262
+    ],
+    "errors_deg": [
+     0.19834021393400292,
+     -0.19079553333865817,
+     -0.07196487295796317,
+     0.06442019236261842
+    ],
+    "rms": 0.14583439248790186,
+    "worst": 0.19834021393400292,
+    "ratio": 1.0317244303870146,
+    "mean_rms_m": 0.33544399364980776,
+    "share": 0.7139670566853263,
+    "length": [
+     103.58308417836663,
+     100.84629251891673,
+     104.04558370572161,
+     100.85945270699509
+    ]
+   }
+  }
+ },
+ "Field210A": {
+  "bag": "field",
+  "release": "M210",
+  "tag": "Field210A",
+  "cores": "6",
+  "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+  "library": "c7092301e9959121d27dddb713d567c326a08a91b8a910d4c258499227778354",
+  "stride": 2,
+  "profile": "loopback and private SHM, reliable publisher and vendor best_effort subscriber",
+  "player_cpu": 20,
+  "environment_notes": {
+   "slam": {
+    "shm_warning": false,
+    "start_failed": false
+   },
+   "loc": {
+    "shm_warning": false,
+    "start_failed": false
+   }
+  },
+  "slam": {
+   "sent": [
+    3575,
+    71464
+   ],
+   "received": [
+    3575,
+    71464
+   ],
+   "worker": [
+    3575,
+    71464
+   ],
+   "queue_events": 0,
+   "queued_loss": 0,
+   "zero": 0,
+   "updates": 1785,
+   "lidar_backsteps": 0,
+   "imu_gaps": 0,
+   "complete_processing": true,
+   "delay_99_s": 0.01795058443909511,
+   "max_delay_s": 0.4552780530648306,
+   "save_result": 0,
+   "save_s": 0.9850710070459172,
+   "end_gap_m": 0.8841626266989759,
+   "signed_height_m": 0.4652266109950964,
+   "keyframes": 247,
+   "pcd_sha": "868462a22f1740d9b1d77d44636012fa10ed2351a1c8e9f690b7e36bb2e4ca75",
+   "places_sha": "fed558c954ccfba2c888f9891f4b8c2db6be4775f20d0465b9515649632f1904",
+   "output_xyz_sha256": "aaa6ded07521edf3c438c0cedc302792753dbe164b1f3e6c621a601d4234de21",
+   "shift_review": [
+    "multi-view solve applied 0 planes 0/11 validation 0 loss 0 -> 0 peak 0 yaw 0 max step 0",
+    "revisit slope applied 0 tiles 38/6769 links 34 held 61 loss 0 -> 0 max 0 tilt 0 jump 0"
+   ]
+  },
+  "loc": {
+   "sent": [
+    3575,
+    71464
+   ],
+   "received": [
+    3575,
+    71464
+   ],
+   "full_reception": true,
+   "localization": [
+    1785,
+    1786,
+    1786
+   ],
+   "negative": 0,
+   "max_gap": 0.20055389404296875,
+   "poses": 1786
+  },
+  "unchanged": true
+ }
+}

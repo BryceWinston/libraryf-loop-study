@@ -1,0 +1,78 @@
+{
+ "grade_probe-LBP105": {
+  "input_sha": "e76fc7104ed5f6012b3641f765d52aba59a55aac0e52553f05487b4418a4da9a",
+  "applied": true,
+  "max_abs_by_col": [
+   3.106477748648917e-14,
+   1.3859356370882203e-14,
+   2.0799334476961917e-13
+  ],
+  "frames": 694
+ },
+ "grade_probe-LBMix5": {
+  "input_sha": "78aaa6485e6c33b524ef1eaf13e1763b7cb200b635160fff57a4155338138338",
+  "applied": true,
+  "max_abs_by_col": [
+   1.5046923667987044e-14,
+   2.196224972716987e-14,
+   4.218153604185204e-13
+  ],
+  "frames": 694
+ },
+ "grade_probe-LBP1310": {
+  "input_sha": "a5916a09639cd9bc25467d7482cf0da139e3f36d15a990e057de6edb1fb6a97e",
+  "applied": true,
+  "max_abs_by_col": [
+   3.225544831231275e-14,
+   1.8855576822129905e-14,
+   2.1705423916551503e-13
+  ],
+  "frames": 720
+ },
+ "grade_probe-FDMix5": {
+  "input_sha": "6fc9fa16bf99d20bd10ebc558c0e675c3cbec23be020c0ebb97db3bb8683c919",
+  "applied": false
+ },
+ "grade_probe-OfficePair31": {
+  "input_sha": "f399cb01cc2b8b25177a6214e4514ae6df827d0ced00ff298c8b42b6d7eff4af",
+  "applied": false
+ },
+ "planes_test-LBP105": {
+  "input_sha": "e76fc7104ed5f6012b3641f765d52aba59a55aac0e52553f05487b4418a4da9a",
+  "applied": true,
+  "max_abs_by_col": [
+   9.658940314238862e-15,
+   2.5368596112684827e-14,
+   1.807581861967833e-15
+  ],
+  "frames": 694
+ },
+ "planes_test-LBMix5": {
+  "input_sha": "78aaa6485e6c33b524ef1eaf13e1763b7cb200b635160fff57a4155338138338",
+  "applied": true,
+  "max_abs_by_col": [
+   6.175615574477433e-15,
+   1.475555788665872e-14,
+   1.1442669728412014e-15
+  ],
+  "frames": 694
+ },
+ "planes_test-LBP1310": {
+  "input_sha": "a5916a09639cd9bc25467d7482cf0da139e3f36d15a990e057de6edb1fb6a97e",
+  "applied": true,
+  "max_abs_by_col": [
+   1.1823875212257917e-14,
+   2.969846590872294e-14,
+   1.970645868709653e-15
+  ],
+  "frames": 720
+ },
+ "planes_test-FDMix5": {
+  "input_sha": "6fc9fa16bf99d20bd10ebc558c0e675c3cbec23be020c0ebb97db3bb8683c919",
+  "applied": false
+ },
+ "planes_test-OfficePair31": {
+  "input_sha": "f399cb01cc2b8b25177a6214e4514ae6df827d0ced00ff298c8b42b6d7eff4af",
+  "applied": false
+ }
+}

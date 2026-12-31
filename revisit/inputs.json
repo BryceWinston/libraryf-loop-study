@@ -1,0 +1,83 @@
+{
+ "library": {
+  "input": "libraryf_0.db3",
+  "bytes": 12143210496,
+  "counts": {
+   "/IMU": 213167,
+   "/LIDAR/POINTS": 11098,
+   "/tf": 11098
+  },
+  "duration_ns": 1109770724215,
+  "sha256": "2d94aebf7d43c017c54a88d80d1420b68a8a0a9e542e912e8ef21fccfe9834a0"
+ },
+ "office": {
+  "input": "lidar_data_bag_0.db3",
+  "bytes": 1150758912,
+  "counts": {
+   "/IMU": 8301,
+   "/LIDAR/POINTS": 452
+  },
+  "duration_ns": 45300481545,
+  "sha256": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb"
+ },
+ "field": {
+  "input": "field_0.db3",
+  "bytes": 6568591360,
+  "counts": {
+   "/LIDAR/POINTS": 3575,
+   "/IMU": 71464
+  },
+  "duration_ns": 357466404283,
+  "sha256": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99"
+ },
+ "grass2": {
+  "input": "grass2_0.db3",
+  "bytes": 790945792,
+  "counts": {
+   "/livox/imu": 38672,
+   "/livox/lidar": 1934
+  },
+  "duration_ns": 193355927776,
+  "sha256": "7efc33842b4cf74137c7ef3957b63da6a18f303f5d882197e157aabeb0bb10e3"
+ },
+ "building1": {
+  "input": "building1_0.db3",
+  "bytes": 3664396288,
+  "counts": {
+   "/livox/imu": 179212,
+   "/livox/lidar": 8961
+  },
+  "duration_ns": 896106992384,
+  "sha256": "e5cd59bc2f26342342cd4cb714cfdada411c955087b2f303a8432f536afdf939"
+ },
+ "building2": {
+  "input": "building2_0.db3",
+  "bytes": 691105792,
+  "counts": {
+   "/livox/imu": 33804,
+   "/livox/lidar": 1690
+  },
+  "duration_ns": 169029879040,
+  "sha256": "e4c8e427fc20d181dca70dcb493d67fdaa57153c71b5360a3758efafb1616707"
+ },
+ "building3": {
+  "input": "building3_0.db3",
+  "bytes": 394657792,
+  "counts": {
+   "/livox/imu": 19302,
+   "/livox/lidar": 965
+  },
+  "duration_ns": 96506118624,
+  "sha256": "ded5023226679368666c5fb51c0bcbea5de0d451ad5317b9794e2dcc69e62097"
+ },
+ "road1": {
+  "input": "road1_0.db3",
+  "counts": {
+   "/livox/lidar": 14207,
+   "/livox/imu": 284123
+  },
+  "duration_ns": 1420638468352,
+  "sha256": "3e1e7369d5dae2c255837e939e16bc1717b6fc1d60ad664ade649d61d3bff875",
+  "bytes": 5810266112
+ }
+}

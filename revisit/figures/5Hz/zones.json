@@ -1,0 +1,118 @@
+{
+ "bend": [
+  {
+   "name": "Upstream",
+   "key": "LBStock5",
+   "n": 0,
+   "p90_cm": null,
+   "common": null,
+   "common_p90_cm": null,
+   "within5_cm": null
+  },
+  {
+   "name": "PR 10",
+   "key": "LBP105",
+   "n": 864,
+   "p90_cm": 4.2448229193687474,
+   "common": 812,
+   "common_p90_cm": 4.194853305816645,
+   "within5_cm": 769
+  },
+  {
+   "name": "M217",
+   "key": "LB217c",
+   "n": 875,
+   "p90_cm": 2.01118755340576,
+   "common": 812,
+   "common_p90_cm": 1.745723068714142,
+   "within5_cm": 803
+  }
+ ],
+ "upper": [
+  {
+   "name": "Upstream",
+   "key": "LBStock5",
+   "n": 0,
+   "p90_cm": null,
+   "common": null,
+   "common_p90_cm": null,
+   "within5_cm": null
+  },
+  {
+   "name": "PR 10",
+   "key": "LBP105",
+   "n": 1665,
+   "p90_cm": 3.536688685417176,
+   "common": 1571,
+   "common_p90_cm": 3.525047898292555,
+   "within5_cm": 1521
+  },
+  {
+   "name": "M217",
+   "key": "LB217c",
+   "n": 1670,
+   "p90_cm": 1.7249836921691888,
+   "common": 1571,
+   "common_p90_cm": 1.6597580909728737,
+   "within5_cm": 1560
+  }
+ ],
+ "west": [
+  {
+   "name": "Upstream",
+   "key": "LBStock5",
+   "n": 298,
+   "p90_cm": 72.30586779117584,
+   "common": 68,
+   "common_p90_cm": 7.284203946590425,
+   "within5_cm": 42
+  },
+  {
+   "name": "PR 10",
+   "key": "LBP105",
+   "n": 894,
+   "p90_cm": 4.809554398059855,
+   "common": 68,
+   "common_p90_cm": 4.4717691540718025,
+   "within5_cm": 63
+  },
+  {
+   "name": "M217",
+   "key": "LB217c",
+   "n": 932,
+   "p90_cm": 2.2561023235321076,
+   "common": 68,
+   "common_p90_cm": 2.6129765510559118,
+   "within5_cm": 62
+  }
+ ],
+ "tail": [
+  {
+   "name": "Upstream",
+   "key": "LBStock5",
+   "n": 0,
+   "p90_cm": null,
+   "common": null,
+   "common_p90_cm": null,
+   "within5_cm": null
+  },
+  {
+   "name": "PR 10",
+   "key": "LBP105",
+   "n": 170,
+   "p90_cm": 4.1875301599502395,
+   "common": 163,
+   "common_p90_cm": 4.363526344299323,
+   "within5_cm": 157
+  },
+  {
+   "name": "M217",
+   "key": "LB217c",
+   "n": 178,
+   "p90_cm": 1.6260848045349163,
+   "common": 163,
+   "common_p90_cm": 1.5616315603256237,
+   "within5_cm": 163
+  }
+ ]
+}

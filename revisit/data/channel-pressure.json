@@ -1,0 +1,138 @@
+{
+ "channels": {
+  "imu2": {
+   "source": "f2a7e6f2ab611a3677fce83dfd897442236f9fddd59136093b0a18634940b6fc",
+   "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+   "seen": {
+    "/LIDAR/POINTS": 3575,
+    "/IMU": 64430
+   },
+   "metrics": {
+    "all": {
+     "n": 357,
+     "median": 0.1463312442364632,
+     "p90": 0.31128283924492756,
+     "rms": 0.192917225382518,
+     "peak": 0.602874596023867
+    },
+    "within_three_seconds": {
+     "n": 331,
+     "median": 0.1515895888083641,
+     "p90": 0.31927125244791615,
+     "rms": 0.1976982631252264,
+     "peak": 0.602874596023867
+    },
+    "endpoint": 0.8456679063268424,
+    "signed_dz": 0.47747657806283034,
+    "time_span": 356.69999980926514,
+    "frames": 247
+   },
+   "corrections": 1716,
+   "no_matches": 0
+  },
+  "lidar2": {
+   "source": "d0f2839f2d1c2b2a8151d2a4bbf246496d04357064cb8ecad0abc2e0f5e4729a",
+   "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+   "seen": {
+    "/LIDAR/POINTS": 3214,
+    "/IMU": 71464
+   },
+   "metrics": {
+    "all": {
+     "n": 357,
+     "median": 0.1309921787676456,
+     "p90": 0.31821157509393483,
+     "rms": 0.19421527636065702,
+     "peak": 0.5032240318837566
+    },
+    "within_three_seconds": {
+     "n": 331,
+     "median": 0.13761888082156168,
+     "p90": 0.32920091904006765,
+     "rms": 0.19852542793672978,
+     "peak": 0.5032240318837566
+    },
+    "endpoint": 0.8484869047978406,
+    "signed_dz": 0.478416338385893,
+    "time_span": 356.69999980926514,
+    "frames": 245
+   },
+   "corrections": 1614,
+   "no_matches": 0
+  }
+ },
+ "buffered": {
+  "2": {
+   "sent": [
+    3575,
+    71464
+   ],
+   "received": [
+    3575,
+    71464
+   ],
+   "worker": [
+    3575,
+    71464
+   ],
+   "complete_processing": true,
+   "queued_loss": 0,
+   "zero": 0,
+   "updates": 1785,
+   "speed_factor": 2,
+   "recorded_s": 357.46640428300003,
+   "wall_s": 178.73389442497864,
+   "save_result": 0,
+   "save_s": 1.388599402969703,
+   "delay_99_s": 0.003576407707296312,
+   "max_delay_s": 0.24779929989017546,
+   "end_gap_m": 0.8518405560631996,
+   "signed_height_m": 0.45934319457244316,
+   "keyframes": 247,
+   "pcd_sha": "43a5c94116c32474706adaf11e2934d3f95521fad3b0c5387f50b56dab0fce5c",
+   "places_sha": "6cee89ae056b1c925c1167f75e92d0aec84a279f35928cfe98b070ed3b2b1d12",
+   "output_xyz_sha256": "2a8d7701f47e5a0e56e599eabce11e9accacc1e3edcca5ca9e5f32db80fc78e6",
+   "child_cpu_user_s": 46.378047,
+   "child_cpu_sys_s": 1.9488769999999997,
+   "child_max_rss_kib": 433880,
+   "same_points": true,
+   "same_index": true
+  },
+  "4": {
+   "sent": [
+    3575,
+    71464
+   ],
+   "received": [
+    3575,
+    71464
+   ],
+   "worker": [
+    3203,
+    64215
+   ],
+   "complete_processing": false,
+   "queued_loss": 7621,
+   "zero": 0,
+   "updates": 1620,
+   "speed_factor": 4,
+   "recorded_s": 357.46640428300003,
+   "wall_s": 89.36714752204716,
+   "save_result": 0,
+   "save_s": 1.3917103189742193,
+   "delay_99_s": 14.882888404717669,
+   "max_delay_s": 15.300437430036254,
+   "end_gap_m": 0.864886069029723,
+   "signed_height_m": 0.4725553256682904,
+   "keyframes": 239,
+   "pcd_sha": "5827e17c86057276a5476d1c33bd12475eda1efcd2395638cde0919a6ab32e48",
+   "places_sha": "17a93ede00bc7b8f10b4bbc46741cb5af03ed8b8226003490cf2c0dc1e2a220b",
+   "output_xyz_sha256": "b3832c828a3dbc872857036499712a4b51bc90eb1dfd7ddb660ae0d01ed55dc2",
+   "child_cpu_user_s": 41.438841,
+   "child_cpu_sys_s": 1.741691,
+   "child_max_rss_kib": 553616,
+   "same_points": false,
+   "same_index": false
+  }
+ }
+}

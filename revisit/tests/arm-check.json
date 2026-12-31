@@ -1,0 +1,51 @@
+{
+ "arm-continuity_test": {
+  "n": 100,
+  "differences": {
+   "accepted": 0,
+   "kind": 0,
+   "seed": 0
+  },
+  "limits": {
+   "duration": 0.0,
+   "before_m": 0.0,
+   "after_m": 0.002397988,
+   "before_rad": 0.0,
+   "after_rad": 0.00051627,
+   "held_inliers": 4.0
+  }
+ },
+ "arm-plane_test": {
+  "n": 96,
+  "differences": {
+   "applied": 0,
+   "grade": 0,
+   "bias_m": 0,
+   "separate_deck_m": 0,
+   "seed": 0
+  },
+  "limits": {
+   "held": 0.0,
+   "raw_rms": 0.0,
+   "final_rms": 0.0,
+   "peak_change": 0.0
+  }
+ },
+ "arm-nonrect": {
+  "n": 65,
+  "differences": {
+   "applied": 1,
+   "skew_deg": 0,
+   "axes": 0,
+   "drift": 0,
+   "seed": 0
+  },
+  "limits": {
+   "raw_rms": 0.002814886,
+   "post_rms": 0.079056332,
+   "yaw_rms": 0.063605375,
+   "peak": 0.298653357,
+   "planes": 4.0
+  }
+ }
+}

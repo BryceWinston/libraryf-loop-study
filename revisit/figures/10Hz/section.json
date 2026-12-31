@@ -1,0 +1,29 @@
+{
+ "results": [
+  {
+   "name": "Upstream",
+   "key": "LibraryAX",
+   "total": 530,
+   "p90_cm": 89.56850266456604,
+   "within5": 91
+  },
+  {
+   "name": "PR 10",
+   "key": "LibraryPeerX10",
+   "total": 530,
+   "p90_cm": 4.0155739188194195,
+   "within5": 511
+  },
+  {
+   "name": "M217",
+   "key": "LB217cfull",
+   "total": 530,
+   "p90_cm": 1.5029430985450767,
+   "within5": 527
+  }
+ ],
+ "coordinate": "Y",
+ "fixed_tile": 2,
+ "length": 28,
+ "scale": 0.75
+}

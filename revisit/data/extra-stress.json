@@ -1,0 +1,134 @@
+{
+ "Burst": {
+  "case": "Burst",
+  "model": "M217",
+  "replay": "HoldM217Burst",
+  "holdout": "72b6b2e998304cc5c427b31664740771e9298eb6a6addbb28397e4aa615f23cb",
+  "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+  "expected": [
+   3396,
+   67871
+  ],
+  "processed": [
+   3396,
+   67871
+  ],
+  "loss_by_design": [
+   179,
+   3593
+  ],
+  "overflow": 0,
+  "no_matches": 0,
+  "complete": true,
+  "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+  "max_publication_delay_s": 0.1424587860237807,
+  "actual": {
+   "all": {
+    "n": 357,
+    "median": 1.235520893703601,
+    "p90": 4.009037716632655,
+    "rms": 2.161835809325072,
+    "peak": 6.411491680925026
+   },
+   "within_three_seconds": {
+    "n": 327,
+    "median": 1.3053901389673435,
+    "p90": 4.126403605174022,
+    "rms": 2.2423387549923173,
+    "peak": 6.411491680925026
+   },
+   "endpoint": 6.884816387560999,
+   "signed_dz": 5.054346661061457,
+   "time_span": 356.69999980926514,
+   "frames": 245
+  }
+ },
+ "Mixed": {
+  "case": "Mixed",
+  "model": "M217",
+  "replay": "HoldM217Mixed",
+  "holdout": "72b6b2e998304cc5c427b31664740771e9298eb6a6addbb28397e4aa615f23cb",
+  "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+  "expected": [
+   3435,
+   69063
+  ],
+  "processed": [
+   3435,
+   69063
+  ],
+  "loss_by_design": [
+   140,
+   2401
+  ],
+  "overflow": 0,
+  "no_matches": 0,
+  "complete": true,
+  "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+  "max_publication_delay_s": 0.34316548402421176,
+  "actual": {
+   "all": {
+    "n": 357,
+    "median": 0.14926401963257394,
+    "p90": 0.23925568777093587,
+    "rms": 0.1785007836313352,
+    "peak": 0.6702299629026727
+   },
+   "within_three_seconds": {
+    "n": 323,
+    "median": 0.1518828962346526,
+    "p90": 0.23568173443166854,
+    "rms": 0.17741447557984152,
+    "peak": 0.6702299629026727
+   },
+   "endpoint": 0.8863091136664967,
+   "signed_dz": 0.4832282701072342,
+   "time_span": 356.69999980926514,
+   "frames": 241
+  }
+ },
+ "Scatter": {
+  "case": "Scatter",
+  "model": "M217",
+  "replay": "HoldM217Scatter",
+  "holdout": "72b6b2e998304cc5c427b31664740771e9298eb6a6addbb28397e4aa615f23cb",
+  "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+  "expected": [
+   3444,
+   68838
+  ],
+  "processed": [
+   3444,
+   68838
+  ],
+  "loss_by_design": [
+   131,
+   2626
+  ],
+  "overflow": 0,
+  "no_matches": 0,
+  "complete": true,
+  "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+  "max_publication_delay_s": 0.36584559502080083,
+  "actual": {
+   "all": {
+    "n": 357,
+    "median": 0.2738128063283543,
+    "p90": 0.46316950199694623,
+    "rms": 0.3120281758790175,
+    "peak": 0.6019803809945011
+   },
+   "within_three_seconds": {
+    "n": 327,
+    "median": 0.27690725552541223,
+    "p90": 0.4665344344414965,
+    "rms": 0.3165306401794099,
+    "peak": 0.6019803809945011
+   },
+   "endpoint": 0.8525571446171017,
+   "signed_dz": 0.47684635214443766,
+   "time_span": 356.69999980926514,
+   "frames": 243
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "results": [
+  {
+   "name": "Upstream",
+   "key": "LBStock5",
+   "total": null,
+   "p90_cm": null,
+   "within5": null
+  },
+  {
+   "name": "PR 10",
+   "key": "LBP105",
+   "total": 812,
+   "p90_cm": 4.194853305816645,
+   "within5": 769
+  },
+  {
+   "name": "M217",
+   "key": "LB217c",
+   "total": 812,
+   "p90_cm": 1.7457230687141423,
+   "within5": 803
+  }
+ ],
+ "coordinate": "Y",
+ "fixed_tile": -24,
+ "length": 54,
+ "scale": 0.75
+}

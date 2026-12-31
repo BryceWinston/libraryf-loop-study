@@ -1,0 +1,16 @@
+{
+ "upstream": "DeepRoboticsLab/lightning-lm-deep-robotics",
+ "base": "9eb9f9381ca5aea8d3d0008a3ca94e6265c9ecbf",
+ "commit": "ba7d307893d1526eb90535869a50631b8efc1641",
+ "contributor": "YuGieGie",
+ "code_from": "https://github.com/DeepRoboticsLab/lightning-lm-deep-robotics/pull/13",
+ "license": "BSD-3-Clause",
+ "program": "M210",
+ "inputs": [
+  210
+ ],
+ "map_sha": "1ca33461a60565b84d9948906dfa35847acaf91372083b8b2d20634c6b84ad10",
+ "layer_sha": "bff01e523a8d1174220fe65191b89e4b2785c5c8ede0bc585b17dcebdc8e386c",
+ "verified_source": "675a5aeb4bb51e5dcb9e27500a1e8576e86b25c0426746fd2ecbe6b331e99a22",
+ "implementation": "Codex-assisted integration, original multiview and revisit pose delta, tests and writing."
+}

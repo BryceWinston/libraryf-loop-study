@@ -1,0 +1,2059 @@
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -10,6 +10,7 @@
+         core/lightning_math.cc
+         core/lio/eskf.cc
+         core/lio/laser_mapping.cc
++        core/lio/resume_scan.cc
+         core/lio/pointcloud_preprocess.cc
+         core/loop_closing/loop_closing.cc
+ 
+@@ -42,6 +43,7 @@
+         ui/ui_trajectory.cc
+ 
+         core/system/slam.cc
++        core/system/map_snapshot.cc
+         core/system/loc_system.cc
+ 
+         wrapper/bag_io.cc
+diff --git a/src/common/point_def.h b/src/common/point_def.h
+--- a/src/common/point_def.h
++++ b/src/common/point_def.h
+@@ -17,7 +17,9 @@
+ struct PointXYZIT {
+     PCL_ADD_POINT4D
+     PCL_ADD_INTENSITY
+-    double timestamp;
++    // PCL centroid output points have no individual acquisition time.
++    // The sensor importers explicitly assign a measured time to actual returns.
++    double timestamp = 0.;
+     PointXYZIT() {}
+     EIGEN_MAKE_ALIGNED_OPERATOR_NEW
+ };
+diff --git a/src/core/lio/imu_processing.hpp b/src/core/lio/imu_processing.hpp
+--- a/src/core/lio/imu_processing.hpp
++++ b/src/core/lio/imu_processing.hpp
+@@ -18,6 +18,8 @@
+ #include "core/lio/imu_filter.h"
+ #include "core/lio/pose6d.h"
+ #include "utils/timer.h"
++#include "core/lio/resume_scan.h"
++#include <mutex>
+ 
+ namespace lightning {
+ 
+@@ -26,6 +28,10 @@
+    public:
+     EIGEN_MAKE_ALIGNED_OPERATOR_NEW
+ 
++    resume_scan::Tracker continuity;
++    std::mutex tail_lock;
++    CloudPtr last_clean_sweep;
++    NavState last_clean_state;
+     ImuProcess();
+     ~ImuProcess();
+ 
+@@ -96,6 +102,8 @@
+ inline ImuProcess::~ImuProcess() {}
+ 
+ inline void ImuProcess::Reset() {
++    continuity = {};
++    { std::lock_guard<std::mutex> lk(tail_lock); last_clean_sweep.reset(); }
+     mean_acc_ = Vec3d(0, 0, -1.0);
+     mean_gyr_ = Vec3d(0, 0, 0);
+     angvel_last_.setZero();
+@@ -264,8 +272,19 @@
+             // inflate pose/velocity covariance so the next LiDAR update can cleanly re-lock.
+             const double gap_dt = std::min(dt, 5.0);
+             auto x = kf_state.GetX();
+-            if (gap_dt > 0.5) {
+-                x.vel_ *= std::exp(-0.5 * gap_dt);
++            continuity.lost = std::max(continuity.lost, dt);
++            continuity.settling = 7;
++            // Interpolate only a short interval. Longer gaps require independent spatial evidence.
++            const Vec3d motion = continuity.recent.empty() ? x.vel_ : continuity.Speed();
++            if (motion.allFinite() && motion.norm() < 7.) {
++                x.pos_ += motion * std::min(3.5, gap_dt) / (1.+.08*gap_dt);
++                x.vel_ = motion * std::exp(-.10*gap_dt);
++            } else x.vel_.setZero();
++            if (dt < .48) {
++                Vec3d angle = (angvel_avr-x.bg_)*dt;
++                angle.x() *= .28;
++                angle.y() *= .28;
++                if (angle.allFinite() && angle.norm() < .45) x.rot_=x.rot_*SO3::exp(angle);
+             }
+             x.timestamp_ = tail->timestamp;
+             kf_state.ChangeX(x);
+@@ -279,6 +298,11 @@
+                 P(3 + k, 3 + k) += rot_var;  // rot (3..5)
+                 P(12 + k, 12 + k) += vel_var; // vel (12..14)
+             }
++            // Avoid learning a sensor bias from an unobserved motion.
++            for(int i=15;i<21;++i) {
++                const double var=P(i,i);
++                P.row(i).setZero();P.col(i).setZero();P(i,i)=var;
++            }
+             kf_state.ChangeP(P);
+ 
+             imu_state = kf_state.GetX();
+@@ -301,6 +325,10 @@
+         Q_.block<3, 3>(3, 3).diagonal() = cov_acc_;
+         Q_.block<3, 3>(6, 6).diagonal() = cov_bias_gyr_;
+         Q_.block<3, 3>(9, 9).diagonal() = cov_bias_acc_;
++        if (continuity.settling) {
++            Q_.block<3,3>(6,6)*=.01;
++            Q_.block<3,3>(9,9)*=.01;
++        }
+         kf_state.Predict(dt, Q_, gyro, acc);
+         valid_imu_steps++;
+ 
+diff --git a/src/core/lio/laser_mapping.cc b/src/core/lio/laser_mapping.cc
+--- a/src/core/lio/laser_mapping.cc
++++ b/src/core/lio/laser_mapping.cc
+@@ -1,3 +1,4 @@
++#include "core/system/map_snapshot.h"
+ #include <pcl/common/transforms.h>
+ #include <yaml-cpp/yaml.h>
+ #include <fstream>
+@@ -227,11 +228,19 @@
+         return true;
+     }
+ 
++    // A long missing LiDAR interval may have continuous IMU coverage.
++    // Check registration before inserting new scans into the local map.
++    const double unsampled=last_lidar_time_>0. ? measures_.lidar_begin_time_-last_lidar_time_ : 0.;
++    if (unsampled>.55 && p_imu_->continuity.lost<.10 && !kf_.ConstantVelocity()) {
++        p_imu_->continuity.lost=unsampled;
++        p_imu_->continuity.settling=4;
++    }
++
+     if (enable_skip_lidar_) {
+         skip_lidar_cnt_++;
+         skip_lidar_cnt_ = skip_lidar_cnt_ % skip_lidar_num_;
+ 
+-        if (skip_lidar_cnt_ != 0) {
++        if (skip_lidar_cnt_ != 0 && p_imu_->continuity.lost < .25) {
+             /// 更新UI中的内容
+             if (ui_) {
+                 ui_->UpdateNavState(kf_.GetX());
+@@ -311,6 +320,29 @@
+             point_selected_surf_.resize(cur_pts, 1);
+             plane_coef_.resize(cur_pts, Vec4f::Zero());
+ 
++            auto& tracker=p_imu_->continuity;
++            const auto saved=kf_.GetX();
++            resume_scan::Samples local;
++            const size_t stride=std::max<size_t>(1,(scan_down_body_->size()+1199)/1200);
++            local.reserve(scan_down_body_->size()/stride+1);
++            for(size_t i=0;i<scan_down_body_->size();i+=stride) {
++                const auto &pt=scan_down_body_->points[i];
++                Vec3d v=saved.offset_R_lidar_*Vec3d(pt.x,pt.y,pt.z)+saved.offset_t_lidar_;
++                if(v.allFinite() && v.squaredNorm()>1.44 && v.squaredNorm()<729.)local.push_back(v);
++            }
++            if(tracker.lost>=.28) {
++                auto provisional=saved;
++                Mat3d orient=saved.rot_.matrix();
++                resume_scan::Report log;
++                bool take=tracker.Propose(lidar_end_time_,local,provisional.pos_,orient,log);
++                if(take) {
++                    provisional.rot_=SO3(orient);
++                    kf_.ChangeX(provisional);
++                }
++                LOG(INFO)<<"scan continuity dt "<<log.dt<<" seeds "<<log.seeds<<" accepted "<<take
++                  <<" scores "<<log.baseline<<" -> "<<log.check<<" support "<<log.inliers
++                  <<" translation "<<log.shift<<" rotation "<<log.rotation;
++            }
+             auto old_state = kf_.GetX();
+ 
+             kf_.Update(ESKF::ObsType::LIDAR, 1e-3);
+@@ -324,6 +356,28 @@
+                 LOG(INFO) << "set state as prediction";
+             }
+ 
++            if(tracker.settling) {
++                if(tracker.seen_bias) {
++                    state_point_.bg_=tracker.stable_bg;
++                    state_point_.ba_=tracker.stable_ba;
++                }
++                if(tracker.lost>.1 && !tracker.recent.empty()) {
++                    const auto& prev=tracker.recent.back();
++                    const double elapsed=lidar_end_time_-prev.stamp;
++                    const Vec3d step=state_point_.pos_-prev.p;
++                    if(elapsed>.11 && step.allFinite() && step.norm()<elapsed*6.) {
++                        Vec3d observed=step/elapsed;
++                        state_point_.vel_=.58*observed+.18*tracker.Speed()+.24*state_point_.vel_;
++                    }
++                }
++                kf_.ChangeX(state_point_);
++                --tracker.settling;
++            } else if(effect_feat_num_>45) {
++                tracker.seen_bias=true;tracker.stable_bg=state_point_.bg_;tracker.stable_ba=state_point_.ba_;
++            }
++            if(effect_feat_num_>45)
++                tracker.Keep(lidar_end_time_,state_point_.pos_,state_point_.rot_.matrix(),state_point_.vel_,local);
++            tracker.lost=0.;
+             SE3 delta = old_state.GetPose().inverse() * state_point_.GetPose();
+             LOG(INFO) << "delta norm: " << delta.translation().norm() << ", " << delta.so3().log().norm() * 180 / M_PI;
+ 
+@@ -356,6 +410,12 @@
+         }
+     }
+ 
++    if (options_.is_in_slam_mode_ && effect_feat_num_>=45 && effect_feat_num_>=cur_pts/8 &&
++        state_point_.GetPose().matrix().allFinite()) {
++        std::lock_guard<std::mutex> lk(p_imu_->tail_lock);
++        p_imu_->last_clean_sweep=scan_undistort_;
++        p_imu_->last_clean_state=state_point_;
++    }
+     UpdateIMUPrediction();
+ 
+     if (ui_) {
+@@ -363,6 +423,33 @@
+     }
+ 
+     return true;
++}
++
++std::vector<Keyframe::Ptr> LaserMapping::SaveFramesWithTail() {
++    auto snapshot=GetAllKeyframes();
++    if (!p_imu_ || snapshot.empty() || !options_.is_in_slam_mode_)return snapshot;
++    std::lock_guard<std::mutex> lk(p_imu_->tail_lock);
++    const auto &scan=p_imu_->last_clean_sweep;
++    const auto &measured=p_imu_->last_clean_state;
++    const auto &last=snapshot.back();
++    if (!scan || scan->empty() || !last || scan==last->GetCloud())return snapshot;
++    const double elapsed=measured.timestamp_-last->GetState().timestamp_;
++    if (!(elapsed>.025) || !std::isfinite(elapsed))return snapshot;
++    const SE3 odometry=measured.GetPose();
++    const SE3 travel=last->GetLIOPose().inverse()*odometry;
++    const double length=travel.translation().norm();
++    const double angle=travel.so3().log().norm();
++    // Keep movements below the ordinary keyframe spacing. Never insert
++    // an extrapolated sample, duplicate a stop, or bridge an implausible jump.
++    if (!travel.matrix().allFinite() || length>options_.kf_dis_th_+.05 ||
++        angle>options_.kf_angle_th_+.01 || (length<.12 && angle<.03))return snapshot;
++    auto next=std::make_shared<Keyframe>(last->GetID()+1,scan,measured);
++    next->SetOptPose(last->GetOptPose()*travel);
++    snapshot.push_back(next);
++    LOG(INFO)<<"Snapshot: last aligned scan "<<next->GetID()<<", relative translation: "<<length
++             <<", lio pose: "<<odometry.translation().transpose()<<", time: "
++             <<std::setprecision(14)<<measured.timestamp_;
++    return snapshot;
+ }
+ 
+ void LaserMapping::UpdateIMUPrediction() {
+@@ -782,9 +869,13 @@
+ ///////////////////////////  private method /////////////////////////////////////////////////////////////////////
+ 
+ CloudPtr LaserMapping::GetGlobalMap(bool use_lio_pose, bool use_voxel, float res) {
++    return map_snapshot::Assemble(all_keyframes_, use_lio_pose, use_voxel, res);
++}
++
++CloudPtr map_snapshot::Assemble(const List& frames, bool use_lio_pose, bool use_voxel, float res) {
+     CloudPtr global_map(new PointCloudType);
+ 
+-    for (auto &kf : all_keyframes_) {
++    for (const auto &kf : frames) {
+         CloudPtr cloud = kf->GetCloud();
+         if (!cloud || cloud->empty()) {
+             continue;
+diff --git a/src/core/lio/laser_mapping.h b/src/core/lio/laser_mapping.h
+--- a/src/core/lio/laser_mapping.h
++++ b/src/core/lio/laser_mapping.h
+@@ -95,6 +95,8 @@
+     CloudPtr GetRecentCloud();
+ 
+     std::vector<Keyframe::Ptr> GetAllKeyframes() { return all_keyframes_; }
++    // For a finished three-dimensional map only, after input and loop queues have drained.
++    std::vector<Keyframe::Ptr> SaveFramesWithTail();
+ 
+     /**
+      * 计算全局地图
+diff --git a/src/core/lio/resume_scan.cc b/src/core/lio/resume_scan.cc
+new file mode 100644
+--- /dev/null
++++ b/src/core/lio/resume_scan.cc
+@@ -0,0 +1,204 @@
++#include "resume_scan.h"
++#include <Eigen/Geometry>
++#include <Eigen/SVD>
++#include <algorithm>
++#include <cmath>
++#include <cstdint>
++#include <unordered_map>
++#include <utility>
++
++namespace lightning {
++namespace resume_scan {
++namespace {
++struct Hypothesis {
++    Vec p;
++    Mat r;
++    double score;
++    Hypothesis(const Vec& t,const Mat& rotation) : p(t),r(rotation),score(0.) {}
++};
++struct Box {
++    Vec centroid = Vec::Zero();
++    int n = 0;
++};
++// Signed coordinates restricted to the recent local neighborhood.
++static std::uint64_t Key(int x,int y,int z) {
++    constexpr std::uint64_t mask = (1ULL<<20)-1;
++    return ((std::uint64_t(x)&mask)<<40) | ((std::uint64_t(y)&mask)<<20) | (std::uint64_t(z)&mask);
++}
++struct Index {
++    double width;
++    std::unordered_map<std::uint64_t,Box> voxels;
++    explicit Index(const std::deque<Frame>& past,double cell):width(cell) {
++        voxels.reserve(7200);
++        const auto &last=past.back();
++        for (const auto &scan:past) for (const auto &x:scan.points) {
++            Vec q=x-last.p;
++            if (!q.allFinite() || q.squaredNorm()>2500.) continue;
++            auto &b=voxels[Key(int(std::floor(q.x()/width)),int(std::floor(q.y()/width)),int(std::floor(q.z()/width)))];
++            b.centroid+=q;
++            ++b.n;
++        }
++        for (auto &kv:voxels) kv.second.centroid/=kv.second.n;
++    }
++    bool Search(const Vec &x,Vec &hit,double &dist2) const {
++        const int a=int(std::floor(x.x()/width)),b=int(std::floor(x.y()/width)),c=int(std::floor(x.z()/width));
++        bool seen=false;
++        for (int i=a-1;i<=a+1;++i) for(int j=b-1;j<=b+1;++j) for(int k=c-1;k<=c+1;++k) {
++            const auto found=voxels.find(Key(i,j,k));
++            if (found==voxels.end()) continue;
++            const auto &other=found->second.centroid;
++            const double d=(other-x).squaredNorm();
++            if (d>=dist2) continue;
++            hit=other;dist2=d;seen=true;
++        }
++        return seen;
++    }
++};
++double Evaluate(const Index& grid,const Samples& points,const Hypothesis& q,double reach,int& support) {
++    double good=0.,total=0.;
++    support=0;
++    for(const auto &x:points) {
++        Vec v=q.r*x;
++        double weight=v.z()<-.40 ? .12 : (v.z()>.30 ? 1.5 : .8);
++        total+=weight;
++        Vec hit;double limit=reach*reach,d=limit;
++        if(!grid.Search(v+q.p,hit,d))continue;
++        if(d<limit*.55)++support;
++        good+=weight*(1.-d/limit)*(1.-d/limit);
++    }
++    return good/std::max(1.,total);
++}
++bool Step(const Index& grid,const Samples& points,double reach,Hypothesis &q) {
++    double sum=0.;Vec x=Vec::Zero(),y=Vec::Zero();
++    Mat c=Mat::Zero();
++    int count=0;
++    for(const auto &f:points) {
++        const Vec v=q.r*f;
++        const Vec p=v+q.p;
++        double limit=reach*reach,d=limit;Vec hit;
++        if(!grid.Search(p,hit,d))continue;
++        double w=(v.z()<-.45?.35:1.)*(1.-d/limit);
++        w*=w;sum+=w; x+=w*p;y+=w*hit;
++        c.noalias()+=w*hit*p.transpose();++count;
++    }
++    if(count<34||sum<9.)return false;
++    x/=sum;y/=sum;c.noalias()-=sum*y*x.transpose();
++    Eigen::JacobiSVD<Mat> svd(c,Eigen::ComputeFullU|Eigen::ComputeFullV);
++    if(svd.singularValues()[1] < 2.)return false;
++    Mat u=svd.matrixU(),v=svd.matrixV();
++    if((u*v.transpose()).determinant()<0)u.col(2)*=-1;
++    Mat inc=u*v.transpose();
++    Vec shift=y+inc*(q.p-x)-q.p;
++    if(!inc.allFinite()||!shift.allFinite()||shift.norm()>reach||inc.trace()<2.90)return false;
++    q.p+=shift;q.r=inc*q.r;
++    return shift.norm()>.002||(inc-Mat::Identity()).squaredNorm()>2.e-7;
++}
++}
++Vec Tracker::Speed()const {
++    if (recent.empty())return Vec::Zero();
++    const Frame& end=recent.back();
++    Vec v=end.velocity;
++    if(!v.allFinite()||v.norm()>7.)v.setZero();
++    double weight=.18;v*=weight;
++    for(const auto &a:recent){
++        double dt=end.stamp-a.stamp;
++        if(dt<.38||dt>3.8)continue;
++        Vec u=(end.p-a.p)/dt;
++        if(u.norm()>6.)continue;
++        const double w=std::min(1.,dt/.8)/(1.+.3*dt);
++        v+=w*u;weight+=w;
++    }
++    return v/weight;
++}
++void Tracker::Keep(double stamp,const Vec &p,const Mat &r,const Vec &v,const Samples& x) {
++    if(!std::isfinite(stamp)||!p.allFinite()||!r.allFinite()||x.size()<50)return;
++    if(!recent.empty()&&stamp<=recent.back().stamp)recent.clear();
++    while(!recent.empty()&&(recent.size()>=7||stamp-recent.front().stamp>4.0))recent.pop_front();
++    recent.emplace_back();auto &f=recent.back();
++    f.stamp=stamp;f.p=p;f.r=r;f.velocity=v;
++    f.points.reserve(x.size());
++    for(const Vec &q:x)f.points.push_back(r*q+p);
++}
++bool Tracker::Propose(double stamp,const Samples &x,Vec &p,Mat &r,Report &report) const {
++    if(recent.empty()||lost<.28||x.size()<150||!p.allFinite()||!r.allFinite())return false;
++    const Frame &tail=recent.back();
++    double dt=stamp-tail.stamp;report.dt=dt;
++    if(!std::isfinite(dt)||dt<.3||dt>7.5||(p-tail.p).norm()>30.)return false;
++    // Partition before optimization: no validation points in coarse or fine matching.
++    Samples coarse,train,check;
++    for(size_t j=0;j<x.size();++j){
++        if((j%5)==0){check.push_back(x[j]);continue;}
++        if((j%7)==1||x.size()<540)coarse.push_back(x[j]);
++        train.push_back(x[j]);
++    }
++    if(check.size()<30||coarse.size()<18)return false;
++    Index wide(recent,.98),fine(recent,.45);
++    if(fine.voxels.size()<140)return false;
++    Vec forward=Speed()*dt;
++    if(forward.norm()>12.)forward*=12./forward.norm();
++    const Vec start=p-tail.p;
++    Hypothesis baseline(start,r);
++    std::vector<Hypothesis> seeds;
++    auto add=[&](const Vec& t,double theta){
++        Mat orient=Eigen::AngleAxisd(theta,Vec::UnitZ())*r;
++        for(const auto &h:seeds)if((h.p-t).norm()<.10&&(h.r-orient).norm()<.025)return;
++        seeds.emplace_back(t,orient);
++    };
++    add(start,0.);
++    for(double factor:{1.,.76,1.28,.4,0.}){
++        for(double turn:{0.,-.085,.085,-.21,.21,-.42,.42,-.77,.77,-1.18,1.18}){
++            if(std::abs(turn)>std::min(1.3,.54*dt+.18))continue;
++            add(Eigen::AngleAxisd(.5*turn,Vec::UnitZ())*(factor*forward),turn);
++        }
++    }
++    report.seeds=int(seeds.size());
++    int count=0;
++    auto deviation=[&](const Hypothesis &q) {
++        const double span=.32+.42*dt;
++        const double d=(q.p-forward).squaredNorm()/(span*span);
++        return .18*d/(1.+d);
++    };
++    for(auto &h:seeds)h.score=Evaluate(wide,coarse,h,1.25,count)-deviation(h);
++    std::stable_sort(seeds.begin(),seeds.end(),[](const Hypothesis&a,const Hypothesis&b){return a.score>b.score;});
++    Hypothesis best=baseline;
++    best.score=Evaluate(fine,train,best,.59,count)-deviation(best);
++    for(size_t i=0;i<std::min(seeds.size(),size_t(5));++i){
++        Hypothesis q=seeds[i];
++        for(int j=0;j<5&&Step(wide,train,1.25,q);++j){}
++        for(int j=0;j<6&&Step(fine,train,.62,q);++j){}
++        q.score=Evaluate(fine,train,q,.59,count)-deviation(q);
++        if(q.score>best.score)best=q;
++    }
++    report.baseline=Evaluate(fine,check,baseline,.59,count);
++    report.check=Evaluate(fine,check,best,.59,report.inliers);
++    report.shift=(best.p-start).norm();
++    report.rotation=Eigen::AngleAxisd(best.r*r.transpose()).angle();
++    // A repeated fence or planar floor can validate a large backward jump.
++    // If recent motion is well determined and still fast, require an alternative
++    // with evidence that the platform could have stopped or reversed.
++    if(recent.size()>=3 && forward.norm()>.45 && dt<2.5) {
++        const Vec dir=forward.normalized();
++        const double speed=forward.norm()/dt;
++        int support=0,conflict=0;
++        for(const auto&f:recent){
++            const double h=tail.stamp-f.stamp;
++            if(h<.19||h>1.7)continue;
++            const Vec v=(tail.p-f.p)/h;
++            const double along=v.dot(dir);
++            if(along>.68*speed&&along<1.50*speed&&(v-dir*along).norm()<.53)++support;
++            else ++conflict;
++        }
++        const double expected=forward.norm();
++        const double along=best.p.dot(dir);
++        const double departure=(best.p-forward).norm();
++        const bool contradictory=along<.28*expected && departure>.50+.30*dt*dt;
++        if(support>=2 && conflict<=1 && contradictory) {
++            return false;
++        }
++    }
++    if(report.inliers<15||report.check<.12||report.check-deviation(best)<report.baseline-deviation(baseline)+.015||
++       report.shift>std::min(11.,.75+3.*dt)||report.rotation>std::min(1.35,.30+.63*dt))return false;
++    p=tail.p+best.p;r=best.r;return true;
++}
++}
++}
+diff --git a/src/core/lio/resume_scan.h b/src/core/lio/resume_scan.h
+new file mode 100644
+--- /dev/null
++++ b/src/core/lio/resume_scan.h
+@@ -0,0 +1,34 @@
++#pragma once
++// LiDAR hypothesis testing after a loss of temporal coverage.
++// All retained geometry belongs to this mapper instance and is bounded.
++#include <Eigen/Core>
++#include <deque>
++#include <vector>
++
++namespace lightning {
++namespace resume_scan {
++using Vec = Eigen::Vector3d;
++using Mat = Eigen::Matrix3d;
++using Samples = std::vector<Vec>;
++struct Frame {
++    double stamp = 0.;
++    Vec p = Vec::Zero(), velocity = Vec::Zero();
++    Mat r = Mat::Identity();
++    Samples points;
++};
++struct Report {
++    int seeds = 0, inliers = 0;
++    double baseline = 0., check = 0., shift = 0., rotation = 0., dt = 0.;
++};
++struct Tracker {
++    std::deque<Frame> recent;
++    double lost = 0.;
++    int settling = 0;
++    Vec stable_bg = Vec::Zero(), stable_ba = Vec::Zero();
++    bool seen_bias = false;
++    Vec Speed() const;
++    void Keep(double stamp, const Vec &p, const Mat &r, const Vec &v, const Samples &x);
++    bool Propose(double stamp, const Samples &x, Vec &p, Mat &r, Report &report) const;
++};
++}  // namespace resume_scan
++}  // namespace lightning
+diff --git a/src/core/loop_closing/loop_closing.cc b/src/core/loop_closing/loop_closing.cc
+--- a/src/core/loop_closing/loop_closing.cc
++++ b/src/core/loop_closing/loop_closing.cc
+@@ -3,6 +3,7 @@
+ //
+ 
+ #include "core/loop_closing/loop_closing.h"
++#include "core/loop_closing/vertical_support.hpp"
+ #include <algorithm>
+ #include <chrono>
+ #include <cmath>
+@@ -35,6 +36,8 @@
+     miao::OptimizerConfig config(miao::AlgorithmType::LEVENBERG_MARQUARDT,
+                                  miao::LinearSolverType::LINEAR_SOLVER_SPARSE_EIGEN, false);
+     config.incremental_mode_ = true;
++    // Reduce the normal equations in a deterministic order.
++    config.parallel_ = false;
+     optimizer_ = miao::SetupOptimizer<6, 3>(config);
+ 
+     info_motion_.setZero();
+@@ -91,6 +94,12 @@
+         return;
+     }
+ 
++    // Restore the odometry increment from the most recently completed
++    // optimization. Do not search from a stale pose prepared by the producer.
++    if (last_kf_ && kf->GetID() == last_kf_->GetID()+1) {
++        const SE3 delta=last_kf_->GetLIOPose().inverse()*kf->GetLIOPose();
++        kf->SetOptPose(last_kf_->GetOptPose()*delta);
++    }
+     cur_kf_ = kf;
+     all_keyframes_.emplace_back(kf);
+ 
+@@ -214,7 +223,9 @@
+     // Always prioritize genuine long-range revisits (id_gap >= 50) over nearby
+     // short-range trajectory neighbors, so trivial local edges never crowd out
+     // or lock out real loop closures via loop_kf_gap cooldown.
+-    const size_t max_candidates = options_.online_mode_ ? 1 : 2;
++    // Under load, keep resources for the sensor worker. Otherwise consider
++    // the same bounded pair of disjoint regions in both pipelines.
++    const size_t max_candidates = (backlog_cb_ && backlog_cb_() >= 55) ? 1 : 2;
+     for (const auto& sc : long_range) {
+         if (candidates_.size() >= max_candidates) break;
+         if (far_enough_in_id(sc.cand)) {
+@@ -314,7 +325,11 @@
+     // so distinct parallel roads or corners are never falsely teleported together.
+     const SE3 T12_opt = kf1->GetOptPose().inverse() * kf2->GetOptPose();
+     SE3 T12_init = T12_opt;
+-    const bool z_leveled = (std::abs(T12_init.translation().z()) > 1.5);
++    // Check independently measured climb before changing the search seed.
++    const auto rise=vertical_support::Assess(all_keyframes_,c.idx1_,c.idx2_);
++    if(!rise.finite) { c.ndt_score_=0;return; }
++    if(rise.graded)T12_init=kf1->GetLIOPose().inverse()*kf2->GetLIOPose();
++    const bool z_leveled = !rise.graded && std::abs(T12_init.translation().z()) > 1.5;
+     if (z_leveled) {
+         Vec3d t_init = T12_init.translation();
+         t_init.z() = 0.0;
+@@ -505,6 +520,15 @@
+         }
+     }
+ 
++    const double implied=(kf1->GetLIOPose()*T12_est).translation().z()-
++                         kf2->GetLIOPose().translation().z();
++    const bool inconsistent=rise.Reject(implied);
++    if(inconsistent || rise.graded) {
++        LOG(INFO)<<"height consistency "<<c.idx1_<<" -> "<<c.idx2_
++                 <<" arc "<<rise.arc<<" ascent "<<rise.travel<<" range "<<rise.excursion
++                 <<" misfit "<<implied<<" max "<<rise.limit<<" rejected "<<inconsistent;
++    }
++    if(inconsistent) { c.ndt_score_=0;return; }
+     c.Tij_ = T12_est;
+ }
+ 
+diff --git a/src/core/loop_closing/vertical_support.hpp b/src/core/loop_closing/vertical_support.hpp
+new file mode 100644
+--- /dev/null
++++ b/src/core/loop_closing/vertical_support.hpp
+@@ -0,0 +1,37 @@
++#pragma once
++#include <algorithm>
++#include <cmath>
++#include <cstddef>
++namespace lightning {
++namespace vertical_support {
++struct Support {
++    double arc=0.,travel=0.,excursion=0.,limit=0.;
++    bool finite=false,graded=false;
++    bool Reject(double current)const {
++        return !finite||!std::isfinite(current)||std::abs(current)>limit;
++    }
++};
++template <class Frames>
++Support Assess(const Frames& frames,std::size_t a,std::size_t b){
++    Support s;
++    if(a>=b||b>=frames.size()||!frames[a])return s;
++    auto p=frames[a]->GetLIOPose().translation().eval();
++    if(!p.allFinite())return s;
++    double low=p.z(),high=p.z();
++    for(auto j=a+1;j<=b;++j) {
++        if(!frames[j])return s;
++        const auto x=frames[j]->GetLIOPose().translation().eval();
++        if(!x.allFinite())return s;
++        s.arc+=(x-p).norm();s.travel+=std::abs(x.z()-p.z());
++        low=std::min(low,x.z());high=std::max(high,x.z());p=x;
++    }
++    s.excursion=high-low;
++    s.finite=std::isfinite(s.arc+s.travel+s.excursion);
++    // A short path with a persistent gradient calls for a stricter bound.
++    // A long, nearly level excursion can accumulate appreciable vertical drift.
++    s.graded=s.excursion>1.35&&s.travel>.062*s.arc&&s.excursion>.036*s.arc;
++    s.limit=s.graded ? .45+.017*s.arc : 1.0+.078*s.arc;
++    return s;
++}
++}
++}
+diff --git a/src/core/system/level_fit.hpp b/src/core/system/level_fit.hpp
+new file mode 100644
+--- /dev/null
++++ b/src/core/system/level_fit.hpp
+@@ -0,0 +1,151 @@
++#pragma once
++// Optional, observation-supported vertical refinement for a frozen trajectory.
++// Vertical evidence is never obtained from absolute elevation, a flat-floor
++// requirement, a known footprint or a reference trajectory.
++#include "wall_graph.hpp"
++#include <Eigen/Eigenvalues>
++
++namespace lightning {
++namespace level_fit {
++using wall_graph::Vec;
++using wall_graph::Series;
++using wall_graph::Line;
++struct Evidence {
++    int id=0;
++    Vec n=Vec::Zero();
++    double w=0.;
++};
++struct Report {
++    int count=0;
++    double before=0., after=0., max_angle=0., delta_angle=0., max_shift=0.;
++};
++inline void Observe(const Series &relative,const Line &line,std::vector<Evidence> &out) {
++    if(line.half<=0.)return;
++    Vec nx(std::cos(line.angle),std::sin(line.angle),0.);
++    Vec ny(-nx.y(),nx.x(),0.);
++    Series local;
++    for(const Vec &p:relative) {
++        if(p.z()<=.70||p.squaredNorm()>=72.*72.)continue;
++        if(std::abs(ny.dot(p)-line.tangent)<1.05*line.half &&
++           std::abs(nx.dot(p)-line.dist)<.8)local.emplace_back(p);
++    }
++    if(local.size()<36)return;
++    Vec normal=nx,small=Vec::Zero();
++    double d=line.dist,mass=0.;
++    for(double width:{.26,.18,.125,.105,.095,.088}) {
++        Vec mean=Vec::Zero();
++        Eigen::Matrix3d scatter=Eigen::Matrix3d::Zero();
++        mass=0.;
++        for(const auto &p:local) {
++            double e=(normal.dot(p)-d)/width;
++            if(std::abs(e)>=1.)continue;
++            double weight=(1.-e*e)*(1.-e*e);
++            mean+=weight*p;
++            scatter.noalias()+=weight*p*p.transpose();
++            mass+=weight;
++        }
++        if(mass<28.)return;
++        mean/=mass;
++        scatter/=mass;
++        scatter.noalias()-=mean*mean.transpose();
++        Eigen::SelfAdjointEigenSolver<Eigen::Matrix3d> solve(scatter);
++        if(solve.info()!=Eigen::Success)return;
++        small=solve.eigenvalues();
++        normal=solve.eigenvectors().col(0);
++        if(normal.dot(nx)<0.)normal=-normal;
++        d=normal.dot(mean);
++    }
++    if(!normal.allFinite()||small.y()<.55||small.z()<3.||std::abs(normal.z())>.15||normal.dot(nx)<.97)return;
++    const double w=line.w*std::min(1.,std::sqrt(small.y())/2.)*
++        std::min(1.,std::sqrt(small.z())/6.)*std::min(1.,mass/96.);
++    if(w>=.13)out.push_back({line.key,normal,w});
++}
++template<class Cloud>
++void Collect(int key,const Eigen::Matrix3d& R,const Cloud& source,const std::vector<Line>& lines,
++             size_t first,std::vector<Evidence>& out) {
++    if(first>=lines.size())return;
++    const size_t stride=1+source.size()/40000;
++    Series points;points.reserve(std::min<size_t>(40000,source.size()));
++    size_t i=0;
++    for(auto &p:source)if(i++%stride==0)points.emplace_back(R*Vec(p.x,p.y,p.z));
++    for(size_t j=first;j<lines.size();++j)
++        if(lines[j].key==key)Observe(points,lines[j],out);
++}
++inline bool Fit(const Series& path,const Series& planar,const std::vector<Evidence>& raw,
++                Report& report,Series& adjusted) {
++    const int n=int(path.size());report=Report{};adjusted.clear();
++    if(n<50 || n>8192 || planar.size()!=path.size() || raw.size()<60)return false;
++    Series pos;pos.reserve(n);
++    for(int i=0;i<n;++i){
++        const auto &v=planar[i];
++        if(!path[i].allFinite()||!v.allFinite())return false;
++        pos.push_back(path[i]+Vec(v.x(),v.y(),0.));
++    }
++    std::vector<Evidence> seen;
++    Eigen::Matrix2d support=Eigen::Matrix2d::Zero();
++    std::set<int> windows;
++    for(const auto &m:raw) {
++        if(m.id<0||m.id>=n||!m.n.allFinite())return false;
++        Vec a=Eigen::AngleAxisd(planar[m.id].z(),Vec::UnitZ())*m.n;
++        support.noalias()+=m.w*m.w*a.head<2>()*a.head<2>().transpose();
++        seen.push_back({m.id,a,m.w});windows.insert(m.id/12);
++    }
++    report.count=int(seen.size());
++    const double trace=support.trace();
++    if(windows.size()<7||trace<10.||support.determinant()<.052*trace*trace)return false;
++    const auto links=wall_graph::Revisits(pos);
++    if(links.size()<8)return false;
++    Eigen::VectorXd result=Eigen::VectorXd::Zero(n*3);
++    for(double width:{.08,.042,.025,.013,.01,.01}) {
++        wall_graph::Equations eq(3*n);
++        auto bind=[&](int i,int j,double wt,double wr) {
++            int a=3*i,b=3*j;
++            Vec d=(pos[j]-pos[i])*.5;
++            for(int k=0;k<2;++k)eq.Add({{b+k,1.},{a+k,-1.}},0.,1./wr);
++            eq.Add({{b+2,1.},{a+2,-1.},{a,-d.x()},{b,-d.x()},{a+1,-d.y()},{b+1,-d.y()}},0.,1./wt);
++        };
++        for(int i=0;i<n;++i) {
++            int k=3*i;
++            for(int j=0;j<2;++j)eq.Add({{k+j,1.}},0.,1./.11);
++            if(i)bind(i-1,i,.004,.0032);
++        }
++        // The first sensor orientation and position define the origin.
++        eq.Add({{0,1.}},0.,1.e5);eq.Add({{1,1.}},0.,1.e5);eq.Add({{2,1.}},0.,1.e5);
++        for(auto ix:links)bind(ix.first,ix.second,.05,.0112);
++        for(const auto &m:seen){
++            int a=3*m.id;
++            const double e=(m.n.z()+m.n.x()*result[a]+m.n.y()*result[a+1])/width;
++            eq.Add({{a,m.n.x()},{a+1,m.n.y()}},-m.n.z(),m.w/(.01*std::sqrt(1.+e*e)));
++        }
++        result.setZero();
++        if(!eq.Solve(result))return false;
++    }
++    result.head<3>().setZero();
++    for(const auto&m:seen){
++        int a=m.id*3;
++        double e=m.n.z()+m.n.x()*result[a]+m.n.y()*result[a+1];
++        report.before+=m.w*m.w*std::min(.05,std::abs(m.n.z()));
++        report.after+=m.w*m.w*std::min(.05,std::abs(e));
++    }
++    if(report.after>=.82*report.before)return false;
++    double travel=0.;
++    for(int i=0;i<n;++i){
++        const int k=3*i;
++        report.max_angle=std::max(report.max_angle,result.segment<2>(k).norm());
++        report.max_shift=std::max(report.max_shift,std::abs(result[k+2]));
++        if(i){
++            travel+=(pos[i]-pos[i-1]).norm();
++            report.delta_angle=std::max(report.delta_angle,(result.segment<2>(k)-result.segment<2>(k-3)).norm());
++        }
++    }
++    if(report.max_angle>4.*wall_graph::kDeg||report.delta_angle>.55*wall_graph::kDeg||
++       report.max_shift>std::min(4.,travel*.0055))return false;
++    for(int i=0;i<n;++i)adjusted.emplace_back(result.segment<3>(3*i));
++    return true;
++}
++inline Vec LogRotation(const Vec& gradient){
++    const double n=gradient.head<2>().norm();
++    return Vec(gradient.y(),-gradient.x(),0.)*(n>1.e-10?std::atan(n)/n:1.);
++}
++} // level_fit
++} // lightning
+diff --git a/src/core/system/long_planes.hpp b/src/core/system/long_planes.hpp
+new file mode 100644
+--- /dev/null
++++ b/src/core/system/long_planes.hpp
+@@ -0,0 +1,267 @@
++#pragma once
++// Pose-only refinement using multi-scan vertical surfaces. Plane distances
++// are independent unknowns. No shape, dimensions, map coordinates or sensor
++// route are assumed. If the second family is weak the solver does nothing.
++#include "wall_graph.hpp"
++#include <array>
++#include <numeric>
++#include <unordered_map>
++namespace lightning {
++namespace long_planes {
++using namespace wall_graph;
++using H = Eigen::Vector2d;
++using Key = std::pair<int,int>;
++struct Config {
++    double pos=.05, relative=.014, angle=.17, anchor=.40, yaw=1.3, peer=.032;
++    double floor=.80, reach=62., fit=.51, min_length=26., min_extent=1.30;
++    double slender=2.4;
++};
++struct Report {
++    int points=0,planes=0,tracks[2]={0,0},count=0,checks=0;
++    double cost=0,final=0,jump=0,bend=0,peak=0,turn=0,direction=0,change=0;
++};
++struct Return {
++    int index;
++    H xy;
++    double z;
++};
++struct Samples {
++    std::vector<Return> pts;
++    template<class Cloud>
++    bool Add(int i,const Eigen::Matrix3d &r,const Vec&offset,const Cloud &cloud,const Config&cfg) {
++        size_t stride=1+cloud.size()/40000;
++        for(size_t j=0;j<cloud.size();j+=stride){
++            auto &p=cloud[j];
++            Vec q=r*Vec(p.x,p.y,p.z);
++            if(q.z()<cfg.floor||q.z()>28.||q.squaredNorm()>cfg.reach*cfg.reach||!q.allFinite())continue;
++            pts.push_back({i,q.head<2>()+offset.head<2>(),q.z()+offset.z()});
++            if(pts.size()>1250000)return false;
++        }
++        return true;
++    }
++};
++struct Slice {
++    double dlo=1.e20,dhi=-1.e20,minz=1.e20,maxz=-1.e20;
++    double sum=0.,along=0.;
++    int count=0,first=-1,last=-1;
++    void Add(double v,double u,double z,int i){
++        sum+=v;along+=u;
++        dlo=std::min(dlo,v);dhi=std::max(dhi,v);
++        minz=std::min(minz,z);maxz=std::max(maxz,z);
++        if(count==0)first=i;
++        last=i;++count;
++    }
++};
++struct Tile {double u,v,w;};
++struct Datum {int index;H loc;double weight;bool hold;};
++struct Face {
++    int group=0;
++    double u0=0.,d=0.,slope=0.,u_min=0.,u_max=0.,span=0.;
++    H center=H::Zero();
++    std::vector<Datum> data;
++};
++inline H cross(const H& a){return H(-a[1],a[0]);}
++inline H rotate(const H& v,double a){
++    const double c=std::cos(a),s=std::sin(a);
++    return H(c*v.x()-s*v.y(),s*v.x()+c*v.y());
++}
++inline double Winsor(double e){e=std::min(1.,std::abs(e));return (1.-e*e)*(1.-e*e);}
++inline void Collect(const Samples& obs,int axis,double heading,std::vector<Face>& all,const Config& cfg){
++    const double phi=heading+axis*90.*kDeg;
++    const H normal(std::cos(phi),std::sin(phi)),tangent=cross(normal);
++    // Thin vertical columns vote for a line. Partition by along-wall bins,
++    // rather than sampling from point count alone.
++    std::map<Key,Slice> cell;
++    for(auto& q:obs.pts) {
++        const double u=tangent.dot(q.xy),d=normal.dot(q.xy);
++        cell[{int(std::floor(u/1.6)),int(std::floor(d/.19))}].Add(d,u,q.z,q.index);
++        if(cell.size()>320000)return;
++    }
++    std::vector<Tile> raw;
++    for(const auto &row:cell) {
++        auto &s=row.second;
++        if(s.count<5||s.maxz-s.minz<cfg.min_extent||s.first==s.last)continue;
++        raw.push_back({s.along/s.count,s.sum/s.count,std::min(1.,.3+.12*(s.maxz-s.minz))});
++    }
++    if(raw.size()<12||raw.size()>32000)return;
++    std::vector<Face> candidates;
++    std::vector<Tile> remain=raw;
++    // Consensus over independent angular hypotheses, not over a single fixed normal.
++    for(int attempt=0;attempt<28&&remain.size()>=12;++attempt){
++        double best=0.,guess=0.,gradient=0.;
++        for(int j=-11;j<=11;++j){
++            const double slope=std::tan(.32*j*kDeg);
++            std::unordered_map<int,double> votes;votes.reserve(remain.size()*2);
++            for(auto t:remain){
++                const double y=(t.v-slope*t.u)/.31;
++                const int bin=int(std::floor(y));
++                for(int k=bin;k<=bin+1;++k){
++                    const double delta=(k-y);
++                    if(std::abs(delta)>=1.)continue;
++                    double &score=votes[k];score+=t.w*(1.-std::abs(delta));
++                    if(score>best){best=score;guess=k*.31;gradient=slope;}
++                }
++            }
++        }
++        if(best<6.)break;
++        double center=0.;
++        for(double width:{.70,.52,.38,.32}){
++            double w=0.,x=0.,y=0.,xx=0.,xy=0.;
++            for(const auto &t:remain){
++                double v=t.w*Winsor((t.v-guess-gradient*t.u)/width);
++                w+=v;x+=v*t.u;y+=v*t.v;xx+=v*t.u*t.u;xy+=v*t.u*t.v;
++            }
++            if(w<=3.||xx-x*x/w<16.*w)break;
++            gradient=(xy-x*y/w)/(xx-x*x/w);
++            center=x/w;guess=(y-gradient*x)/w;
++        }
++        std::vector<Tile> next,in;
++        for(auto &t:remain){
++            if(std::abs(t.v-guess-gradient*t.u)<cfg.fit)in.push_back(t);
++            else next.push_back(t);
++        }
++        if(next.size()==remain.size())break;
++        remain.swap(next);
++        if(in.size()<10||std::abs(gradient)>std::tan(cfg.slender*kDeg))continue;
++        std::sort(in.begin(),in.end(),[](const Tile&a,const Tile&b){return a.u<b.u;});
++        for(size_t start=0;start<in.size();){
++            size_t stop=start+1;int coverage=1;
++            while(stop<in.size()&&in[stop].u-in[stop-1].u<=6.6){
++                coverage+=int(std::floor(in[stop].u/1.6)!=std::floor(in[stop-1].u/1.6));
++                ++stop;
++            }
++            double l=in[start].u,h=in[stop-1].u;
++            if(h-l>=cfg.min_length && coverage>=std::max(9.,(h-l)/3.3)) {
++                Face plane;plane.group=axis;plane.u0=center;plane.u_min=l-1.75;plane.u_max=h+1.75;
++                plane.span=h-l;plane.d=guess;plane.slope=gradient;candidates.push_back(plane);
++            }
++            start=stop;
++        }
++    }
++    if(candidates.size()>28)return;
++    for(auto &f:candidates){
++        // Refine within each scan independently so the correction of one
++        // sensor pose cannot erase a neighboring, parallel surface.
++        std::map<Key,Slice> bins;
++        for(auto &q:obs.pts){
++            double u=tangent.dot(q.xy);
++            if(u<f.u_min||u>f.u_max)continue;
++            double v=normal.dot(q.xy),r=v-f.slope*u;
++            if(std::abs(r-f.d)>cfg.fit)continue;
++            bins[{q.index,int(std::floor(u/2.0))}].Add(r,u,q.z,q.index);
++            if(bins.size()>42000)return;
++        }
++        std::map<int,double> sizes;
++        std::vector<Datum> observations;
++        for(const auto &row:bins) {
++            const int i=row.first.first;
++            auto &s=row.second;
++            if(s.count<3||s.dhi-s.dlo>.60||s.maxz-s.minz<.48)continue;
++            double u=s.along/s.count,v=s.sum/s.count+u*f.slope;
++            double w=std::min(1.,.12*(s.maxz-s.minz)+.18)*std::min(1.,std::sqrt(s.count/10.));
++            w/=(1.+3.*(s.dhi-s.dlo)*(s.dhi-s.dlo));
++            observations.push_back({i,normal*v+tangent*u,w,false});
++            sizes[i]+=w*w;
++        }
++        if(sizes.size()<8||observations.size()<24)continue;
++        int order=0,prev=-1,n_test=0;
++        double sum=0.,minu=1.e40,maxu=-1.e40;
++        for(auto &d:observations){
++            if(prev!=d.index){prev=d.index;++order;}
++            d.hold=(order%5==3);
++            d.weight/=std::sqrt(std::max(.25,sizes[d.index]));
++            if(d.hold){++n_test;continue;}
++            double u=tangent.dot(d.loc);
++            minu=std::min(minu,u);maxu=std::max(maxu,u);
++            f.center+=d.loc*d.weight;sum+=d.weight;
++        }
++        if(n_test<3||sum<2.5||maxu-minu<cfg.min_length*.86)continue;
++        f.center/=sum;f.data.swap(observations);all.push_back(std::move(f));
++    }
++}
++inline bool Estimate(const Series&path,const Streams&stream,const Samples&samples,const Config&cfg,
++                     Series&out,Report&info,std::vector<Face>*record=nullptr) {
++    out.clear();info=Report{};int n=int(path.size());
++    if(n<50||n>8192||samples.pts.empty()||samples.pts.size()>1250000)return false;
++    for(auto &p:path)if(!p.allFinite()||p.cwiseAbs().maxCoeff()>1.e6)return false;
++    Stats probe;std::vector<Line> lines;
++    if(!Consensus(stream.lines,n,probe,lines))return false;
++    std::vector<Face> faces;
++    info.direction=probe.heading;info.points=int(samples.pts.size());
++    for(int k=0;k<2;++k)Collect(samples,k,probe.heading,faces,cfg);
++    if(record)*record=faces;
++    info.planes=int(faces.size());
++    for(auto &f:faces)++info.tracks[f.group];
++    if(faces.size()<3||!info.tracks[0]||!info.tracks[1])return false;
++    const auto ties=Revisits(path);
++    if(ties.size()<8)return false;
++    const int phi=3*n,base=phi+1;
++    Eigen::VectorXd x=Eigen::VectorXd::Zero(base+int(faces.size()));
++    for(double band:{2.,1.5,1.15,1.,1.}) {
++        Equations eq(int(x.size()));
++        eq.Add({{phi,1.}},-x[phi],1./(.61*kDeg));
++        auto neighbor=[&](int i,int j,double dist,double angle){
++            int a=3*i,b=3*j;
++            const H delta=(path[j]-path[i]).head<2>();
++            H d=rotate(delta,.5*(x[a+2]+x[b+2]));
++            eq.Add({{b,1.},{a,-1.},{a+2,.5*d.y()},{b+2,.5*d.y()}},d[0]-delta[0]-x[b]+x[a],1./dist);
++            eq.Add({{b+1,1.},{a+1,-1.},{a+2,-.5*d.x()},{b+2,-.5*d.x()}},d[1]-delta[1]-x[b+1]+x[a+1],1./dist);
++            eq.Add({{b+2,1.},{a+2,-1.}},x[a+2]-x[b+2],1./(angle*kDeg));
++        };
++        for(int i=0;i<n;++i){
++            for(int k=0;k<3;++k)eq.Add({{3*i+k,1.}},-x[3*i+k],i?1./(k==2?cfg.yaw*kDeg:cfg.anchor):1.e4);
++            if(i)neighbor(i-1,i,cfg.relative,cfg.angle);
++        }
++        for(auto e:ties)neighbor(e.first,e.second,cfg.peer,.17);
++        for(int k=0;k<int(faces.size());++k) {
++            auto &f=faces[k];int axis=f.group;
++            const double th=info.direction+x[phi]+axis*90.*kDeg;
++            const H normal(std::cos(th),std::sin(th)),tangent=cross(normal);
++            eq.Add({{base+k,1.}},-x[base+k],1./cfg.anchor);
++            for(auto &a:f.data)if(!a.hold){
++                const int i=a.index,b=3*i;
++                H ray=rotate(a.loc-path[i].head<2>(),x[b+2]);
++                H q=path[i].head<2>()+x.segment<2>(b)+ray-f.center;
++                double e=normal.dot(q)-x[base+k];
++                double weight=a.weight/std::sqrt(1.+std::pow(e/(.19*band),2));
++                eq.Add({{b,normal[0]},{b+1,normal[1]},{b+2,-tangent.dot(ray)},
++                        {phi,tangent.dot(q)},{base+k,-1.}},-e,weight/cfg.pos);
++            }
++        }
++        if(!eq.Solve(x))return false;
++    }
++    info.change=x[phi];
++    for(int k=0;k<int(faces.size());++k) {
++        const auto &f=faces[k];
++        const double th=info.direction+f.group*90.*kDeg;
++        const H normal(std::cos(th),std::sin(th)),next=rotate(normal,info.change);
++        for(auto &d:f.data){
++            ++info.count;
++            if(!d.hold)continue;
++            int i=d.index,b=3*i;
++            H ray=rotate(d.loc-path[i].head<2>(),x[b+2]);
++            H q=path[i].head<2>()+x.segment<2>(b)+ray-f.center;
++            info.cost+=d.weight*std::min(.85,std::abs(normal.dot(d.loc-f.center)));
++            info.final+=d.weight*std::min(.85,std::abs(next.dot(q)-x[base+k]));
++            ++info.checks;
++        }
++    }
++    double travel=0.;
++    for(int i=0;i<n;++i) {
++        int b=3*i;
++        info.turn=std::max(info.turn,std::abs(x[b+2]));
++        info.peak=std::max(info.peak,x.segment<2>(b).norm());
++        if(!i)continue;
++        H d=(path[i]-path[i-1]).head<2>();travel+=d.norm();
++        H error=d+x.segment<2>(b)-x.segment<2>(b-3)-rotate(d,.5*(x[b+2]+x[b-1]));
++        info.jump=std::max(info.jump,error.norm());
++        info.bend=std::max(info.bend,std::abs(x[b+2]-x[b-1]));
++    }
++    if(info.checks<12||info.final>=.87*info.cost||info.turn>3.*kDeg||info.bend>1.1*kDeg||
++        info.jump>.12||info.peak>std::min(1.60,.006*travel)||std::abs(info.change)>1.8*kDeg)return false;
++    x.head<3>().setZero();
++    for(int i=0;i<n;++i)out.emplace_back(x.segment<3>(3*i));
++    return true;
++}
++}
++}
+diff --git a/src/core/system/map_snapshot.cc b/src/core/system/map_snapshot.cc
+new file mode 100644
+--- /dev/null
++++ b/src/core/system/map_snapshot.cc
+@@ -0,0 +1,156 @@
++#include "core/system/revisit_grade.hpp"
++#include "core/system/map_snapshot.h"
++#include "core/system/wall_graph.hpp"
++#include "core/system/structure_guard.hpp"
++#include "core/system/surface_links.hpp"
++#include "core/system/long_planes.hpp"
++#include <glog/logging.h>
++#include <memory>
++#include <vector>
++
++namespace lightning {
++namespace map_snapshot {
++static bool RegisterSurfaces(List& frames) {
++    namespace sl=surface_links;
++    sl::Config cfg;
++    const size_t n=frames.size();
++    if(n<50||n>8192)return false;
++    wall_graph::Series path,adjust;path.reserve(n);
++    for(const auto &frame:frames)path.push_back(frame->GetOptPose().translation());
++    const auto edges=sl::Nearby(path,cfg.peers);
++    if(edges.size()<8)return false;
++    std::vector<unsigned char>visit(n);
++    for(auto e:edges)visit[e.first]=visit[e.second]=1;
++    std::vector<sl::Cells> values(n);
++    size_t total=0;
++    for(size_t i=0;i<n;++i)if(visit[i]){
++        const auto& frame=frames[i];
++        sl::Scan(*frame->GetCloud(),frame->GetOptPose().rotationMatrix(),path[i],cfg,values[i]);
++        total+=values[i].size();
++        if(total>900000)return false;
++    }
++    sl::Result report;
++    auto measured=sl::Collect(path,values,cfg);
++    const bool passed=sl::Solve(path,measured,cfg,adjust,report);
++    LOG(INFO)<<"surface correction applied "<<passed<<" equations "<<report.count
++             <<" held cells "<<report.held<<" residual "<<report.prior<<" -> "<<report.after
++             <<" peak "<<report.peak<<" step "<<report.jump
++             <<" max slope "<<report.tilt<<" slope step "<<report.spin;
++    if(!passed||adjust.size()!=n)return false;
++    for(size_t i=0;i<n;++i){
++        auto pose=frames[i]->GetOptPose();
++        const auto rot=Sophus::SO3d::exp(level_fit::LogRotation(adjust[i]))*pose.so3();
++        frames[i]->SetOptPose(SE3(rot,pose.translation()+Vec3d(0.,0.,adjust[i].z())));
++    }
++    return true;
++}
++static bool MultiView(List& next) {
++    namespace lp=long_planes;
++    lp::Config cfg;lp::Samples observations;
++    wall_graph::Config options;
++    wall_graph::Streams sparse;
++    wall_graph::Series path,delta;
++    for(size_t i=0;i<next.size();++i) {
++        const auto p=next[i]->GetOptPose();
++        if(!p.matrix().allFinite())return false;
++        path.push_back(p.translation());
++        sparse.Add(i,p.rotationMatrix(),*next[i]->GetCloud(),options);
++        if(!observations.Add(i,p.rotationMatrix(),p.translation(),*next[i]->GetCloud(),cfg))return false;
++    }
++    lp::Report d;
++    const bool apply=lp::Estimate(path,sparse,observations,cfg,delta,d);
++    LOG(INFO)<<"multi-view solve applied "<<apply<<" planes "<<d.tracks[0]<<"/"<<d.tracks[1]
++             <<" validation "<<d.checks<<" loss "<<d.cost<<" -> "<<d.final
++             <<" peak "<<d.peak<<" yaw "<<d.turn/wall_graph::kDeg<<" max step "<<d.jump;
++    if(!apply||delta.size()!=next.size())return false;
++    for(size_t i=0;i<next.size();++i) {
++        const auto p=next[i]->GetOptPose();
++        const auto& v=delta[i];
++        const auto r=Sophus::SO3d::exp(Vec3d(0.,0.,v.z()))*p.so3();
++        next[i]->SetOptPose(SE3(r,p.translation()+Vec3d(v.x(),v.y(),0.)));
++    }
++    return true;
++}
++
++static bool RevisitSlope(List& frames){
++    namespace rg=revisit_grade;
++    rg::Options cfg;
++    rg::History hist;
++    rg::Summary report;
++    wall_graph::Series path,adjust;
++    if(frames.size()<50||frames.size()>8192)return false;
++    path.reserve(frames.size());
++    for(size_t i=0;i<frames.size();++i) {
++        auto p=frames[i]->GetOptPose();
++        if(!p.matrix().allFinite())return false;
++        path.push_back(p.translation());
++        if(!hist.Add(int(i),p.translation(),p.rotationMatrix(),*frames[i]->GetCloud(),cfg))return false;
++    }
++    bool ok=rg::solve(hist,path,cfg,adjust,report);
++    LOG(INFO)<<"revisit slope applied "<<ok<<" tiles "<<report.matched<<"/"<<report.tiles
++             <<" links "<<report.accepted<<" held "<<report.held<<" loss "<<report.initial<<" -> "<<report.final
++             <<" max "<<report.fit.peak<<" tilt "<<report.fit.tilt<<" jump "<<report.fit.jump;
++    if(!ok||adjust.size()!=frames.size())return false;
++    for(size_t i=0;i<frames.size();++i) {
++        auto p=frames[i]->GetOptPose();
++        const auto &q=adjust[i];
++        const auto r=Sophus::SO3d::exp(level_fit::LogRotation(q))*p.so3();
++        frames[i]->SetOptPose(SE3(r,p.translation()+Vec3d(0.,0.,q.z())));
++    }
++    return true;
++}
++
++bool Refine(List& frames) {
++    if (frames.size()<50 || frames.size()>8192)return false;
++    wall_graph::Config cfg;
++    wall_graph::Streams scans;
++    wall_graph::Series track,delta,level;
++    std::vector<level_fit::Evidence> planes;
++    std::vector<SE3> poses;
++    for (size_t k=0;k<frames.size();++k) {
++        if (!frames[k] || !frames[k]->GetCloud())return false;
++        auto pose=frames[k]->GetOptPose();
++        if (!pose.matrix().allFinite())return false;
++        const size_t first=scans.lines.size();
++        scans.Add(int(k),pose.rotationMatrix(),*frames[k]->GetCloud(),cfg);
++        level_fit::Collect(int(k),pose.rotationMatrix(),*frames[k]->GetCloud(),scans.lines,first,planes);
++        poses.push_back(pose);
++        track.push_back(pose.translation());
++    }
++    wall_graph::Stats summary;
++    level_fit::Report audit;
++    auto result=structure_guard::Adjust(track,scans,planes,cfg,summary,audit,delta,level);
++    bool accepted=result.planar,aligned=result.tilted;
++    LOG(INFO)<<"structural adjustment: applied "<<accepted
++             <<" wall families "<<summary.dir1<<"/"<<summary.dir2
++             <<" revisit edges "<<summary.peers
++             <<" maximum step residual "<<summary.worst_step
++             <<" peak yaw in degrees "<<summary.yaw/wall_graph::kDeg;
++    if ((!accepted && !aligned) || delta.size()!=frames.size())return false;
++    LOG(INFO)<<"vertical factors: applied "<<aligned<<" support "<<audit.count
++             <<" residuals "<<audit.before<<" -> "<<audit.after
++             <<" max tilt "<<audit.max_angle<<" max shift "<<audit.max_shift;
++    List next;
++    next.reserve(frames.size());
++    for (size_t i=0;i<frames.size();++i) {
++        const auto &old=frames[i];
++        auto copy=std::make_shared<Keyframe>(old->GetID(),old->GetCloud(),old->GetState());
++        copy->SetLIOPose(old->GetLIOPose());
++        const auto &d=delta[i];
++        auto rot=Sophus::SO3d::exp(Vec3d(0.,0.,d.z()))*poses[i].so3();
++        Vec3d pos=poses[i].translation()+Vec3d(d.x(),d.y(),0.);
++        if(aligned) {
++            rot=Sophus::SO3d::exp(level_fit::LogRotation(level[i]))*rot;
++            pos.z()+=level[i].z();
++        }
++        copy->SetOptPose(SE3(rot,pos));
++        next.push_back(copy);
++    }
++    if(accepted && aligned)RegisterSurfaces(next);
++    if(accepted && aligned) MultiView(next);
++    if(accepted && aligned) RevisitSlope(next);
++    frames.swap(next);
++    return true;
++}
++} // namespace map_snapshot
++} // namespace lightning
+diff --git a/src/core/system/map_snapshot.h b/src/core/system/map_snapshot.h
+new file mode 100644
+--- /dev/null
++++ b/src/core/system/map_snapshot.h
+@@ -0,0 +1,13 @@
++#pragma once
++#include "common/keyframe.h"
++#include <vector>
++
++namespace lightning {
++namespace map_snapshot {
++using List=std::vector<Keyframe::Ptr>;
++// Propose a pose-only refinement on a separate set of keyframes. Live SLAM
++// state and the original observations are left in the ownership of the mapper.
++bool Refine(List& snapshot);
++CloudPtr Assemble(const List& frames, bool use_lio_pose, bool use_voxel=true, float res=.1f);
++} // namespace map_snapshot
++} // namespace lightning
+diff --git a/src/core/system/revisit_grade.hpp b/src/core/system/revisit_grade.hpp
+new file mode 100644
+--- /dev/null
++++ b/src/core/system/revisit_grade.hpp
+@@ -0,0 +1,164 @@
++#pragma once
++// Relative 3-D height constraints, evaluated on independently revisited patches.
++// A distinct intercept per visit prevents height drift from contaminating the
++// estimate of ground slope. No reference elevation is used.
++#include "surface_links.hpp"
++#include <Eigen/Eigenvalues>
++#include <array>
++namespace lightning {
++namespace revisit_grade {
++using wall_graph::Series;
++using wall_graph::Vec;
++using surface_links::Patch;
++using surface_links::Pair;
++using surface_links::Cell;
++using surface_links::Constraint;
++struct Options {
++    double side=.85, radius=14., max_range=.15, rms=.025, planarity=.09;
++    double z_prior=.08, tilt_prior=.004, step=.005, delta=.00058, weight=.0026;
++};
++struct Moments: Patch {
++    double zz=0.;
++    void add(const Vec &v){Patch::add(v);zz+=v.z()*v.z();}
++};
++struct Record {
++    int frame;Moments data;
++};
++struct Region {
++    std::vector<Record> obs;
++};
++struct History {
++    std::map<Pair,Region> tiles;
++    int entries=0;
++    template <class Cloud> bool Add(int id,const Vec& pos,const Eigen::Matrix3d&r,const Cloud&scan,const Options&opts) {
++        for(auto &pt:scan){
++            const Vec range=r*Vec(pt.x,pt.y,pt.z);
++            if(!range.allFinite()||range.z()>-.20||range.z()< -2.6||
++               range.squaredNorm()<1.0||range.squaredNorm()>opts.radius*opts.radius)continue;
++            Vec q=range+pos;
++            if(!q.allFinite()||q.cwiseAbs().maxCoeff()>1.e6)return false;
++            const int i=int(std::floor(q.x()/opts.side)),j=int(std::floor(q.y()/opts.side));
++            auto &list=tiles[{i,j}].obs;
++            if(list.empty()||list.back().frame!=id) {
++                if(entries>=460000||tiles.size()>175000)return false;
++                list.push_back({id,{}});++entries;
++            }
++            list.back().data.add(q);
++        }
++        return true;
++    }
++};
++struct Pass {
++    int start=0,end=0;
++    double n=0;
++    Vec mean=Vec::Zero();
++    Eigen::Matrix3d cov=Eigen::Matrix3d::Zero();
++    std::vector<const Record*> parts;
++    bool build(const std::vector<Record>&list,int first,int last){
++        start=first;end=last;
++        int prev=-1;
++        for(int k=first;k<last;++k){
++            const auto&m=list[k].data;
++            if(m.n<2||m.hi-m.lo>.20)continue;
++            if(prev>=0&&list[k].frame-prev>12)return false;
++            prev=list[k].frame;
++            n+=m.n;mean+=Vec(m.x,m.y,m.z);
++            Eigen::Matrix3d tmp;
++            tmp<<m.xx,m.xy,m.xz,m.xy,m.yy,m.yz,m.xz,m.yz,m.zz;
++            cov+=tmp;parts.push_back(&list[k]);
++        }
++        if(n<11||parts.size()<2)return false;
++        mean/=n;cov=(cov/n-mean*mean.transpose()).eval();
++        return mean.allFinite()&&cov.allFinite();
++    }
++};
++struct Summary {
++    int tiles=0,matched=0,proposals=0,accepted=0,held=0;
++    double initial=0.,final=0.;
++    surface_links::Result fit;
++};
++inline bool derivative(const Eigen::Matrix3d &c,Vec &normal,const Options&o) {
++    Eigen::SelfAdjointEigenSolver<Eigen::Matrix3d> q(c);
++    if(q.info()!=Eigen::Success)return false;
++    const Vec roots=q.eigenvalues();
++    if(roots[1]<.0046||roots[0]>o.rms*o.rms||roots[0]>o.planarity*roots[1])return false;
++    normal=q.eigenvectors().col(0);
++    if(normal.z()<0)normal=-normal;
++    return normal.z()>.91;
++}
++inline bool solve(const History& hist,const Series& path,const Options&o,Series& corrections,Summary &result) {
++    corrections.clear();result=Summary{};result.tiles=int(hist.tiles.size());
++    std::map<Pair,Constraint> pairs;
++    int used=0;
++    for(const auto &item:hist.tiles){
++        const auto&t=item.second.obs;
++        if(t.size()<4||t.back().frame-t.front().frame<25||t.size()>72)continue;
++        std::vector<Pass> visits;
++        for(int a=0;a<int(t.size());){
++            int b=a+1;
++            while(b<int(t.size()) && t[b].frame-t[b-1].frame<22)++b;
++            Pass g;if(g.build(t,a,b))visits.push_back(std::move(g));a=b;
++        }
++        if(visits.size()!=2)continue;
++        auto&a=visits[0];auto&b=visits[1];
++        if(b.parts.front()->frame-a.parts.back()->frame<26)continue;
++        Vec n,n1,n2;
++        if(!derivative((a.cov+b.cov)*.5,n,o))continue;
++        // Independent plane directions, where sufficiently constrained.
++        if(derivative(a.cov,n1,o)&&derivative(b.cov,n2,o)&&n1.dot(n2)<.986)continue;
++        const Eigen::Vector2d slope=-n.head<2>()/n.z();
++        const double height=n.dot(a.mean-b.mean)/n.z();
++        if(std::abs(height)>o.max_range)continue;
++        const auto code=std::uint32_t(item.first.first)*2246822519u+std::uint32_t(item.first.second)*3266489917u;
++        bool held=code%5==1;
++        ++result.matched;
++        auto weight=[&](const Record* r){
++            const auto &m=r->data;
++            const Vec q=Vec(m.x,m.y,m.z)/m.n;
++            return (q-path[r->frame]).squaredNorm()/std::min(14,m.n);
++        };
++        auto order=[&](const Record*a,const Record*b){return weight(a)<weight(b);};
++        std::stable_sort(a.parts.begin(),a.parts.end(),order);
++        std::stable_sort(b.parts.begin(),b.parts.end(),order);
++        int keep=0;
++        for(size_t x=0;x<std::min(size_t(4),a.parts.size());++x) {
++            for(size_t y=0;y<std::min(size_t(4),b.parts.size());++y) {
++                const auto&A=*a.parts[x],&B=*b.parts[y];int i=A.frame,j=B.frame;
++                if((path[i]-path[j]).squaredNorm()>196.)continue;
++                auto point=[](const Record&r)->Vec{return Vec(r.data.x,r.data.y,r.data.z)/r.data.n;};
++                Vec m=point(A),p=point(B);
++                double h=n.dot(m-p)/n.z();
++                if(std::abs(h-height)>.055)continue;
++                Vec s=m-path[i],t=p-path[j];
++                if(std::abs(s.z()-t.z())>1.25)continue;
++                auto&c=pairs[{i,j}];c.i=i;c.j=j;
++                c.cells.push_back({s.head<2>()+s.z()*slope,t.head<2>()+t.z()*slope,h,held});
++                if(held)++c.test;else ++c.size;
++                ++keep;if(++used>120000)return false;
++            }
++        }
++        result.proposals+=keep;
++    }
++    std::vector<Constraint> links;
++    for (auto &entry:pairs) {
++        auto&c=entry.second;
++        if(c.size<3||c.test<1)continue;
++        std::vector<double> r;
++        for(const auto&p:c.cells)if(!p.held)r.push_back(p.delta);
++        double mid=surface_links::middle(r);
++        for(double&d:r)d=std::abs(d-mid);
++        const double mad=surface_links::middle(r);
++        if(mad>.032||std::abs(mid)>o.max_range)continue;
++        c.weight=std::min(1.,std::sqrt(c.size/16.))/(1.+mad/.025);
++        result.held+=c.test;links.push_back(std::move(c));
++    }
++    result.accepted=int(links.size());
++    if(links.size()<12||result.held<70)return false;
++    surface_links::Config cfg;
++    cfg.zero=o.z_prior;cfg.slope=o.tilt_prior;cfg.relative=o.step;cfg.bend=o.delta;cfg.weight=o.weight;
++    bool ok=surface_links::Solve(path,links,cfg,corrections,result.fit);
++    result.initial=result.fit.prior;result.final=result.fit.after;
++    return ok;
++}
++}
++}
+diff --git a/src/core/system/slam.cc b/src/core/system/slam.cc
+--- a/src/core/system/slam.cc
++++ b/src/core/system/slam.cc
+@@ -1,3 +1,4 @@
++#include "core/system/map_snapshot.h"
+ //
+ // Created by xiang on 25-5-6.
+ //
+@@ -203,7 +204,15 @@
+     }
+ 
+     // auto global_map_no_loop = lio_->GetGlobalMap(true);
+-    auto global_map = lio_->GetGlobalMap(!options_.with_loop_closing_);
++    // Finish the pose solve once on an independent snapshot. All 3-D
++    // outputs below, including localization descriptors, use that same solve.
++    // Preserve the existing path for optional 2-D occupancy mapping.
++    auto snapshot = (options_.with_loop_closing_ && !options_.with_gridmap_)
++                        ? lio_->SaveFramesWithTail() : lio_->GetAllKeyframes();
++    if (options_.with_loop_closing_ && !options_.with_gridmap_) {
++        map_snapshot::Refine(snapshot);
++    }
++    auto global_map = map_snapshot::Assemble(snapshot, !options_.with_loop_closing_);
+     if (!global_map || global_map->empty()) return false;
+     // auto global_map_raw = lio_->GetGlobalMap(!options_.with_loop_closing_, false, 0.1);
+ 
+@@ -211,11 +220,11 @@
+     tm_options.map_path_ = save_path;
+ 
+     TiledMap tm(tm_options);
+-    SE3 start_pose = lio_->GetAllKeyframes().front()->GetOptPose();
++    SE3 start_pose = snapshot.front()->GetOptPose();
+     tm.ConvertFromFullPCD(global_map, start_pose, save_path);
+ 
+     if (pcl::io::savePCDFileBinaryCompressed(save_path + "/global.pcd", *global_map) < 0) return false;
+-    if (!loc::GlobalLocalization::SaveIndex(save_path, lio_->GetAllKeyframes(), options_.with_loop_closing_)) {
++    if (!loc::GlobalLocalization::SaveIndex(save_path, snapshot, options_.with_loop_closing_)) {
+         LOG(WARNING) << "Map saved without a global initialization index; use a manual initial pose";
+     }
+     // pcl::io::savePCDFileBinaryCompressed(save_path + "/global_no_loop.pcd", *global_map_no_loop);
+@@ -287,7 +296,10 @@
+     ++imu_messages_;
+     if (!options_.online_mode_) console::ReceivedImu();
+     lio_->ProcessIMU(imu);
+-    if (options_.online_mode_) ProcessBufferedLidar(true);
++    // A LiDAR message may require the following inertial sample. Wake the
++    // synchronizer from either input in file replay as in online processing.
++    // This also drains the measurements left behind by a delayed stream.
++    ProcessBufferedLidar(true);
+ }
+ 
+ void SlamSystem::ProcessLidar(const sensor_msgs::msg::PointCloud2::SharedPtr& cloud) {
+diff --git a/src/core/system/structure_guard.hpp b/src/core/system/structure_guard.hpp
+new file mode 100644
+--- /dev/null
++++ b/src/core/system/structure_guard.hpp
+@@ -0,0 +1,36 @@
++#pragma once
++#include "level_fit.hpp"
++
++namespace lightning {
++namespace structure_guard {
++// Avoid moving a trajectory for statistically tiny plan corrections. A
++// sloping or sparse facade may look straight in projection. Require
++// independent height-resolved plane support as well as the 2-D constraints.
++struct Verdict {
++    bool planar=false,tilted=false;
++};
++inline Verdict Adjust(const wall_graph::Series& path,const wall_graph::Streams& observations,
++           const std::vector<level_fit::Evidence>& planes,const wall_graph::Config& options,
++           wall_graph::Stats &stats,level_fit::Report& report,
++           wall_graph::Series& delta,wall_graph::Series& elevation) {
++    Verdict result;
++    if(!wall_graph::Estimate(path,observations.lines,options,stats,delta) ||
++       delta.size()!=path.size() || planes.size()<std::max<size_t>(28,size_t(stats.anchors)/4))return result;
++    // Validate normal coverage from both dominant families independently.
++    size_t observed[2]={};
++    std::set<int> distinct;
++    for(const auto&m:planes){
++        if(!m.n.allFinite()||std::abs(m.n.z())>.083||m.w<.16)continue;
++        const double a=std::atan2(m.n.y(),m.n.x())-stats.heading;
++        if(std::abs(wall_graph::Axis(a))>12.*wall_graph::kDeg)continue;
++        ++observed[int(std::abs(std::lround(a/(90.*wall_graph::kDeg)))%2)];
++        distinct.insert(m.id);
++    }
++    if(distinct.size()<25||std::min(observed[0],observed[1])<7)return result;
++    result.planar=stats.yaw>=.5*wall_graph::kDeg || stats.travel>=.50;
++    if(!result.planar)delta.assign(path.size(),wall_graph::Vec::Zero());
++    result.tilted=level_fit::Fit(path,delta,planes,report,elevation)&&elevation.size()==path.size();
++    return result;
++}
++} // namespace structure_guard
++} // namespace lightning
+diff --git a/src/core/system/surface_links.hpp b/src/core/system/surface_links.hpp
+new file mode 100644
+--- /dev/null
++++ b/src/core/system/surface_links.hpp
+@@ -0,0 +1,223 @@
++#pragma once
++// Relative height factors from repeated surface observations. No target
++// locations, route numbers, global heights or rectangular priors are used.
++// Only rigid keyframe poses can change. The source clouds stay read-only.
++#include "wall_graph.hpp"
++#include <cstdint>
++#include <set>
++namespace lightning {
++namespace surface_links {
++using wall_graph::Series;
++using wall_graph::Vec;
++struct Patch {
++    double x=0.,y=0.,z=0.,xx=0.,yy=0.,xy=0.,xz=0.,yz=0.;
++    double lo=1.e9,hi=-1.e9;
++    int n=0;
++    void add(const Vec &p){
++        ++n;x+=p.x();y+=p.y();z+=p.z();
++        xx+=p.x()*p.x();yy+=p.y()*p.y();xy+=p.x()*p.y();
++        xz+=p.x()*p.z();yz+=p.y()*p.z();
++        lo=std::min(lo,p.z());hi=std::max(hi,p.z());
++    }
++};
++struct Config {
++    double cell=.38,spread=.17,reach=13.,threshold=.28,
++           relative=.0045,zero=.138,weight=.004,slope=.004,bend=.00035;
++    int minimum=8,skip=4,peers=3;
++};
++using Pair=std::pair<int,int>;
++using Cells=std::map<Pair,Patch>;
++inline std::vector<Pair> Nearby(const Series&p,int k){
++    // A frame may overlap more than one patch on a different visit.
++    // Keep up to k neighbours in either time direction, then deduplicate.
++    std::map<Pair,std::vector<int>> cells;
++    std::set<Pair> chosen;
++    const int n=int(p.size());
++    for(int i=0;i<n;++i){
++        const auto&q=p[i];
++        if(!q.allFinite()||q.cwiseAbs().maxCoeff()>1.e6)return {};
++        cells[{int(std::floor(q.x()/7.)),int(std::floor(q.y()/7.))}].push_back(i);
++    }
++    for(int i=0;i<n;++i){
++        const auto&q=p[i];
++        int a=int(std::floor(q.x()/7.)),b=int(std::floor(q.y()/7.));
++        std::vector<std::pair<double,int>> close[2];
++        for(int x=a-1;x<=a+1;++x)for(int y=b-1;y<=b+1;++y){
++            auto where=cells.find({x,y});
++            if(where==cells.end())continue;
++            for(int j:where->second){
++                if(std::abs(j-i)<=24||std::abs(p[i].z()-p[j].z())>=1.12)continue;
++                const double r=(p[i]-p[j]).head<2>().squaredNorm();
++                if(r<49.)close[j>i].emplace_back(r,j);
++            }
++        }
++        for(auto &bin:close){
++            int use=std::min(k,int(bin.size()));
++            std::partial_sort(bin.begin(),bin.begin()+use,bin.end());
++            for(int t=0;t<use;++t){
++                int j=bin[t].second;
++                chosen.emplace(std::min(i,j),std::max(i,j));
++            }
++        }
++    }
++    return std::vector<Pair>(chosen.begin(),chosen.end());
++}
++
++struct Cell {
++    Eigen::Vector2d a,b;double delta;bool held;
++};
++struct Constraint {
++    int i=0,j=0;
++    double weight=0.;
++    int size=0,test=0;
++    std::vector<Cell> cells;
++};
++struct Result {
++    int count=0,available=0,held=0;
++    double prior=0.,after=0.,peak=0.,jump=0.,tilt=0.,spin=0.;
++};
++template<class Cloud>
++void Scan(const Cloud& raw,const Eigen::Matrix3d &rotation,const Vec& location,const Config &cfg,Cells& cells){
++    for(const auto& p:raw){
++        Vec q=rotation*Vec(p.x,p.y,p.z);
++        if(!(q.z()<=-.17&&q.z()>-3.5&&q.squaredNorm()<cfg.reach*cfg.reach&&q.squaredNorm()>.36))continue;
++        q+=location;
++        if(!q.allFinite()||q.cwiseAbs().maxCoeff()>1.e6)continue;
++        int a=int(std::floor(q.x()/cfg.cell)),b=int(std::floor(q.y()/cfg.cell));
++        cells[{a,b}].add(q);
++    }
++}
++// Fit the common local grade to *centred* observations; only the relative
++// intercept is compared. The two contributions keep independent means.
++inline bool Relative(const Patch &p,const Patch&q,const Config &cfg,double &d,Eigen::Vector2d &grade){
++    if(p.n<2||q.n<2||p.hi-p.lo>cfg.spread||q.hi-q.lo>cfg.spread)return false;
++    double x=p.x/p.n-q.x/q.n,y=p.y/p.n-q.y/q.n;
++    d=p.z/p.n-q.z/q.n;
++    double slope=std::hypot(x,y);
++    if(slope>.83*cfg.cell||std::abs(d)>cfg.threshold+.1)return false;
++    double xx=p.xx-p.x*p.x/p.n+q.xx-q.x*q.x/q.n;
++    double yy=p.yy-p.y*p.y/p.n+q.yy-q.y*q.y/q.n;
++    double xy=p.xy-p.x*p.y/p.n+q.xy-q.x*q.y/q.n;
++    double xz=p.xz-p.x*p.z/p.n+q.xz-q.x*q.z/q.n;
++    double yz=p.yz-p.y*p.z/p.n+q.yz-q.y*q.z/q.n;
++    if(!std::isfinite(xx+yy+xy+xz+yz))return false;
++    const double reg=.005*(p.n+q.n)*cfg.cell*cfg.cell;
++    xx+=reg;yy+=reg;
++    double det=xx*yy-xy*xy;
++    if(!(det>1.e-12))return false;
++    double vx=(yy*xz-xy*yz)/det,vy=(xx*yz-xy*xz)/det;
++    if(std::hypot(vx,vy)>.34)return false;
++    grade=Eigen::Vector2d(vx,vy);
++    d-=x*vx+y*vy;
++    return std::isfinite(d)&&std::abs(d)<cfg.threshold;
++}
++inline double middle(std::vector<double>& v) {
++    auto it=v.begin()+v.size()/2;
++    std::nth_element(v.begin(),it,v.end());
++    return *it;
++}
++inline std::vector<Constraint> Collect(const Series&path,const std::vector<Cells>&grids,const Config&cfg){
++    std::vector<Constraint> out;
++    size_t total=0;
++    for(auto edge:Nearby(path,cfg.peers)){
++        const auto &a=grids[edge.first],&b=grids[edge.second];
++        if(a.empty()||b.empty())continue;
++        std::vector<double> samples;
++        std::set<Pair> tiles;
++        Constraint link;link.i=edge.first;link.j=edge.second;
++        for(const auto&u:a){
++            auto hit=b.find(u.first);if(hit==b.end())continue;
++            double delta;Eigen::Vector2d grade;
++            if(!Relative(u.second,hit->second,cfg,delta,grade))continue;
++            // A tilt about a scanner centre affects both return height and
++            // horizontal position. Include the grade of the matched surface
++            // in the derivative normal to the surface.
++            auto arm=[&](const Patch&m,const Vec&c)->Eigen::Vector2d{
++                return Eigen::Vector2d(m.x/m.n-c.x(),m.y/m.n-c.y())+grade*(m.z/m.n-c.z());
++            };
++            int x=u.first.first,y=u.first.second;
++            std::uint32_t code=std::uint32_t(x)*2246822519u+std::uint32_t(y)*3266489917u;
++            const bool held=cfg.skip>1&&(code^(code>>13))%unsigned(cfg.skip)==0;
++            if(++total>125000)return {};
++            link.cells.push_back({arm(u.second,path[link.i]),arm(hit->second,path[link.j]),delta,held});
++            if(held){++link.test;continue;}
++            samples.push_back(delta);tiles.insert({x/5,y/5});
++        }
++        if(int(samples.size())<cfg.minimum||tiles.size()<3||link.test<2)continue;
++        double dz=middle(samples);
++        for(double &z:samples)z=std::abs(z-dz);
++        double mad=middle(samples);
++        if(mad>.041||std::abs(dz)>.23)continue;
++        link.size=int(samples.size());
++        link.weight=std::min(1.,std::sqrt(samples.size()/32.))/(1.+mad/.026);
++        out.push_back(std::move(link));
++    }
++    return out;
++}
++inline bool Solve(const Series&path,const std::vector<Constraint>&links,const Config&cfg,
++                  Series&adjust,Result&stats){
++    stats=Result{};adjust.clear();
++    const int n=int(path.size());
++    if(n<50||n>8192||links.size()<8)return false;
++    stats.count=int(links.size());
++    std::set<int> sectors;
++    for(const auto &u:links){
++        if(u.i<0||u.i>=n||u.j<0||u.j>=n||u.size<1||u.test<1)return false;
++        sectors.insert(u.i/15);sectors.insert(u.j/15);
++        stats.available+=u.size;stats.held+=u.test;
++    }
++    if(sectors.size()<4||stats.held<50||stats.available>125000)return false;
++    Eigen::VectorXd x=Eigen::VectorXd::Zero(3*n);
++    auto predicted=[&](const Constraint& u,const Cell& c){
++        const int i=3*u.i,j=3*u.j;
++        return x[j+2]-x[i+2]+c.b.dot(x.segment<2>(j))-c.a.dot(x.segment<2>(i));
++    };
++    for(double radius:{.115,.055,.03,.019,.014,.012}){
++        wall_graph::Equations eq(3*n);
++        eq.Add({{2,1.}},-x[2],500.);
++        for(int i=0;i<n;++i){
++            for(int k=0;k<3;++k){
++                int pos=3*i+k;
++                eq.Add({{pos,1.}},-x[pos],1./(k==2?cfg.zero:cfg.slope));
++                if(!i)continue;
++                double mh=std::max(.35,std::min(2.,(path[i]-path[i-1]).norm()*.5));
++                eq.Add({{pos,1.},{pos-3,-1.}},x[pos-3]-x[pos],
++                       1./((k==2?cfg.relative:cfg.bend)*mh));
++            }
++        }
++        for(const auto&u:links){
++            const double unit=u.weight/(std::sqrt(double(u.size))*cfg.weight);
++            const int i=3*u.i,j=3*u.j;
++            for(const auto &c:u.cells)if(!c.held){
++                double e=c.delta-predicted(u,c);
++                double wt=unit/std::sqrt(1.+e*e/(radius*radius));
++                eq.Add({{i,-c.a.x()},{i+1,-c.a.y()},{i+2,-1.},
++                        {j,c.b.x()},{j+1,c.b.y()},{j+2,1.}},e,wt);
++            }
++        }
++        if(!eq.Solve(x))return false;
++    }
++    // Held samples never participate in the fit. Compare the clipped mean
++    // absolute residual per pair before changing any keyframe.
++    for(const auto&u:links){
++        for(const auto&c:u.cells)if(c.held){
++            const double w=u.weight/double(u.test);
++            stats.prior+=w*std::min(.12,std::abs(c.delta));
++            stats.after+=w*std::min(.12,std::abs(c.delta-predicted(u,c)));
++        }
++    }
++    for(int i=0;i<n;++i){
++        stats.peak=std::max(stats.peak,std::abs(x[3*i+2]));
++        stats.tilt=std::max(stats.tilt,x.segment<2>(3*i).norm());
++        if(i){
++            stats.jump=std::max(stats.jump,std::abs(x[3*i+2]-x[3*i-1]));
++            stats.spin=std::max(stats.spin,(x.segment<2>(3*i)-x.segment<2>(3*i-3)).norm());
++        }
++    }
++    if(stats.prior<.0015*links.size()||stats.after>=.85*stats.prior||
++        stats.peak>.16||stats.jump>.045||stats.tilt>.009||stats.spin>.0028)return false;
++    for(int i=0;i<n;++i)adjust.emplace_back(x.segment<3>(3*i));
++    return true;
++}
++} // namespace surface_links
++} // namespace lightning
+diff --git a/src/core/system/wall_graph.hpp b/src/core/system/wall_graph.hpp
+new file mode 100644
+--- /dev/null
++++ b/src/core/system/wall_graph.hpp
+@@ -0,0 +1,323 @@
++#pragma once
++// Optional structural refinement on a frozen pose graph. Works exclusively
++// on measured keyframe returns and the input poses. No region, expected side
++// length, absolute heading or per-location control points are supplied.
++#include <Eigen/Core>
++#include <Eigen/Geometry>
++#include <Eigen/SparseCholesky>
++#include <algorithm>
++#include <cmath>
++#include <cstdint>
++#include <limits>
++#include <map>
++#include <set>
++#include <utility>
++#include <vector>
++
++namespace lightning {
++namespace wall_graph {
++constexpr double kDeg = 0.01745329251994329577;
++using Vec = Eigen::Vector3d;
++using Series = std::vector<Vec>;
++struct Line {
++    int key;
++    double angle;
++    double dist;
++    double w;
++    double spread;
++    double axis = 0.;
++    double tangent=0.,half=0.;
++};
++struct Config {
++    double turn = .35, yaw = .50, travel = .028, prior = 3.5, drift = 1.4;
++    double close = 1., line = 1.;
++    double height_cut = .85;
++};
++struct Stats {
++    int surfaces=0, anchors=0, peers=0, dir1=0, dir2=0;
++    double yaw=0., heading=0., travel=0., worst_step=0., err0=0., err1=0.;
++};
++inline double Axis(double angle) {
++    return std::remainder(angle,90.*kDeg);
++}
++inline double Fraction(std::vector<double>& d, double f) {
++    const size_t i = std::min(d.size()-1, size_t(f*double(d.size()-1)));
++    std::nth_element(d.begin(),d.begin()+i,d.end());
++    return d[i];
++}
++struct Streams {
++    uint32_t rng = 412039;
++    uint32_t Next() { rng ^= rng<<13; rng ^= rng>>17; rng ^= rng<<5; return rng; }
++    std::vector<Line> lines;
++    // The input is expressed relative to the sensor with rotation already
++    // applied. Candidate normals are estimated from widely separated returns.
++    void Observe(int key, Series& pts) {
++        for (int pass=0; pass<2 && pts.size()>=36; ++pass) {
++            const size_t n=pts.size();
++            double best=0.,x=0.,y=0.,r=0.;
++            for(int trial=0;trial<480;++trial) {
++                const auto &a=pts[Next()%n],&b=pts[Next()%n];
++                double nx=b.y()-a.y(),ny=a.x()-b.x();
++                double len2=nx*nx+ny*ny;
++                if(len2<=36.) continue;
++                double inv=1./std::sqrt(len2);
++                nx*=inv;ny*=inv;
++                double h=a.x()*nx+a.y()*ny;
++                double support=0.;
++                for(size_t j=0;j<n;j+=std::max<size_t>(1,n/720)) {
++                    const auto &p=pts[j];
++                    support+=std::max(0.,.16-std::abs(nx*p.x()+ny*p.y()-h));
++                }
++                if(support>best) {best=support;x=nx;y=ny;r=h;}
++            }
++            if(best<1.5) break;
++            for(double width : {.20,.145,.10,.09}) {
++                double sum=0.,a=0.,b=0.,xx=0.,xy=0.,yy=0.;
++                for(const auto& p:pts) {
++                    double e=(p.x()*x+p.y()*y-r)/width;
++                    if(std::abs(e)>=1.)continue;
++                    double w=(1.-e*e)*(1.-e*e);
++                    sum+=w;a+=p.x()*w;b+=p.y()*w;
++                    xx+=p.x()*p.x()*w;xy+=p.x()*p.y()*w;yy+=p.y()*p.y()*w;
++                }
++                if(sum<16.)break;
++                a/=sum;b/=sum;
++                xx=xx/sum-a*a;yy=yy/sum-b*b;xy=xy/sum-a*b;
++                double dir=.5*std::atan2(2.*xy,xx-yy);
++                x=-std::sin(dir);y=std::cos(dir);
++                r=a*x+b*y;
++            }
++            if(r<0.) {r=-r;x=-x;y=-y;}
++            std::vector<double> proj,z;
++            std::set<int> bins;
++            size_t left=0;
++            double square=0.;
++            for(size_t i=0;i<n;++i) {
++                auto& p=pts[i];
++                double e=std::abs(p.x()*x+p.y()*y-r);
++                if(e<.105) {
++                    double t=p.x()*y-p.y()*x;
++                    proj.push_back(t);z.push_back(p.z());
++                    square+=e*e;
++                    bins.insert(int(std::floor(t/1.8)));
++                }
++                if(e>.24)pts[left++]=p;
++            }
++            pts.resize(left);
++            if(proj.size()<30||bins.size()<5||r<1.1) continue;
++            double high=Fraction(z,.95),low=Fraction(z,.05);
++            double end=Fraction(proj,.96),start=Fraction(proj,.04);
++            double len=end-start;
++            if(high-low<1.55 ||len<7.5 ||bins.size()*2.7<len)continue;
++            double w=std::min(1.,std::sqrt(proj.size()/160.))*std::min(1.,len/18.);
++            lines.push_back({key,std::atan2(y,x),r,w,std::sqrt(square/proj.size()),0.,-.5*(start+end),.5*len});
++        }
++    }
++    template<class Cloud>
++    void Add(int key,const Eigen::Matrix3d& R,const Cloud& scan, const Config& cfg) {
++        Series pts;
++        const size_t stride=1+scan.size()/40000;
++        size_t k=0;
++        for(const auto& p:scan) {
++            if(k++%stride)continue;
++            const Vec q=R*Vec(p.x,p.y,p.z);
++            if(q.z()>cfg.height_cut && q.squaredNorm()<72.*72.)pts.push_back(q);
++        }
++        Observe(key,pts);
++    }
++};
++
++inline bool Consensus(const std::vector<Line>& data, int n, Stats &s, std::vector<Line>& chosen) {
++    s.surfaces=int(data.size());
++    if(data.size()<36 || n<50) return false;
++    double score=0.,mode=0.,total=0.;
++    for(auto l:data)total+=l.w;
++    for(int step=-90;step<90;++step) {
++        double angle=.5*step*kDeg,sum=0.;
++        for(auto l:data) {
++            double d=Axis(l.angle-angle)/(4.5*kDeg);
++            sum+=l.w*std::exp(-.5*d*d);
++        }
++        if(sum>score){score=sum;mode=angle;}
++    }
++    if(score<.45*total)return false;
++    std::vector<int> covered(n,0);
++    for(auto l:data)if(l.w>.21&&std::abs(Axis(l.angle-mode))<12.*kDeg)covered[l.key]=1;
++    std::set<int> seen[2];
++    for(auto l:data) {
++        l.axis=Axis(l.angle-mode);
++        if(l.w<=.21 || std::abs(l.axis)>=12.*kDeg)continue;
++        int count=0;
++        for(int i=std::max(0,l.key-6);i<=std::min(n-1,l.key+6);++i)count+=covered[i];
++        if(count<4)continue;
++        int group=int(std::abs(std::lround((l.angle-mode)/(90.*kDeg)))%2);
++        seen[group].insert(l.key);
++        chosen.push_back(l);
++    }
++    s.dir1=int(seen[0].size());s.dir2=int(seen[1].size());
++    s.heading=mode;s.anchors=int(chosen.size());
++    // Two independently observed wall families, each in several frames.
++    if(std::min(s.dir1,s.dir2)<9||s.anchors<36)return false;
++    // Measure each supported orientation family separately. A small, stable
++    // departure from 90 degrees may be a real architectural feature.
++    std::vector<double> family[2];
++    for(const auto& l:chosen) {
++        if(std::abs(l.axis)>5.*kDeg)continue;
++        int k=int(std::abs(std::lround((l.angle-mode)/(90.*kDeg)))%2);
++        family[k].push_back(l.axis);
++    }
++    double center[2]={},deviation[2]={};
++    for(int k=0;k<2;++k) {
++        if(family[k].size()<9)return false;
++        center[k]=Fraction(family[k],.5);
++        for(auto& a:family[k])a=std::abs(a-center[k]);
++        deviation[k]=Fraction(family[k],.5);
++    }
++    double scatter=std::hypot(deviation[0],deviation[1]);
++    if(scatter<.07*kDeg)return false;
++    if(std::abs(center[0]-center[1])>std::max(.42*kDeg,1.40*scatter))return false;
++    return true;
++}
++
++// Keep nearby pairs from well separated parts of the path consistent
++// with the loop-closed solution. A sparse spatial grid bounds the search.
++inline std::vector<std::pair<int,int>> Revisits(const Series& p) {
++    using Cell=std::pair<int,int>;
++    const int n=int(p.size());
++    std::map<Cell,std::vector<int>> cells;
++    std::vector<int> best(n,-1);std::vector<double> dist(n,36.);
++    for(int i=0;i<n;++i) {
++        int a=int(std::floor(p[i].x()/6.)),b=int(std::floor(p[i].y()/6.));
++        for(int x=a-1;x<=a+1;++x)for(int y=b-1;y<=b+1;++y) {
++            auto hit=cells.find({x,y});
++            if(hit==cells.end())continue;
++            for(int j:hit->second) {
++                if(i-j<=24 || std::abs(p[i].z()-p[j].z())>=1.15) continue;
++                double d=(p[i]-p[j]).head<2>().squaredNorm();
++                if(d<dist[i]){dist[i]=d;best[i]=j;}
++                if(d<dist[j]){dist[j]=d;best[j]=i;}
++            }
++        }
++        cells[{a,b}].push_back(i);
++    }
++    std::vector<std::pair<int,int>> pairs;
++    for(int i=0;i<n;++i)if(best[i]>=0 && (best[i]<i || best[best[i]]!=i))
++        pairs.emplace_back(std::min(i,best[i]),std::max(i,best[i]));
++    return pairs;
++}
++
++struct Equations {
++    using Term=std::pair<int,double>;
++    using Sparse=Eigen::SparseMatrix<double>;
++    std::vector<Eigen::Triplet<double>> entries;
++    Eigen::VectorXd b;
++    explicit Equations(int n): b(Eigen::VectorXd::Zero(n)){ entries.reserve(40*n); }
++    void Add(std::initializer_list<Term> terms,double rhs,double inv) {
++        const double m=inv*inv;
++        for(const auto& t:terms) {
++            b[t.first]+=m*t.second*rhs;
++            for(const auto& q:terms)if(q.first<=t.first)
++                entries.emplace_back(t.first,q.first,m*t.second*q.second);
++        }
++    }
++    bool Solve(Eigen::VectorXd& x) {
++        Sparse a(b.size(),b.size());
++        a.setFromTriplets(entries.begin(),entries.end());
++        Eigen::SimplicialLDLT<Sparse> solver;
++        solver.compute(a);
++        if(solver.info()!=Eigen::Success)return false;
++        Eigen::VectorXd step=solver.solve(b);
++        if(solver.info()!=Eigen::Success||!step.allFinite())return false;
++        x+=step;
++        return x.allFinite();
++    }
++};
++
++inline bool Estimate(const Series& path, const std::vector<Line>& raw, const Config& cfg,
++                     Stats& stats, Series& out) {
++    stats=Stats{};
++    out.clear();
++    const int n=int(path.size()),all=n*3;
++    if(n<50||n>8192)return false;
++    for(const auto&p:path)if(!p.allFinite()||p.cwiseAbs().maxCoeff()>1.e6)return false;
++    std::vector<Line> walls;
++    if(!Consensus(raw,n,stats,walls))return false;
++    const auto pairs=Revisits(path);
++    stats.peers=int(pairs.size());
++    if(stats.peers<8)return false;
++    Eigen::VectorXd x=Eigen::VectorXd::Zero(all+1);
++    for(double width : {8.,6.,4.,2.6,1.7,1.3,1.2,1.2}) {
++        Equations eq(all+1);
++        auto relative=[&](int i,int j,double wt,double wr) {
++            int a=i*3,b=j*3;
++            const Vec v=path[j]-path[i];
++            const double angle=.5*(x[a+2]+x[b+2]);
++            const double c=std::cos(angle),s=std::sin(angle);
++            const double u=c*v.x()-s*v.y(),w=s*v.x()+c*v.y();
++            eq.Add({{b,1.},{a,-1.},{a+2,.5*w},{b+2,.5*w}},u-v.x()-x[b]+x[a],wt);
++            eq.Add({{b+1,1.},{a+1,-1.},{a+2,-.5*u},{b+2,-.5*u}},w-v.y()-x[b+1]+x[a+1],wt);
++            eq.Add({{b+2,1.},{a+2,-1.}},x[a+2]-x[b+2],wr);
++        };
++        for(int i=0;i<3;++i)eq.Add({{i,1.}},-x[i],1000.);
++        eq.Add({{all,1.}},-x[all],1./.15);
++        for(int i=0;i<n;++i) {
++            eq.Add({{3*i+2,1.}},-x[3*i+2],1./(cfg.prior*kDeg));
++            // Retain a weak translation prior on *each* loop-closed pose.
++            // This bounds drift from integrating small changes in yaw,
++            // even through long stretches with few reliable facades.
++            eq.Add({{3*i,1.}},-x[3*i],1./cfg.drift);
++            eq.Add({{3*i+1,1.}},-x[3*i+1],1./cfg.drift);
++            if(i)relative(i-1,i,1./cfg.travel,1./(cfg.turn*kDeg));
++        }
++        for(auto p:pairs)relative(p.first,p.second,cfg.close/.15,cfg.close/(.8*kDeg));
++        struct Plane {int key;double a,b,r,h,w;};
++        std::vector<Plane> planes;
++        for(auto l:walls) {
++            int i=3*l.key;
++            double delta=x[all]-l.axis-x[i+2];
++            double e=delta/(width*kDeg);
++            double weight=l.w/std::sqrt(1.+e*e);
++            eq.Add({{i+2,1.},{all,-1.}},delta,weight/(cfg.yaw*kDeg));
++            double heading=l.angle-l.axis+x[all];
++            double a=std::cos(heading),b=std::sin(heading);
++            double px=path[l.key].x()+x[i],py=path[l.key].y()+x[i+1];
++            planes.push_back({i,a,b,a*px+b*py+l.dist,a*py-b*px,weight});
++        }
++        for(size_t gap:{1,3,6,11,16})for(size_t h=gap;h<planes.size();++h) {
++            auto a=planes[h-gap],b=planes[h];
++            int i=a.key,j=b.key;
++            if(j<=i||j-i>=int(3*(gap*2+2))||a.a*b.a+a.b*b.b<.99)continue;
++            double e=a.r-b.r;
++            // Reject lateral associations across parallel but offset walls.
++            double w=cfg.line*std::min(a.w,b.w)/(.12*(1.+(e/.48)*(e/.48)));
++            eq.Add({{j,b.a},{j+1,b.b},{i,-a.a},{i+1,-a.b},{all,b.h-a.h}},e,w);
++        }
++        if(!eq.Solve(x))return false;
++    }
++    double route=0.;
++    for(int i=0;i<n;++i) {
++        int k=3*i;
++        stats.yaw=std::max(stats.yaw,std::abs(x[k+2]));
++        stats.travel=std::max(stats.travel,std::hypot(x[k],x[k+1]));
++        if(i) {
++            if(std::abs(x[k+2]-x[k-1])>2.5*kDeg)return false;
++            Vec before=path[i]-path[i-1];
++            double a=.5*(x[k+2]+x[k-1]);
++            Vec after=before+Vec(x[k]-x[k-3],x[k+1]-x[k-2],0.);
++            Vec diff=after-Eigen::AngleAxisd(a,Vec::UnitZ())*before;
++            stats.worst_step=std::max(stats.worst_step,diff.norm());
++            route+=before.norm();
++        }
++    }
++    for(auto l:walls) {
++        stats.err0+=l.w*std::min(std::abs(l.axis),5.*kDeg);
++        stats.err1+=l.w*std::min(std::abs(l.axis+x[3*l.key+2]-x[all]),5.*kDeg);
++    }
++    if(stats.err1>=.9*stats.err0||stats.yaw>12.*kDeg||stats.travel>std::min(16.,.035*route)||
++       stats.worst_step>.4||std::abs(x[all])>10.*kDeg)return false;
++    for(int i=0;i<n;++i)out.emplace_back(x[3*i],x[3*i+1],x[3*i+2]);
++    stats.heading+=x[all];
++    return true;
++}
++}  // namespace wall_graph
++}  // namespace lightning

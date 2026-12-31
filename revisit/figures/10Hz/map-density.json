@@ -1,0 +1,83 @@
+[
+ {
+  "label": "Upstream",
+  "source": "LibraryAX",
+  "cloud": {
+   "cell_m": 0.41,
+   "saturation_count": 16,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 1192803,
+   "density_sha256": "f17f3ce99a2abdb76117ad7b1d56f478d80f16e6610fad838d35ac896b14b1f4"
+  },
+  "crop": {
+   "cell_m": 0.16,
+   "saturation_count": 10,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 199184,
+   "density_sha256": "f7b115ef7d3728dfbf9d728aa3af3690e98e43fe244cc7f9b18fc6cfb6d2b6d6"
+  },
+  "keyframes": 718,
+  "map": "d9e818bf618094e75c50dbabc878b4f2b9310dd6663a76eea3767c6e27c3172e",
+  "views": "9af4488934559c705ca7c7f48474446231ddd7764905e6154938f13f6b3e1cc4"
+ },
+ {
+  "label": "PR 10",
+  "source": "LibraryPeerX10",
+  "cloud": {
+   "cell_m": 0.41,
+   "saturation_count": 16,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 1129432,
+   "density_sha256": "d06cf1c70283ea2ca6d249a681e50a7a2531bcad1e9ab9a0510fd600aa0b7184"
+  },
+  "crop": {
+   "cell_m": 0.16,
+   "saturation_count": 10,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 196548,
+   "density_sha256": "b2cbabf810622e36ab9e3d47d3305fa81802067ce9d785c990ffcdd1fa750329"
+  },
+  "keyframes": 719,
+  "map": "9f8b46cf5804a9244ec3df059d9242f64b36d0c4add611e9e68f6d5be933fb9d",
+  "views": "46db2ecf3b2e6ea750e378ffc5b3f0bca8e1225fadec4bf79e39801b8842ab7b"
+ },
+ {
+  "label": "M217",
+  "source": "LB217cfull",
+  "cloud": {
+   "cell_m": 0.41,
+   "saturation_count": 16,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 1122531,
+   "density_sha256": "b6abebfaf6e7980bbf4be00a37a583e1c90c91e0ab6708edea74b2338bda6137"
+  },
+  "crop": {
+   "cell_m": 0.16,
+   "saturation_count": 10,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 197749,
+   "density_sha256": "1c543e7ed36eccb80d2842b33cd2231e9a79cfdadf4c66115d0fa9a650164e41"
+  },
+  "keyframes": 720,
+  "map": "f8960e09178c485f8028d12ca97d2d3af9c4535e23c85f07ee206229377cc08b",
+  "views": "665ab2783acd0fd1d17b89ad0acb7f430af05b9d34f71f2b45d786ac406086cf"
+ }
+]
