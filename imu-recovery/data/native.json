@@ -1,0 +1,586 @@
+{
+ "library": {
+  "case": "library",
+  "source": "2d94aebf7d43c017c54a88d80d1420b68a8a0a9e542e912e8ef21fccfe9834a0",
+  "received": [
+   11098,
+   213167
+  ],
+  "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+  "binary": "4db50fc6b2b8d9bcf3acfe2727ded2b383071c2150102b8a59e482c07f39a8ab",
+  "map": "f3ff03f8d124c0172ebbe9d9fb902b20a1401976a5ee43c6d6b6dc35bc8015a3",
+  "index": "8c492ec52d0bd9e48884a0e8d229cce80083a44eea8bf4b4dccf6634f0fcad1a",
+  "mapping": {
+   "keyframes": 695,
+   "corrections": 5621,
+   "imu_interruptions": 0,
+   "stale": 0,
+   "queue_alerts": 0,
+   "no_matches": 0,
+   "height_span_m": 3.0894836289097625,
+   "length_m": 1402.4921642020943,
+   "endpoint_gap_m": 229.80700674881624,
+   "dz_m": -2.8330111134207683
+  },
+  "assisted": 0,
+  "restart": 0,
+  "rate": 0,
+  "other": 0,
+  "localization": {
+   "attempted": 5079,
+   "valid": 5079,
+   "seen": [
+    11098,
+    213167
+   ],
+   "loc_rows": 5079,
+   "max_gap_s": 0.416914701461792,
+   "backwards": 0
+  },
+  "map_unchanged": true,
+  "matches_M244": {
+   "coordinates_and_fields": true,
+   "places": true
+  }
+ },
+ "field": {
+  "case": "field",
+  "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+  "received": [
+   3575,
+   71464
+  ],
+  "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+  "binary": "4db50fc6b2b8d9bcf3acfe2727ded2b383071c2150102b8a59e482c07f39a8ab",
+  "map": "43a5c94116c32474706adaf11e2934d3f95521fad3b0c5387f50b56dab0fce5c",
+  "index": "6cee89ae056b1c925c1167f75e92d0aec84a279f35928cfe98b070ed3b2b1d12",
+  "mapping": {
+   "keyframes": 247,
+   "corrections": 1785,
+   "imu_interruptions": 0,
+   "stale": 0,
+   "queue_alerts": 0,
+   "no_matches": 0,
+   "height_span_m": 8.435651142457722,
+   "length_m": 480.33682052255966,
+   "endpoint_gap_m": 0.8518405560631996,
+   "dz_m": 0.45934319457244316
+  },
+  "assisted": 0,
+  "restart": 0,
+  "rate": 0,
+  "other": 0,
+  "localization": {
+   "attempted": 1785,
+   "valid": 1785,
+   "seen": [
+    3575,
+    71464
+   ],
+   "loc_rows": 1785,
+   "max_gap_s": 0.20055389404296875,
+   "backwards": 0
+  },
+  "map_unchanged": true,
+  "matches_M244": {
+   "coordinates_and_fields": true,
+   "places": true
+  },
+  "compared_to_window": {
+   "map": true,
+   "index": true
+  }
+ },
+ "office": {
+  "case": "office",
+  "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+  "received": [
+   452,
+   8301
+  ],
+  "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+  "binary": "4db50fc6b2b8d9bcf3acfe2727ded2b383071c2150102b8a59e482c07f39a8ab",
+  "map": "367a5c1cd1174301960478d73a4c69f4883fbc072994cc839e0d02126c6dc18d",
+  "index": "756fb41a67fb44fb8947803f465143296a1fbe85c30777b0bba10265757ee817",
+  "mapping": {
+   "keyframes": 38,
+   "corrections": 225,
+   "imu_interruptions": 0,
+   "stale": 0,
+   "queue_alerts": 0,
+   "no_matches": 0,
+   "height_span_m": 0.4725567593646163,
+   "length_m": 35.8786319156482,
+   "endpoint_gap_m": 0.4919813039247592,
+   "dz_m": -0.4725567593646163
+  },
+  "assisted": 0,
+  "restart": 0,
+  "rate": 0,
+  "other": 0,
+  "localization": {
+   "attempted": 225,
+   "valid": 225,
+   "seen": [
+    452,
+    8301
+   ],
+   "loc_rows": 225,
+   "max_gap_s": 0.2002701759338379,
+   "backwards": 0
+  },
+  "map_unchanged": true,
+  "matches_M244": {
+   "coordinates_and_fields": true,
+   "places": true
+  }
+ },
+ "drop2": {
+  "case": "drop2",
+  "source": "701388a35ec8c19f25d09f55fae5249141d7d7beb14ddc5c3d3b25b774089f8d",
+  "received": [
+   3214,
+   64430
+  ],
+  "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+  "binary": "4db50fc6b2b8d9bcf3acfe2727ded2b383071c2150102b8a59e482c07f39a8ab",
+  "map": "24c576ef379d6857cb965c2f82164b6ff891b135a170c4bd793d0ab5178cffc5",
+  "index": "962eaa281e65e815815327df89330a5b92294642a2bc857849cfba0c187202f5",
+  "mapping": {
+   "keyframes": 244,
+   "corrections": 1626,
+   "imu_interruptions": 92,
+   "stale": 0,
+   "queue_alerts": 0,
+   "no_matches": 0,
+   "height_span_m": 8.15241460714033,
+   "length_m": 480.1981164613327,
+   "endpoint_gap_m": 0.8572723729676736,
+   "dz_m": 0.48115067650385707
+  },
+  "assisted": 101,
+  "restart": 0,
+  "rate": 0,
+  "other": 0,
+  "previous": {
+   "gap": 0.838033958733845,
+   "dz": 0.47152511226677163
+  },
+  "compared_to_window": {
+   "map": true,
+   "index": true
+  }
+ },
+ "drop6": {
+  "case": "drop6",
+  "source": "c19da68a68fdf8653c99792d3cdda13a5b8bf03eeb9adc85046b5fedc34c1135",
+  "received": [
+   2392,
+   47501
+  ],
+  "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+  "binary": "4db50fc6b2b8d9bcf3acfe2727ded2b383071c2150102b8a59e482c07f39a8ab",
+  "map": "568d54b1c465976b541502b3f6d1154dd5a1a13a01e91c199f822c646aa646df",
+  "index": "1910b171c18d5c78cdbbdb4042faad672860846cf6906edb163a90ae95025a23",
+  "mapping": {
+   "keyframes": 230,
+   "corrections": 1272,
+   "imu_interruptions": 247,
+   "stale": 0,
+   "queue_alerts": 0,
+   "no_matches": 0,
+   "height_span_m": 8.846386109587888,
+   "length_m": 480.3330683100345,
+   "endpoint_gap_m": 0.8219898071061861,
+   "dz_m": 0.47865767642051793
+  },
+  "assisted": 279,
+  "restart": 3,
+  "rate": 0,
+  "other": 0,
+  "previous": {
+   "gap": 0.8442977345372363,
+   "dz": 0.4707161764339527
+  },
+  "compared_to_window": {
+   "map": true,
+   "index": true
+  }
+ },
+ "imu2": {
+  "case": "imu2",
+  "source": "f2a7e6f2ab611a3677fce83dfd897442236f9fddd59136093b0a18634940b6fc",
+  "received": [
+   3575,
+   64430
+  ],
+  "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+  "binary": "4db50fc6b2b8d9bcf3acfe2727ded2b383071c2150102b8a59e482c07f39a8ab",
+  "map": "b7124aee278e58528da2ee8eb9372fe75c7d964064d274d54a1d18b1265ca55a",
+  "index": "aab4d5bc9cac23053528ef069e5e603e8c7754b564da9182cd99611e9c3163b9",
+  "mapping": {
+   "keyframes": 248,
+   "corrections": 1717,
+   "imu_interruptions": 88,
+   "stale": 0,
+   "queue_alerts": 0,
+   "no_matches": 0,
+   "height_span_m": 8.317409521625008,
+   "length_m": 480.30896304626907,
+   "endpoint_gap_m": 0.846639108439413,
+   "dz_m": 0.47932316101386013
+  },
+  "assisted": 152,
+  "restart": 23,
+  "rate": 0,
+  "other": 0,
+  "previous": {
+   "gap": 0.8456679063268424,
+   "dz": 0.47747657806283034
+  }
+ },
+ "imu6": {
+  "case": "imu6",
+  "source": "da1081234511c231bce720a63639223730b6e16f8d4d378d6e03bd906a5026d4",
+  "received": [
+   3575,
+   47501
+  ],
+  "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+  "binary": "4db50fc6b2b8d9bcf3acfe2727ded2b383071c2150102b8a59e482c07f39a8ab",
+  "map": "4db4b91c100a86db01cb1aafef9aa04443b010a7a4d7662bd877dffd58d94749",
+  "index": "59386061ec316fcc5a739a9c1789976ff4e5820901c847468d71801db3126ac2",
+  "mapping": {
+   "keyframes": 240,
+   "corrections": 1491,
+   "imu_interruptions": 255,
+   "stale": 0,
+   "queue_alerts": 0,
+   "no_matches": 0,
+   "height_span_m": 8.60006765039224,
+   "length_m": 479.9801194533884,
+   "endpoint_gap_m": 0.8697117058718272,
+   "dz_m": 0.4723525526918684
+  },
+  "assisted": 411,
+  "restart": 3,
+  "rate": 0,
+  "other": 0,
+  "previous": {
+   "gap": 0.8490497035399486,
+   "dz": 0.4560304771649923
+  }
+ },
+ "lidar2": {
+  "case": "lidar2",
+  "source": "d0f2839f2d1c2b2a8151d2a4bbf246496d04357064cb8ecad0abc2e0f5e4729a",
+  "received": [
+   3214,
+   71464
+  ],
+  "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+  "binary": "4db50fc6b2b8d9bcf3acfe2727ded2b383071c2150102b8a59e482c07f39a8ab",
+  "map": "6f23d59985f7d50b83c30f1629733ab70b0d1920f81ad1035c9ebdb658337a5b",
+  "index": "87bff54e9d5d9c9be51995ac7ba7c3e477b637bc252c8c6a28c747b5aeccb781",
+  "mapping": {
+   "keyframes": 245,
+   "corrections": 1614,
+   "imu_interruptions": 0,
+   "stale": 0,
+   "queue_alerts": 0,
+   "no_matches": 0,
+   "height_span_m": 8.396162249864243,
+   "length_m": 479.3487699509521,
+   "endpoint_gap_m": 0.8484869047978406,
+   "dz_m": 0.478416338385893
+  },
+  "assisted": 0,
+  "restart": 0,
+  "rate": 0,
+  "other": 0,
+  "previous": {
+   "gap": 0.8484869047978406,
+   "dz": 0.478416338385893
+  }
+ },
+ "lidar6": {
+  "case": "lidar6",
+  "source": "62d33854af57565f9cb97602bd242a4ae520b6bd9ea40cd3538d1b3d9ed4e34e",
+  "received": [
+   2392,
+   71464
+  ],
+  "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+  "binary": "4db50fc6b2b8d9bcf3acfe2727ded2b383071c2150102b8a59e482c07f39a8ab",
+  "map": "7279ea621a2913bd9d25f019a3048c27400b389563e2a0c648d536c64dd39051",
+  "index": "e502fb6a03a18af8625e1ac2f418e053374799dcd0c528e4473a4a2abbe07922",
+  "mapping": {
+   "keyframes": 228,
+   "corrections": 1226,
+   "imu_interruptions": 0,
+   "stale": 0,
+   "queue_alerts": 0,
+   "no_matches": 0,
+   "height_span_m": 8.696031813759763,
+   "length_m": 480.29950401595926,
+   "endpoint_gap_m": 0.8263583950850392,
+   "dz_m": 0.4810281557988233
+  },
+  "assisted": 0,
+  "restart": 0,
+  "rate": 0,
+  "other": 0,
+  "previous": {
+   "gap": 0.8263583950850392,
+   "dz": 0.4810281557988233
+  }
+ },
+ "grass2": {
+  "case": "grass2",
+  "source": "7efc33842b4cf74137c7ef3957b63da6a18f303f5d882197e157aabeb0bb10e3",
+  "received": [
+   1934,
+   38672
+  ],
+  "config": "36b9939af930d9c0a4ba02620263b6470f900230146733d24a5c0e6b3bc726c9",
+  "binary": "4db50fc6b2b8d9bcf3acfe2727ded2b383071c2150102b8a59e482c07f39a8ab",
+  "map": "3c864173e93eb88811ed3134cf52d25e24a82bfadb92d879143e6acfb8ab3285",
+  "index": "b24e488c4956033978a9d4c568d85539dfbaa9cfbaf227d586d39bd1b4a8f251",
+  "mapping": {
+   "keyframes": 249,
+   "corrections": 1931,
+   "imu_interruptions": 0,
+   "stale": 0,
+   "queue_alerts": 0,
+   "no_matches": 0,
+   "height_span_m": 14.189696003688818,
+   "length_m": 259.8440668086927,
+   "endpoint_gap_m": 2.503438085507903,
+   "dz_m": 0.5633911896664588
+  },
+  "assisted": 0,
+  "restart": 0,
+  "rate": 0,
+  "other": 0,
+  "localization": {
+   "attempted": 966,
+   "valid": 966,
+   "seen": [
+    1934,
+    38672
+   ],
+   "loc_rows": 966,
+   "max_gap_s": 0.3000452518463135,
+   "backwards": 0
+  },
+  "map_unchanged": true,
+  "matches_M244": {
+   "coordinates_and_fields": false,
+   "places": false
+  },
+  "matched_stamps": {
+   "keyframes": {
+    "n": 105,
+    "p90_m": 0.09525729121116741,
+    "largest_m": 0.11718589493750081,
+    "angle_p90_deg": 0.15604861174246248
+   },
+   "reload": {
+    "n": 966,
+    "p90_m": 0.09259552311912511,
+    "largest_m": 0.1307812031042759,
+    "angle_p90_deg": 0.16574214400203505
+   }
+  }
+ },
+ "building1": {
+  "case": "building1",
+  "source": "e5cd59bc2f26342342cd4cb714cfdada411c955087b2f303a8432f536afdf939",
+  "received": [
+   8961,
+   179212
+  ],
+  "config": "36b9939af930d9c0a4ba02620263b6470f900230146733d24a5c0e6b3bc726c9",
+  "binary": "4db50fc6b2b8d9bcf3acfe2727ded2b383071c2150102b8a59e482c07f39a8ab",
+  "map": "84b99c57b8613cd68150b8e97b8f1ff273f668069c9ab006b4729341f4185345",
+  "index": "edba185acea04bbe328d1c9348b027f96e89ba55b8f60075197f0dceab435121",
+  "mapping": {
+   "keyframes": 1241,
+   "corrections": 8958,
+   "imu_interruptions": 0,
+   "stale": 0,
+   "queue_alerts": 0,
+   "no_matches": 0,
+   "height_span_m": 75.41287161590729,
+   "length_m": 1234.7098485897598,
+   "endpoint_gap_m": 101.76612154572875,
+   "dz_m": 29.74681375799157
+  },
+  "assisted": 0,
+  "restart": 0,
+  "rate": 0,
+  "other": 0,
+  "localization": {
+   "attempted": 4406,
+   "valid": 4406,
+   "seen": [
+    8961,
+    179212
+   ],
+   "loc_rows": 4406,
+   "max_gap_s": 0.30072927474975586,
+   "backwards": 0
+  },
+  "map_unchanged": true,
+  "matches_M244": {
+   "coordinates_and_fields": true,
+   "places": true
+  }
+ },
+ "building2": {
+  "case": "building2",
+  "source": "e4c8e427fc20d181dca70dcb493d67fdaa57153c71b5360a3758efafb1616707",
+  "received": [
+   1690,
+   33804
+  ],
+  "config": "36b9939af930d9c0a4ba02620263b6470f900230146733d24a5c0e6b3bc726c9",
+  "binary": "4db50fc6b2b8d9bcf3acfe2727ded2b383071c2150102b8a59e482c07f39a8ab",
+  "map": "e1d06c6417d684ac24918b52d7dfec19d727f8f2fc7d10e5b509f83f21bb4291",
+  "index": "dbdf35e4ddb4152ba602961e4313b39fcdcb614a2bc5d82016e0eed8b9d87df9",
+  "mapping": {
+   "keyframes": 260,
+   "corrections": 1687,
+   "imu_interruptions": 0,
+   "stale": 0,
+   "queue_alerts": 0,
+   "no_matches": 0,
+   "height_span_m": 28.813628639131874,
+   "length_m": 219.76597244332106,
+   "endpoint_gap_m": 37.52237822921198,
+   "dz_m": 4.878936033597375
+  },
+  "assisted": 0,
+  "restart": 0,
+  "rate": 0,
+  "other": 0,
+  "localization": {
+   "attempted": 820,
+   "valid": 820,
+   "seen": [
+    1690,
+    33804
+   ],
+   "loc_rows": 820,
+   "max_gap_s": 0.3001444339752197,
+   "backwards": 0
+  },
+  "map_unchanged": true,
+  "matches_M244": {
+   "coordinates_and_fields": false,
+   "places": false
+  },
+  "matched_stamps": {
+   "keyframes": {
+    "n": 260,
+    "p90_m": 3.1999027701141445e-07,
+    "largest_m": 0.00868591201038819,
+    "angle_p90_deg": 9.554314188888972e-08
+   },
+   "reload": {
+    "n": 770,
+    "p90_m": 0.005492767873032777,
+    "largest_m": 0.04113554714362174,
+    "angle_p90_deg": 0.07719183400317335
+   }
+  }
+ },
+ "building3": {
+  "case": "building3",
+  "source": "ded5023226679368666c5fb51c0bcbea5de0d451ad5317b9794e2dcc69e62097",
+  "received": [
+   965,
+   19302
+  ],
+  "config": "36b9939af930d9c0a4ba02620263b6470f900230146733d24a5c0e6b3bc726c9",
+  "binary": "4db50fc6b2b8d9bcf3acfe2727ded2b383071c2150102b8a59e482c07f39a8ab",
+  "map": "c6a1738374d5f4dd36a992bea9d44b0c20a73dc3cd282665115d4add4e06a167",
+  "index": "93cf37eba33574af6df9f51eea0694099a493301a4509e57c1bc5a024b029497",
+  "mapping": {
+   "keyframes": 140,
+   "corrections": 962,
+   "imu_interruptions": 0,
+   "stale": 0,
+   "queue_alerts": 0,
+   "no_matches": 0,
+   "height_span_m": 26.604484555969897,
+   "length_m": 136.06656435510794,
+   "endpoint_gap_m": 95.29939195322646,
+   "dz_m": 22.607861215362895
+  },
+  "assisted": 0,
+  "restart": 0,
+  "rate": 0,
+  "other": 0,
+  "localization": {
+   "attempted": 480,
+   "valid": 480,
+   "seen": [
+    965,
+    19302
+   ],
+   "loc_rows": 480,
+   "max_gap_s": 0.30007028579711914,
+   "backwards": 0
+  },
+  "map_unchanged": true,
+  "matches_M244": {
+   "coordinates_and_fields": true,
+   "places": true
+  }
+ },
+ "road1": {
+  "case": "road1",
+  "source": "3e1e7369d5dae2c255837e939e16bc1717b6fc1d60ad664ade649d61d3bff875",
+  "received": [
+   14207,
+   284123
+  ],
+  "config": "36b9939af930d9c0a4ba02620263b6470f900230146733d24a5c0e6b3bc726c9",
+  "binary": "4db50fc6b2b8d9bcf3acfe2727ded2b383071c2150102b8a59e482c07f39a8ab",
+  "map": "5b0e76364f5b5120c8241166ce002d388bc8e34e890b86bcf6581f608c1f678e",
+  "index": "bd1b3e1d9cdb1800367799d3194acd35afa42361a939f8ca99f33cbda6ae832c",
+  "mapping": {
+   "keyframes": 1980,
+   "corrections": 14204,
+   "imu_interruptions": 0,
+   "stale": 0,
+   "queue_alerts": 0,
+   "no_matches": 0,
+   "height_span_m": 141.96734552441947,
+   "length_m": 1793.4092852533659,
+   "endpoint_gap_m": 232.4754148315609,
+   "dz_m": 52.908999007401974
+  },
+  "assisted": 0,
+  "restart": 0,
+  "rate": 0,
+  "other": 0,
+  "localization": {
+   "attempted": 6952,
+   "valid": 6952,
+   "seen": [
+    14207,
+    284123
+   ],
+   "loc_rows": 6952,
+   "max_gap_s": 0.30414748191833496,
+   "backwards": 0
+  },
+  "map_unchanged": true,
+  "matches_M244": {
+   "coordinates_and_fields": true,
+   "places": true
+  }
+ }
+}

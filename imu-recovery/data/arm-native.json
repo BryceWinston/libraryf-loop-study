@@ -1,0 +1,88 @@
+{
+ "library": {
+  "scene": "library",
+  "input": "2d94aebf7d43c017c54a88d80d1420b68a8a0a9e542e912e8ef21fccfe9834a0",
+  "expected": [
+   11098,
+   213167
+  ],
+  "seen": [
+   11098,
+   213167
+  ],
+  "preset": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+  "frames": 695,
+  "cross_built": true,
+  "hardware": false,
+  "binary": "5a167931060f5df350620afef7bd43a3833b32df50d83b5652149676b1f5b6a6",
+  "emulator": "a27658c701c79bfb779cac181c3bfe4948236ac9415c11e2c4bb48e3c584a567",
+  "bad": 0,
+  "queue_alerts": 0,
+  "index": "c901fa311fa2a86982d6fbfb69cf7fc8f08b78da1149871959c96286bc1ba680",
+  "map_points_file": "91bcd7003e1b6532b8cf6ffecf058eff940d95bb01aaa6f7cc09a135957b07e4",
+  "assisted": 0,
+  "restart": 0,
+  "rate": 0,
+  "matches_M244": {
+   "index": true,
+   "map_points_file": true
+  },
+  "localization": {
+   "attempts": 5079,
+   "valid": 5079,
+   "max_gap": 0.416914701461792,
+   "map_unchanged": true,
+   "seen": [
+    11098,
+    213167
+   ]
+  },
+  "M244_digests": {
+   "map_points_file": "91bcd7003e1b6532b8cf6ffecf058eff940d95bb01aaa6f7cc09a135957b07e4",
+   "index": "c901fa311fa2a86982d6fbfb69cf7fc8f08b78da1149871959c96286bc1ba680"
+  }
+ },
+ "field": {
+  "scene": "field",
+  "input": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+  "expected": [
+   3575,
+   71464
+  ],
+  "seen": [
+   3575,
+   71464
+  ],
+  "preset": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+  "frames": 247,
+  "cross_built": true,
+  "hardware": false,
+  "binary": "5a167931060f5df350620afef7bd43a3833b32df50d83b5652149676b1f5b6a6",
+  "emulator": "a27658c701c79bfb779cac181c3bfe4948236ac9415c11e2c4bb48e3c584a567",
+  "bad": 0,
+  "queue_alerts": 0,
+  "index": "6692216a6a9498ce36ddcea7809a4774a72ea3d88328e40e70e5327f7d9d642b",
+  "map_points_file": "6a7ddd3f4ace7d3bf3b020b050e89e7bdd36d9d28afc07ed78c33aa220360d4f",
+  "assisted": 0,
+  "restart": 0,
+  "rate": 0,
+  "matches_M244": {
+   "index": true,
+   "map_points_file": true
+  },
+  "localization": {
+   "attempts": 1785,
+   "valid": 1785,
+   "max_gap": 0.20055389404296875,
+   "map_unchanged": true,
+   "seen": [
+    3575,
+    71464
+   ]
+  },
+  "M244_digests": {
+   "map_points_file": "6a7ddd3f4ace7d3bf3b020b050e89e7bdd36d9d28afc07ed78c33aa220360d4f",
+   "index": "6692216a6a9498ce36ddcea7809a4774a72ea3d88328e40e70e5327f7d9d642b"
+  }
+ }
+}

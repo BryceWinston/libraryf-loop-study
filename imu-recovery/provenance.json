@@ -1,0 +1,26 @@
+{
+ "upstream": "DeepRoboticsLab/lightning-lm-deep-robotics",
+ "base": "9eb9f9381ca5aea8d3d0008a3ca94e6265c9ecbf",
+ "code_from": "https://github.com/DeepRoboticsLab/lightning-lm-deep-robotics/pull/10",
+ "contributor": "wjq0825",
+ "commit": "30852f09cdc5e9df4ce984c6e29e5cb7e7b920e8",
+ "license": "BSD-3-Clause",
+ "implementation": "OpenAI Codex assisted the integration, development, tests and writing.",
+ "program": "M260",
+ "predecessor": "M244",
+ "predecessor_commit": "166d26e2f4dbfa3a369531f59f34b1f1a13e5cc7",
+ "changed": [
+  "src/common/imu.h",
+  "src/core/lio/imu_processing.hpp",
+  "src/core/lio/laser_mapping.cc",
+  "src/core/system/loc_system.cc",
+  "src/core/system/slam.cc",
+  "src/wrapper/bag_io.h"
+ ],
+ "map_sha": "54fab61dcad727f9f350ced68f89cfa3813c2310409b14119c6b1ecd51b341a0",
+ "delta": "fc3ef9040d27eea45c695a4c574191fbf952ce18f7f5e07f640a222348a0fc57",
+ "layer_sha": "0ec13c9e53f148a550fe06b4941c9b5ef150310890b6256f56a271f2aa0b0e73",
+ "verified_source": "60f4d242f0a80dcaa907c4fc65298311b3a48d30fce2856fbbae05bafb100aef",
+ "verified_count": 199,
+ "reconstructed_source": "3dc35900d8e3b465497cc6c82104e4b43bb64b9db4f8caa305a293807426d970"
+}

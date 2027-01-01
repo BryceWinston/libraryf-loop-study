@@ -1,0 +1,12 @@
+{
+ "version": "M260",
+ "files": 204,
+ "manifest": 26,
+ "verified_patch": "54fab61dcad727f9f350ced68f89cfa3813c2310409b14119c6b1ecd51b341a0",
+ "agreed_tree": "bac906cc9f03d863aaafebb0f494eecae9929d4fe70d42eefdab4103e6994fe9",
+ "desktop_clean": "4db50fc6b2b8d9bcf3acfe2727ded2b383071c2150102b8a59e482c07f39a8ab",
+ "desktop_initial": "cb3af69a8d86051d7804f8cb246e8bf25cc94b469cbad5fe38fbc93587d39c6a",
+ "arm_library": "5a167931060f5df350620afef7bd43a3833b32df50d83b5652149676b1f5b6a6",
+ "arm_translation_units": 12,
+ "arm_dependencies": 287
+}

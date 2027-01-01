@@ -1,0 +1,45 @@
+diff --git a/src/core/localization/global_localization.cc b/src/core/localization/global_localization.cc
+--- a/src/core/localization/global_localization.cc
++++ b/src/core/localization/global_localization.cc
+@@ -4,6 +4,7 @@
+ #include <cstdint>
+ #include <filesystem>
+ #include <fstream>
++#include <cstdlib>
+ #include <numeric>
+ 
+ #include "utils/pointcloud_utils.h"
+@@ -114,6 +115,33 @@
+     out.close();
+     if (!out) { LOG(ERROR) << "Cannot write place index: " << path; return false; }
+     std::filesystem::rename(path + ".tmp", path);
++    // Optional audit copy, after both PCD and the place index are written.
++    // No estimator, graph, index descriptor or point data are changed.
++    const char* flag=std::getenv("LIGHTNING_WRITE_AUDIT");
++    if (flag && std::string(flag)=="1") {
++        std::ofstream view(directory+"/views.xyzbin",std::ios::binary);
++        view.write("LIOVIEW1",8);
++        Write(view,count);
++        for (const auto& kf:keyframes) {
++            const auto cloud=kf->GetCloud();
++            if (!cloud || cloud->size()>10000000u) return false;
++            const uint32_t index=uint32_t(kf->GetID());
++            const uint32_t n=uint32_t(cloud->size());
++            Write(view,index); Write(view,n);
++            const double seconds=kf->GetState().timestamp_;
++            Write(view,seconds);
++            const auto pose=optimized?kf->GetOptPose():kf->GetLIOPose();
++            const auto t=pose.translation();
++            const auto q=pose.unit_quaternion();
++            const std::array<double,7> data{t.x(),t.y(),t.z(),q.x(),q.y(),q.z(),q.w()};
++            for (double v:data)Write(view,v);
++            for (const auto& p:*cloud) {
++                Write(view,p.x); Write(view,p.y); Write(view,p.z);
++            }
++        }
++        view.close();
++        if(!view)return false;
++    }
+     LOG(INFO) << "Saved " << count << " mapping views for global initialization";
+     return true;
+ }

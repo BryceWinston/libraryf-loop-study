@@ -1,0 +1,121 @@
+{
+ "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+ "masks": {
+  "2": "55ff6b02cfbe8aef75eec1d203b1580445c7f9a3cde026e7e658c900e5d4ad1f",
+  "6": "a73f88af1f1a77a7a7c86527a9e08a93af78c15d0c73c56dd5b3824655133f3a"
+ },
+ "fixed_prefix_s": 10,
+ "fixed_tail_s": 6,
+ "n_phases": 12,
+ "cases": {
+  "B2r1": {
+   "omitted": [
+    361,
+    7034
+   ],
+   "spans": 371,
+   "fraction": 0.08333333333333333,
+   "selected": "871f3a791b154f94eb809027afffce5405b32c0e3b2e02a7495dc6e0a718bbce"
+  },
+  "B2r3": {
+   "omitted": [
+    361,
+    7034
+   ],
+   "spans": 371,
+   "fraction": 0.25,
+   "selected": "5a31229088f72497205752dd88f2a507f535ca2eaf244bd9f45fb490a0d93e01"
+  },
+  "B2r5": {
+   "omitted": [
+    361,
+    7034
+   ],
+   "spans": 371,
+   "fraction": 0.4166666666666667,
+   "selected": "498893431ff5d6a88e3ab2a32e73877b3677f573a2ea0c031678e1f1e410e831"
+  },
+  "B2r7": {
+   "omitted": [
+    361,
+    7034
+   ],
+   "spans": 373,
+   "fraction": 0.5833333333333334,
+   "selected": "ae0e288b85b3f1b112a4dbeaac0ad96d862ee8f526916a5324232bc13ff0ec02"
+  },
+  "B2r9": {
+   "omitted": [
+    361,
+    7034
+   ],
+   "spans": 371,
+   "fraction": 0.75,
+   "selected": "a57d6cbdcfe8a13b5ae9e917b8d650a8801b4bc66bc210f3b91b9341081f1240"
+  },
+  "B2r11": {
+   "omitted": [
+    361,
+    7034
+   ],
+   "spans": 371,
+   "fraction": 0.9166666666666666,
+   "selected": "2642ba72f2753955c566c2bc02911693714dcb46bb6bc7b8ee2364320105bf57"
+  },
+  "B6r1": {
+   "omitted": [
+    1183,
+    23963
+   ],
+   "spans": 942,
+   "fraction": 0.08333333333333333,
+   "selected": "3faa3daf2ddf4c7534c432c28c84df5c860cf077467e397b8fefe076e8b5f051"
+  },
+  "B6r3": {
+   "omitted": [
+    1183,
+    23963
+   ],
+   "spans": 941,
+   "fraction": 0.25,
+   "selected": "0d9cf218fc67271733a1d76b58942b89d7c9391e38efb4959b1a2e5ad7bcab04"
+  },
+  "B6r5": {
+   "omitted": [
+    1183,
+    23963
+   ],
+   "spans": 941,
+   "fraction": 0.4166666666666667,
+   "selected": "2120f1de99642617cd815bc9dfacc5625e9439551cc8cd7bf5ee1b541e0075a7"
+  },
+  "B6r7": {
+   "omitted": [
+    1183,
+    23963
+   ],
+   "spans": 943,
+   "fraction": 0.5833333333333334,
+   "selected": "62898175d78af8625e269692e38e2f30dc29f7f11778a0b2dcfdc9c9e2a0ed7f"
+  },
+  "B6r9": {
+   "omitted": [
+    1183,
+    23963
+   ],
+   "spans": 941,
+   "fraction": 0.75,
+   "selected": "bf1c70ee3aaefbc5c9e86869100e7c87c38ef1fed2af8df2dfad43eaedc2e685"
+  },
+  "B6r11": {
+   "omitted": [
+    1183,
+    23963
+   ],
+   "spans": 941,
+   "fraction": 0.9166666666666666,
+   "selected": "d870216f9c4346554f378932fb282b278cca63628784c8a743781940d6c7c06a"
+  }
+ },
+ "schedule": "a0421b7971f0d00f956786e95e888052c4995f9a3ce34edde5f614a095684196"
+}

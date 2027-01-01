@@ -1,0 +1,20 @@
+{
+ "ref": "M244clean",
+ "trial": "M260",
+ "utc": "2027-01-01T05:15:21+00:00",
+ "patch": "54fab61dcad727f9f350ced68f89cfa3813c2310409b14119c6b1ecd51b341a0",
+ "previous": "f220087f9dc09fd2f31dc04071f002a9fec457566e51f57f933c632403498801",
+ "tested_library": "cb3af69a8d86051d7804f8cb246e8bf25cc94b469cbad5fe38fbc93587d39c6a",
+ "schedule": "a0421b7971f0d00f956786e95e888052c4995f9a3ce34edde5f614a095684196",
+ "n": 12,
+ "measures": [
+  "per-case full-time P90",
+  "median of per-case P90",
+  "worst per-case P90",
+  "endpoint gap",
+  "all inputs",
+  "zero matches",
+  "queue loss",
+  "map reload separate"
+ ]
+}

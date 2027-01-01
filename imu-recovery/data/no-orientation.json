@@ -1,0 +1,182 @@
+{
+ "Clean": {
+  "library": "cb3af69a8d86051d7804f8cb246e8bf25cc94b469cbad5fe38fbc93587d39c6a",
+  "map": "43a5c94116c32474706adaf11e2934d3f95521fad3b0c5387f50b56dab0fce5c",
+  "index": "6cee89ae056b1c925c1167f75e92d0aec84a279f35928cfe98b070ed3b2b1d12",
+  "zero": 0,
+  "alerts": 0,
+  "assisted": 0,
+  "shown": [
+   3575,
+   71464
+  ],
+  "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+  "frames": 247,
+  "gap": 0.8518405560631996,
+  "dz": 0.45934319457244316,
+  "common": {
+   "n": 357,
+   "median": 0.0,
+   "p90": 0.0,
+   "rms": 0.0,
+   "peak": 0.0
+  },
+  "bounded": {
+   "n": 331,
+   "median": 0.0,
+   "p90": 0.0,
+   "rms": 0.0,
+   "peak": 0.0
+  }
+ },
+ "P2r0": {
+  "library": "cb3af69a8d86051d7804f8cb246e8bf25cc94b469cbad5fe38fbc93587d39c6a",
+  "map": "d5769d0e36a18c5a97822f771c2aced3065a0bd04243cbde1eea794db55e082c",
+  "index": "9729ddfc36d1d1ab94e0be6ee930869d65bb042832bab6f3f5db946010a3dd2a",
+  "zero": 0,
+  "alerts": 0,
+  "assisted": 0,
+  "shown": [
+   3214,
+   64430
+  ],
+  "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+  "frames": 242,
+  "gap": 0.8521453354584049,
+  "dz": 0.4730496470631676,
+  "common": {
+   "n": 357,
+   "median": 0.26046326550338156,
+   "p90": 0.5998907289304165,
+   "rms": 0.371859869519977,
+   "peak": 0.9379260959836007
+  },
+  "bounded": {
+   "n": 331,
+   "median": 0.2720503573164578,
+   "p90": 0.6188272950917901,
+   "rms": 0.37831680605905593,
+   "peak": 0.9379260959836007
+  }
+ },
+ "P6r0": {
+  "library": "cb3af69a8d86051d7804f8cb246e8bf25cc94b469cbad5fe38fbc93587d39c6a",
+  "map": "2a0a61bfb1fe1e8447feedd82374e1e99a8f1b3efad69e894563f906910e2d42",
+  "index": "fab326059970374b0fd2f83ef2335f9271dcbbdaac4dcf93fe85b20e08a3ce03",
+  "zero": 0,
+  "alerts": 0,
+  "assisted": 0,
+  "shown": [
+   2392,
+   47501
+  ],
+  "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+  "frames": 229,
+  "gap": 0.849725214396815,
+  "dz": 0.4708846715250751,
+  "common": {
+   "n": 357,
+   "median": 0.3202199624777394,
+   "p90": 0.7012655601382612,
+   "rms": 0.40799869030553637,
+   "peak": 0.8946737489075693
+  },
+  "bounded": {
+   "n": 315,
+   "median": 0.32051771325062006,
+   "p90": 0.6882478531416115,
+   "rms": 0.41071021410546743,
+   "peak": 0.8946737489075693
+  }
+ },
+ "P6r2": {
+  "library": "cb3af69a8d86051d7804f8cb246e8bf25cc94b469cbad5fe38fbc93587d39c6a",
+  "map": "064fdf1b004e24cb111218c180396810a790193a9d4de4b8b0b0194f042f4655",
+  "index": "198c02bb63466325bf3c895498cfe089c1dc4d778aee94daa1477ff8a8920f14",
+  "zero": 0,
+  "alerts": 0,
+  "assisted": 0,
+  "shown": [
+   2392,
+   47501
+  ],
+  "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+  "frames": 227,
+  "gap": 1.6042439516906715,
+  "dz": 1.0115401611802102,
+  "common": {
+   "n": 357,
+   "median": 4.379502389326319,
+   "p90": 20.49734788851189,
+   "rms": 10.08076861255281,
+   "peak": 21.43386597958286
+  },
+  "bounded": {
+   "n": 310,
+   "median": 4.302821763259826,
+   "p90": 19.472741688827806,
+   "rms": 9.483428018009622,
+   "peak": 21.43386597958286
+  }
+ },
+ "P6r3": {
+  "library": "cb3af69a8d86051d7804f8cb246e8bf25cc94b469cbad5fe38fbc93587d39c6a",
+  "map": "e2be052e2c51b20c683437616a56c82fccf10c3e551a909280af8514e392f20f",
+  "index": "e8ba0d72157d0470f2bd83a03fa1666a7e3721ae0e64bc0808c110de5b89fd25",
+  "zero": 0,
+  "alerts": 0,
+  "assisted": 0,
+  "shown": [
+   2392,
+   47501
+  ],
+  "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+  "frames": 227,
+  "gap": 24.718924542734825,
+  "dz": 2.3269407729724225,
+  "common": {
+   "n": 357,
+   "median": 0.9556952294694472,
+   "p90": 25.825601443131774,
+   "rms": 12.649314875199499,
+   "peak": 30.182541623434986
+  },
+  "bounded": {
+   "n": 316,
+   "median": 0.9774708694299707,
+   "p90": 26.447258588341427,
+   "rms": 13.16417054736739,
+   "peak": 30.182541623434986
+  }
+ },
+ "P2r5": {
+  "library": "cb3af69a8d86051d7804f8cb246e8bf25cc94b469cbad5fe38fbc93587d39c6a",
+  "map": "efdaeda1fcda56ab96c7e655f090f3721ef91b39e4d3fe629d86a619e45abab1",
+  "index": "993580bd50ace3b99206d936ad2faac3cacd19656fbfcb8dcc21dee877e90697",
+  "zero": 0,
+  "alerts": 0,
+  "assisted": 0,
+  "shown": [
+   3214,
+   64430
+  ],
+  "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+  "frames": 240,
+  "gap": 6.076883300261328,
+  "dz": 5.296037664922805,
+  "common": {
+   "n": 357,
+   "median": 9.472982590785543,
+   "p90": 15.783679688325977,
+   "rms": 10.577644491798042,
+   "peak": 18.289129516683946
+  },
+  "bounded": {
+   "n": 328,
+   "median": 9.594454177362763,
+   "p90": 15.775770803392906,
+   "rms": 10.806653713967837,
+   "peak": 18.289129516683946
+  }
+ }
+}

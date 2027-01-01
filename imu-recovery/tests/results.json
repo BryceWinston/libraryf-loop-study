@@ -1,0 +1,9 @@
+{
+ "restart": 15,
+ "rates": 223,
+ "discontinuities_accepted": 0,
+ "discontinuities_rejected": 72,
+ "intact": 5376,
+ "good_increment": 144,
+ "fallback": 528
+}
