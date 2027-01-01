@@ -1,0 +1,3186 @@
+{
+ "office": {
+  "Clean": [
+   {
+    "version": "M217",
+    "scene": "office",
+    "case": "Clean",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     0,
+     0
+    ],
+    "expected": [
+     452,
+     8301
+    ],
+    "seen": [
+     452,
+     8301
+    ],
+    "frames": 38,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "756fb41a67fb44fb8947803f465143296a1fbe85c30777b0bba10265757ee817",
+    "map_points_file": "367a5c1cd1174301960478d73a4c69f4883fbc072994cc839e0d02126c6dc18d",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 0.0,
+      "p90": 0.0,
+      "rms": 0.0,
+      "peak": 0.0
+     },
+     "within_three_seconds": {
+      "n": 37,
+      "median": 0.0,
+      "p90": 0.0,
+      "rms": 0.0,
+      "peak": 0.0
+     },
+     "endpoint": 0.4919813039247592,
+     "signed_dz": -0.4725567593646163,
+     "time_span": 44.799999952316284,
+     "frames": 38
+    },
+    "final_delta_m": 0.0,
+    "reference_end_distance_m": 0.4919813039247592,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "office",
+    "case": "Clean",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     0,
+     0
+    ],
+    "expected": [
+     452,
+     8301
+    ],
+    "seen": [
+     452,
+     8301
+    ],
+    "frames": 38,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "756fb41a67fb44fb8947803f465143296a1fbe85c30777b0bba10265757ee817",
+    "map_points_file": "367a5c1cd1174301960478d73a4c69f4883fbc072994cc839e0d02126c6dc18d",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 0.0,
+      "p90": 0.0,
+      "rms": 0.0,
+      "peak": 0.0
+     },
+     "within_three_seconds": {
+      "n": 37,
+      "median": 0.0,
+      "p90": 0.0,
+      "rms": 0.0,
+      "peak": 0.0
+     },
+     "endpoint": 0.4919813039247592,
+     "signed_dz": -0.4725567593646163,
+     "time_span": 44.799999952316284,
+     "frames": 38
+    },
+    "final_delta_m": 0.0,
+    "reference_end_distance_m": 0.4919813039247592,
+    "earlier_stop": false
+   }
+  ],
+  "Stops": [
+   {
+    "version": "M217",
+    "scene": "office",
+    "case": "Stops",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     21,
+     415
+    ],
+    "expected": [
+     431,
+     7886
+    ],
+    "seen": [
+     431,
+     7886
+    ],
+    "frames": 36,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "3334cc84ac93d18936c1eae59947ac5e35f9334457adc829b7c68b7cbdeb324d",
+    "map_points_file": "167fd4dbc1b9425cef9852531c7b929d10fee3c6796a0947076039645adf9a7a",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 0.037887444966004546,
+      "p90": 0.10814726606255409,
+      "rms": 0.05889090116857723,
+      "peak": 0.12839904538872776
+     },
+     "within_three_seconds": {
+      "n": 37,
+      "median": 0.03491841013224404,
+      "p90": 0.04633000504304022,
+      "rms": 0.04013562741822534,
+      "peak": 0.11086538096632657
+     },
+     "endpoint": 0.5114196470694242,
+     "signed_dz": -0.49415817297037473,
+     "time_span": 44.700000047683716,
+     "frames": 36
+    },
+    "final_delta_m": 0.09313316186247858,
+    "reference_end_distance_m": 0.4865114993935694,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "office",
+    "case": "Stops",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     21,
+     415
+    ],
+    "expected": [
+     431,
+     7886
+    ],
+    "seen": [
+     431,
+     7886
+    ],
+    "frames": 36,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "b3cd991dab2bd4d6550ebe8e871a3b7d211f9b64b2afb1c51801b2e659cab17b",
+    "map_points_file": "8f048a1d113d54bc86e6b6f20e33a6c0e952094b28503e31bebafd99582a22c7",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 0.037887444966004546,
+      "p90": 0.10753166251864454,
+      "rms": 0.058847102517265854,
+      "peak": 0.12835705849186999
+     },
+     "within_three_seconds": {
+      "n": 37,
+      "median": 0.03491841013224404,
+      "p90": 0.04633000504304022,
+      "rms": 0.04013562741822534,
+      "peak": 0.11086538096632657
+     },
+     "endpoint": 0.5092094324400017,
+     "signed_dz": -0.493761762464945,
+     "time_span": 44.700000047683716,
+     "frames": 36
+    },
+    "final_delta_m": 0.09508490346657494,
+    "reference_end_distance_m": 0.4865114993935694,
+    "earlier_stop": false
+   }
+  ],
+  "Sparse": [
+   {
+    "version": "M217",
+    "scene": "office",
+    "case": "Sparse",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     46,
+     820
+    ],
+    "expected": [
+     406,
+     7481
+    ],
+    "seen": [
+     406,
+     7481
+    ],
+    "frames": 34,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "3ed427330a80b3fe9956921578711bed2e5bbaecf8bc1e0eb256d7774766f3f1",
+    "map_points_file": "8b0f0c58a044ced18cb024752e1407bb08e2c1659dd5edb396c3023096e3e726",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 0.06320181612356851,
+      "p90": 0.15694024699466172,
+      "rms": 0.09516567434134889,
+      "peak": 0.2453532006187887
+     },
+     "within_three_seconds": {
+      "n": 37,
+      "median": 0.08286073422525181,
+      "p90": 0.1607870638897549,
+      "rms": 0.10488411726154884,
+      "peak": 0.2453532006187887
+     },
+     "endpoint": 0.4912737083304371,
+     "signed_dz": -0.4739186592485329,
+     "time_span": 44.799999952316284,
+     "frames": 34
+    },
+    "final_delta_m": 0.008240808261024983,
+    "reference_end_distance_m": 0.4919813039247592,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "office",
+    "case": "Sparse",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     46,
+     820
+    ],
+    "expected": [
+     406,
+     7481
+    ],
+    "seen": [
+     406,
+     7481
+    ],
+    "frames": 34,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "3ed427330a80b3fe9956921578711bed2e5bbaecf8bc1e0eb256d7774766f3f1",
+    "map_points_file": "8b0f0c58a044ced18cb024752e1407bb08e2c1659dd5edb396c3023096e3e726",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 0.06320181612356851,
+      "p90": 0.15694024699466172,
+      "rms": 0.09516567434134889,
+      "peak": 0.2453532006187887
+     },
+     "within_three_seconds": {
+      "n": 37,
+      "median": 0.08286073422525181,
+      "p90": 0.1607870638897549,
+      "rms": 0.10488411726154884,
+      "peak": 0.2453532006187887
+     },
+     "endpoint": 0.4912737083304371,
+     "signed_dz": -0.4739186592485329,
+     "time_span": 44.799999952316284,
+     "frames": 34
+    },
+    "final_delta_m": 0.008240808261024983,
+    "reference_end_distance_m": 0.4919813039247592,
+    "earlier_stop": false
+   }
+  ],
+  "Offset": [
+   {
+    "version": "M217",
+    "scene": "office",
+    "case": "Offset",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     37,
+     607
+    ],
+    "expected": [
+     415,
+     7694
+    ],
+    "seen": [
+     415,
+     7694
+    ],
+    "frames": 34,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "812832399bd32b7c770014fa2b572b7300f20cd2d3f2977488a981a3f1fc2d48",
+    "map_points_file": "7098d13f4b0d69eea4f6005457a4ab1dcd9a582039b8222da6654354249ccab0",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 0.24012109200696907,
+      "p90": 0.7471936953205656,
+      "rms": 0.41007167852626075,
+      "peak": 0.8006927128146026
+     },
+     "within_three_seconds": {
+      "n": 37,
+      "median": 0.3275648862075022,
+      "p90": 0.7746860198838172,
+      "rms": 0.44586879659067463,
+      "peak": 0.8006927128146026
+     },
+     "endpoint": 0.5060231150202621,
+     "signed_dz": -0.4566508505575378,
+     "time_span": 44.799999952316284,
+     "frames": 34
+    },
+    "final_delta_m": 0.16229012065046075,
+    "reference_end_distance_m": 0.4919813039247592,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "office",
+    "case": "Offset",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     37,
+     607
+    ],
+    "expected": [
+     415,
+     7694
+    ],
+    "seen": [
+     415,
+     7694
+    ],
+    "frames": 34,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "812832399bd32b7c770014fa2b572b7300f20cd2d3f2977488a981a3f1fc2d48",
+    "map_points_file": "7098d13f4b0d69eea4f6005457a4ab1dcd9a582039b8222da6654354249ccab0",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 0.24012109200696907,
+      "p90": 0.7471936953205656,
+      "rms": 0.41007167852626075,
+      "peak": 0.8006927128146026
+     },
+     "within_three_seconds": {
+      "n": 37,
+      "median": 0.3275648862075022,
+      "p90": 0.7746860198838172,
+      "rms": 0.44586879659067463,
+      "peak": 0.8006927128146026
+     },
+     "endpoint": 0.5060231150202621,
+     "signed_dz": -0.4566508505575378,
+     "time_span": 44.799999952316284,
+     "frames": 34
+    },
+    "final_delta_m": 0.16229012065046075,
+    "reference_end_distance_m": 0.4919813039247592,
+    "earlier_stop": false
+   }
+  ],
+  "Wider": [
+   {
+    "version": "M217",
+    "scene": "office",
+    "case": "Wider",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     48,
+     876
+    ],
+    "expected": [
+     404,
+     7425
+    ],
+    "seen": [
+     404,
+     7425
+    ],
+    "frames": 32,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "eff452103e83f441826bfa3c2293606ceaf914b360ef03926dbc290c466d5ca4",
+    "map_points_file": "106349de4d61c63cacf545bb5a391ef437efa9b189f1ef54c02e24c89540b07a",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 5.0943062403374535,
+      "p90": 8.199774594217466,
+      "rms": 5.560731795713263,
+      "peak": 9.5224475211174
+     },
+     "within_three_seconds": {
+      "n": 29,
+      "median": 4.063012798135389,
+      "p90": 7.4957131487463515,
+      "rms": 4.847815982321239,
+      "peak": 9.5224475211174
+     },
+     "endpoint": 7.25003318803451,
+     "signed_dz": -0.35545674573159813,
+     "time_span": 44.799999952316284,
+     "frames": 32
+    },
+    "final_delta_m": 7.110686292313458,
+    "reference_end_distance_m": 0.4919813039247592,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "office",
+    "case": "Wider",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     48,
+     876
+    ],
+    "expected": [
+     404,
+     7425
+    ],
+    "seen": [
+     404,
+     7425
+    ],
+    "frames": 33,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "c47cd2156c18b2a500e9dca4317cfa265e9087451ac22853287ada896745f979",
+    "map_points_file": "80e721e06f2bd5d847652456b97139973a5d37c4b177466426096b48bb05247c",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 1.3397161723258206,
+      "p90": 1.9897480837387376,
+      "rms": 1.3420277148867732,
+      "peak": 2.2154772040823216
+     },
+     "within_three_seconds": {
+      "n": 33,
+      "median": 1.2289523273193972,
+      "p90": 2.045570080850095,
+      "rms": 1.3751794481826873,
+      "peak": 2.2154772040823216
+     },
+     "endpoint": 1.5487261990793764,
+     "signed_dz": -0.47937810615778403,
+     "time_span": 44.799999952316284,
+     "frames": 33
+    },
+    "final_delta_m": 1.4384823405239147,
+    "reference_end_distance_m": 0.4919813039247592,
+    "earlier_stop": false
+   }
+  ],
+  "Brief": [
+   {
+    "version": "M217",
+    "scene": "office",
+    "case": "Brief",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     22,
+     409
+    ],
+    "expected": [
+     430,
+     7892
+    ],
+    "seen": [
+     430,
+     7892
+    ],
+    "frames": 37,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "be92c39801afbee903a89e4b81e1381785104864827cb17a33db96d0f49c2622",
+    "map_points_file": "bcc791c66fff3c43b977144fa7d8201664d41cc8974636e5666344163350c18a",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 0.02756228674505814,
+      "p90": 0.1411013377047982,
+      "rms": 0.07487866314359713,
+      "peak": 0.17793697696735256
+     },
+     "within_three_seconds": {
+      "n": 37,
+      "median": 0.03820865651182537,
+      "p90": 0.15261801853029186,
+      "rms": 0.08249174140545981,
+      "peak": 0.17793697696735256
+     },
+     "endpoint": 0.4965962343910252,
+     "signed_dz": -0.47367877512340456,
+     "time_span": 44.799999952316284,
+     "frames": 37
+    },
+    "final_delta_m": 0.014107775715076445,
+    "reference_end_distance_m": 0.4919813039247592,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "office",
+    "case": "Brief",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     22,
+     409
+    ],
+    "expected": [
+     430,
+     7892
+    ],
+    "seen": [
+     430,
+     7892
+    ],
+    "frames": 37,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "be92c39801afbee903a89e4b81e1381785104864827cb17a33db96d0f49c2622",
+    "map_points_file": "bcc791c66fff3c43b977144fa7d8201664d41cc8974636e5666344163350c18a",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 0.02756228674505814,
+      "p90": 0.1411013377047982,
+      "rms": 0.07487866314359713,
+      "peak": 0.17793697696735256
+     },
+     "within_three_seconds": {
+      "n": 37,
+      "median": 0.03820865651182537,
+      "p90": 0.15261801853029186,
+      "rms": 0.08249174140545981,
+      "peak": 0.17793697696735256
+     },
+     "endpoint": 0.4965962343910252,
+     "signed_dz": -0.47367877512340456,
+     "time_span": 44.799999952316284,
+     "frames": 37
+    },
+    "final_delta_m": 0.014107775715076445,
+    "reference_end_distance_m": 0.4919813039247592,
+    "earlier_stop": false
+   }
+  ],
+  "Extended": [
+   {
+    "version": "M217",
+    "scene": "office",
+    "case": "Extended",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     35,
+     642
+    ],
+    "expected": [
+     417,
+     7659
+    ],
+    "seen": [
+     417,
+     7659
+    ],
+    "frames": 32,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "67cc5c24829a0a2534774f3927b1dfc4a0cbdf58bfc966dcf0608113c3cac42b",
+    "map_points_file": "19c98f010b01f745a894a5982ec010ba96bd4300b3b550e467b924d4a5516d2a",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 0.13260088147834811,
+      "p90": 6.238481796827918,
+      "rms": 3.112800456530023,
+      "peak": 6.364477921070429
+     },
+     "within_three_seconds": {
+      "n": 33,
+      "median": 0.10906638031459708,
+      "p90": 3.6647706210712245,
+      "rms": 1.9230113835626705,
+      "peak": 6.051045982123604
+     },
+     "endpoint": 6.4570697256241765,
+     "signed_dz": -0.45760825553682505,
+     "time_span": 44.700000047683716,
+     "frames": 32
+    },
+    "final_delta_m": 6.3845240450387415,
+    "reference_end_distance_m": 0.4865114993935694,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "office",
+    "case": "Extended",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     35,
+     642
+    ],
+    "expected": [
+     417,
+     7659
+    ],
+    "seen": [
+     417,
+     7659
+    ],
+    "frames": 33,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "c170c56fb796890e44a6d0e2f84494090d61f485e85e33786efb1eed72643262",
+    "map_points_file": "5fe79a96a8185aac6cadb378588a1977b3d05f5fad3b032951f0acb26c58d9e1",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 0.0579721607762393,
+      "p90": 0.15557743165953766,
+      "rms": 0.10195664838727786,
+      "peak": 0.3277205635658515
+     },
+     "within_three_seconds": {
+      "n": 33,
+      "median": 0.05615140598891297,
+      "p90": 0.13747831181569822,
+      "rms": 0.10053232829794309,
+      "peak": 0.3277205635658515
+     },
+     "endpoint": 0.5005160935553357,
+     "signed_dz": -0.4802228142134049,
+     "time_span": 44.700000047683716,
+     "frames": 33
+    },
+    "final_delta_m": 0.014337367169195188,
+    "reference_end_distance_m": 0.4865114993935694,
+    "earlier_stop": false
+   }
+  ],
+  "Staggered": [
+   {
+    "version": "M217",
+    "scene": "office",
+    "case": "Staggered",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     26,
+     474
+    ],
+    "expected": [
+     426,
+     7827
+    ],
+    "seen": [
+     426,
+     7827
+    ],
+    "frames": 34,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "0ab8ca0b82c785483015af92ab1546ea8b9977302fb4656e879f81163feeb32e",
+    "map_points_file": "4a23b4c3d37a0cc77a55ba3c6fbf43bda83d4bfd9d44928e5109cc0a43758ab4",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 0.12516880916011763,
+      "p90": 1.4668741468362922,
+      "rms": 0.6496237048869392,
+      "peak": 1.5411824077016982
+     },
+     "within_three_seconds": {
+      "n": 37,
+      "median": 0.0811654189185179,
+      "p90": 0.22019798340176713,
+      "rms": 0.19489118810263997,
+      "peak": 0.6907098597611653
+     },
+     "endpoint": 1.6273442626934413,
+     "signed_dz": -0.388206415695143,
+     "time_span": 44.799999952316284,
+     "frames": 34
+    },
+    "final_delta_m": 1.5547662272469533,
+    "reference_end_distance_m": 0.4919813039247592,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "office",
+    "case": "Staggered",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     26,
+     474
+    ],
+    "expected": [
+     426,
+     7827
+    ],
+    "seen": [
+     426,
+     7827
+    ],
+    "frames": 34,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "0ab8ca0b82c785483015af92ab1546ea8b9977302fb4656e879f81163feeb32e",
+    "map_points_file": "4a23b4c3d37a0cc77a55ba3c6fbf43bda83d4bfd9d44928e5109cc0a43758ab4",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 0.12516880916011763,
+      "p90": 1.4668741468362922,
+      "rms": 0.6496237048869392,
+      "peak": 1.5411824077016982
+     },
+     "within_three_seconds": {
+      "n": 37,
+      "median": 0.0811654189185179,
+      "p90": 0.22019798340176713,
+      "rms": 0.19489118810263997,
+      "peak": 0.6907098597611653
+     },
+     "endpoint": 1.6273442626934413,
+     "signed_dz": -0.388206415695143,
+     "time_span": 44.799999952316284,
+     "frames": 34
+    },
+    "final_delta_m": 1.5547662272469533,
+    "reference_end_distance_m": 0.4919813039247592,
+    "earlier_stop": false
+   }
+  ],
+  "Concentrated": [
+   {
+    "version": "M217",
+    "scene": "office",
+    "case": "Concentrated",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     36,
+     629
+    ],
+    "expected": [
+     416,
+     7672
+    ],
+    "seen": [
+     416,
+     7672
+    ],
+    "frames": 37,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "23d290558dfac3e08507ca9793e619fa00c14890fe50ac36e50980076e27b174",
+    "map_points_file": "e3ebd0cc579ffa20f8089e49fac5beb0e78e1ee5dc185e5aeab91ea7d7e7d6d3",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 0.036444677731981144,
+      "p90": 0.0738576604502,
+      "rms": 0.07064906134346059,
+      "peak": 0.36004785182040333
+     },
+     "within_three_seconds": {
+      "n": 37,
+      "median": 0.0312284415732826,
+      "p90": 0.06298185213626357,
+      "rms": 0.04566237378570887,
+      "peak": 0.12641261884894406
+     },
+     "endpoint": 0.4862468054992806,
+     "signed_dz": -0.4666847165892735,
+     "time_span": 44.799999952316284,
+     "frames": 37
+    },
+    "final_delta_m": 0.00648370398388266,
+    "reference_end_distance_m": 0.4919813039247592,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "office",
+    "case": "Concentrated",
+    "source": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+    "total": [
+     452,
+     8301
+    ],
+    "excluded": [
+     36,
+     629
+    ],
+    "expected": [
+     416,
+     7672
+    ],
+    "seen": [
+     416,
+     7672
+    ],
+    "frames": 37,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "23d290558dfac3e08507ca9793e619fa00c14890fe50ac36e50980076e27b174",
+    "map_points_file": "e3ebd0cc579ffa20f8089e49fac5beb0e78e1ee5dc185e5aeab91ea7d7e7d6d3",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 45,
+      "median": 0.036444677731981144,
+      "p90": 0.0738576604502,
+      "rms": 0.07064906134346059,
+      "peak": 0.36004785182040333
+     },
+     "within_three_seconds": {
+      "n": 37,
+      "median": 0.0312284415732826,
+      "p90": 0.06298185213626357,
+      "rms": 0.04566237378570887,
+      "peak": 0.12641261884894406
+     },
+     "endpoint": 0.4862468054992806,
+     "signed_dz": -0.4666847165892735,
+     "time_span": 44.799999952316284,
+     "frames": 37
+    },
+    "final_delta_m": 0.00648370398388266,
+    "reference_end_distance_m": 0.4919813039247592,
+    "earlier_stop": false
+   }
+  ]
+ },
+ "field": {
+  "Clean": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "Clean",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     0,
+     0
+    ],
+    "expected": [
+     3575,
+     71464
+    ],
+    "seen": [
+     3575,
+     71464
+    ],
+    "frames": 247,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "6cee89ae056b1c925c1167f75e92d0aec84a279f35928cfe98b070ed3b2b1d12",
+    "map_points_file": "43a5c94116c32474706adaf11e2934d3f95521fad3b0c5387f50b56dab0fce5c",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.0,
+      "p90": 0.0,
+      "rms": 0.0,
+      "peak": 0.0
+     },
+     "within_three_seconds": {
+      "n": 331,
+      "median": 0.0,
+      "p90": 0.0,
+      "rms": 0.0,
+      "peak": 0.0
+     },
+     "endpoint": 0.8518405560631996,
+     "signed_dz": 0.45934319457244316,
+     "time_span": 356.7999999523163,
+     "frames": 247
+    },
+    "final_delta_m": 0.0,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "Clean",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     0,
+     0
+    ],
+    "expected": [
+     3575,
+     71464
+    ],
+    "seen": [
+     3575,
+     71464
+    ],
+    "frames": 247,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "6cee89ae056b1c925c1167f75e92d0aec84a279f35928cfe98b070ed3b2b1d12",
+    "map_points_file": "43a5c94116c32474706adaf11e2934d3f95521fad3b0c5387f50b56dab0fce5c",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.0,
+      "p90": 0.0,
+      "rms": 0.0,
+      "peak": 0.0
+     },
+     "within_three_seconds": {
+      "n": 331,
+      "median": 0.0,
+      "p90": 0.0,
+      "rms": 0.0,
+      "peak": 0.0
+     },
+     "endpoint": 0.8518405560631996,
+     "signed_dz": 0.45934319457244316,
+     "time_span": 356.7999999523163,
+     "frames": 247
+    },
+    "final_delta_m": 0.0,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   }
+  ],
+  "Scatter": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "Scatter",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     131,
+     2626
+    ],
+    "expected": [
+     3444,
+     68838
+    ],
+    "seen": [
+     3444,
+     68838
+    ],
+    "frames": 243,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "dd1e27a490a90dae7e37c0417edcd559df70f0b7d509867e17dda83f2905fe18",
+    "map_points_file": "be647b0aa5ebd3efd14b2088a4a0538c1a346643696a1372bb2f600f444642e7",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.2738128063283543,
+      "p90": 0.46316950199694623,
+      "rms": 0.3120281758790175,
+      "peak": 0.6019803809945011
+     },
+     "within_three_seconds": {
+      "n": 327,
+      "median": 0.27690725552541223,
+      "p90": 0.4665344344414965,
+      "rms": 0.3165306401794099,
+      "peak": 0.6019803809945011
+     },
+     "endpoint": 0.8525571446171017,
+     "signed_dz": 0.47684635214443766,
+     "time_span": 356.69999980926514,
+     "frames": 243
+    },
+    "final_delta_m": 0.07213314642963922,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "Scatter",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     131,
+     2626
+    ],
+    "expected": [
+     3444,
+     68838
+    ],
+    "seen": [
+     3444,
+     68838
+    ],
+    "frames": 243,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "dd1e27a490a90dae7e37c0417edcd559df70f0b7d509867e17dda83f2905fe18",
+    "map_points_file": "be647b0aa5ebd3efd14b2088a4a0538c1a346643696a1372bb2f600f444642e7",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.2738128063283543,
+      "p90": 0.46316950199694623,
+      "rms": 0.3120281758790175,
+      "peak": 0.6019803809945011
+     },
+     "within_three_seconds": {
+      "n": 327,
+      "median": 0.27690725552541223,
+      "p90": 0.4665344344414965,
+      "rms": 0.3165306401794099,
+      "peak": 0.6019803809945011
+     },
+     "endpoint": 0.8525571446171017,
+     "signed_dz": 0.47684635214443766,
+     "time_span": 356.69999980926514,
+     "frames": 243
+    },
+    "final_delta_m": 0.07213314642963922,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   }
+  ],
+  "Burst": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "Burst",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     179,
+     3593
+    ],
+    "expected": [
+     3396,
+     67871
+    ],
+    "seen": [
+     3396,
+     67871
+    ],
+    "frames": 245,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "6ffe589110abef55362e4874c9aa387967a6efee35d5431ed1154f823f3c3260",
+    "map_points_file": "38687ab2187cbe064a44c32a4b4de4bbbd23fee34be3bc237bfdde93d53cce4a",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 1.235520893703601,
+      "p90": 4.009037716632655,
+      "rms": 2.161835809325072,
+      "peak": 6.411491680925026
+     },
+     "within_three_seconds": {
+      "n": 327,
+      "median": 1.3053901389673435,
+      "p90": 4.126403605174022,
+      "rms": 2.2423387549923173,
+      "peak": 6.411491680925026
+     },
+     "endpoint": 6.884816387560999,
+     "signed_dz": 5.054346661061457,
+     "time_span": 356.69999980926514,
+     "frames": 245
+    },
+    "final_delta_m": 6.519531922739551,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "Burst",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     179,
+     3593
+    ],
+    "expected": [
+     3396,
+     67871
+    ],
+    "seen": [
+     3396,
+     67871
+    ],
+    "frames": 244,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "6a94827ca46c3a149a6786cc0d786b27b68aa0d8dcf528751a936f3e3a547dbc",
+    "map_points_file": "c1f9c1192f19f6b789161d701e8a72847869d9794c995babd8b9fec8a679885e",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.172235810359629,
+      "p90": 0.325634087710986,
+      "rms": 0.21423547096511059,
+      "peak": 0.7851799334297763
+     },
+     "within_three_seconds": {
+      "n": 326,
+      "median": 0.17700699775324763,
+      "p90": 0.33215344875198993,
+      "rms": 0.21934642024992154,
+      "peak": 0.7851799334297763
+     },
+     "endpoint": 0.8538198720399504,
+     "signed_dz": 0.47868750542106625,
+     "time_span": 356.69999980926514,
+     "frames": 244
+    },
+    "final_delta_m": 0.0627362511460606,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   }
+  ],
+  "Mixed": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "Mixed",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     140,
+     2401
+    ],
+    "expected": [
+     3435,
+     69063
+    ],
+    "seen": [
+     3435,
+     69063
+    ],
+    "frames": 241,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "97004a3ef9e871999f050301a97b9842a93ad619c07d4ee88d0de66a7713f711",
+    "map_points_file": "e83066b8774aeba99e845b87f547775fb7488fdb77ec9e779f3b96806477f194",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.14926401963257394,
+      "p90": 0.23925568777093587,
+      "rms": 0.1785007836313352,
+      "peak": 0.6702299629026727
+     },
+     "within_three_seconds": {
+      "n": 323,
+      "median": 0.1518828962346526,
+      "p90": 0.23568173443166854,
+      "rms": 0.17741447557984152,
+      "peak": 0.6702299629026727
+     },
+     "endpoint": 0.8863091136664967,
+     "signed_dz": 0.4832282701072342,
+     "time_span": 356.69999980926514,
+     "frames": 241
+    },
+    "final_delta_m": 0.11007668523410324,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "Mixed",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     140,
+     2401
+    ],
+    "expected": [
+     3435,
+     69063
+    ],
+    "seen": [
+     3435,
+     69063
+    ],
+    "frames": 241,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "97004a3ef9e871999f050301a97b9842a93ad619c07d4ee88d0de66a7713f711",
+    "map_points_file": "e83066b8774aeba99e845b87f547775fb7488fdb77ec9e779f3b96806477f194",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.14926401963257394,
+      "p90": 0.23925568777093587,
+      "rms": 0.1785007836313352,
+      "peak": 0.6702299629026727
+     },
+     "within_three_seconds": {
+      "n": 323,
+      "median": 0.1518828962346526,
+      "p90": 0.23568173443166854,
+      "rms": 0.17741447557984152,
+      "peak": 0.6702299629026727
+     },
+     "endpoint": 0.8863091136664967,
+     "signed_dz": 0.4832282701072342,
+     "time_span": 356.69999980926514,
+     "frames": 241
+    },
+    "final_delta_m": 0.11007668523410324,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   }
+  ],
+  "Hail": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "Hail",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     180,
+     3576
+    ],
+    "expected": [
+     3395,
+     67888
+    ],
+    "seen": [
+     3395,
+     67888
+    ],
+    "frames": 242,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "50cf9be0e63fdf9f3fb4909ffde50e24069b9816d109023531a06eb11cc2ecbe",
+    "map_points_file": "38ddeb4df82cc963e0daf4020f5b9ff8ee7f1c36ac3c2bc68fe84e2863d0dd68",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 42.47889257378888,
+      "p90": 90.60582060572781,
+      "rms": 54.39190318340734,
+      "peak": 98.21137853934705
+     },
+     "within_three_seconds": {
+      "n": 320,
+      "median": 44.33479185775815,
+      "p90": 90.73982586123618,
+      "rms": 55.55973893716284,
+      "peak": 98.21137853934705
+     },
+     "endpoint": 76.57529920605366,
+     "signed_dz": 10.189882231563054,
+     "time_span": 356.7999999523163,
+     "frames": 242
+    },
+    "final_delta_m": 76.95739200392079,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "Hail",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     180,
+     3576
+    ],
+    "expected": [
+     3395,
+     67888
+    ],
+    "seen": [
+     3395,
+     67888
+    ],
+    "frames": 241,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "d277bb42708610daf08ef708a976c342de092a4974afc87a85174e1e766dd323",
+    "map_points_file": "d4fe4e7461c91407b530e8d1d2c1caa1c227e8be5d7f38bdec43076fc8d05620",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.08877097556418008,
+      "p90": 0.1576083090809594,
+      "rms": 0.11955363895380382,
+      "peak": 0.5829892808641688
+     },
+     "within_three_seconds": {
+      "n": 322,
+      "median": 0.09026434828492447,
+      "p90": 0.15669872440801683,
+      "rms": 0.11587623883933734,
+      "peak": 0.5829892808641688
+     },
+     "endpoint": 0.8652927982448075,
+     "signed_dz": 0.47257239685198554,
+     "time_span": 356.7999999523163,
+     "frames": 241
+    },
+    "final_delta_m": 0.02334126141675941,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   }
+  ],
+  "Shift": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "Shift",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     161,
+     3226
+    ],
+    "expected": [
+     3414,
+     68238
+    ],
+    "seen": [
+     3414,
+     68238
+    ],
+    "frames": 239,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "d6f1f194a4e682adfc5483aa7d401bf38e76d3d323ced35beaf23fa30a250ba7",
+    "map_points_file": "1eb917e3db23237c29b8cc5681c9b4f76412f622c05d083bd86761a64efce148",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 23.51658066658294,
+      "p90": 41.96894767882093,
+      "rms": 26.516894059881373,
+      "peak": 48.14958419593226
+     },
+     "within_three_seconds": {
+      "n": 328,
+      "median": 23.712437987690954,
+      "p90": 41.93753437936217,
+      "rms": 26.969914105256077,
+      "peak": 48.14958419593226
+     },
+     "endpoint": 7.253943469043806,
+     "signed_dz": 3.9532314006130007,
+     "time_span": 356.69999980926514,
+     "frames": 239
+    },
+    "final_delta_m": 7.612285275061622,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "Shift",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     161,
+     3226
+    ],
+    "expected": [
+     3414,
+     68238
+    ],
+    "seen": [
+     3414,
+     68238
+    ],
+    "frames": 239,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "ab332342686e7dec0cef3395e0498649a249dc2d696592eebe7b5132c6cc5841",
+    "map_points_file": "886b0995a1287cb289f618e382acafb15acc5b2081133582d9950db894bc00c0",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.8163474741937826,
+      "p90": 1.9283188568673708,
+      "rms": 1.2400978936363565,
+      "peak": 2.7919256273196775
+     },
+     "within_three_seconds": {
+      "n": 328,
+      "median": 0.8937581841679315,
+      "p90": 2.0986565016923207,
+      "rms": 1.277304427569264,
+      "peak": 2.7919256273196775
+     },
+     "endpoint": 0.8330787178733762,
+     "signed_dz": 0.4898821447858874,
+     "time_span": 356.69999980926514,
+     "frames": 239
+    },
+    "final_delta_m": 0.09981947146689522,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   }
+  ],
+  "Partial": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "Partial",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     1148,
+     22949
+    ],
+    "expected": [
+     2427,
+     48515
+    ],
+    "seen": [
+     2427,
+     48515
+    ],
+    "frames": 169,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "0f664d9c4e05e3f14b4e999fb2ff224d30cf51c25d781a23ff6f6492ea3a43a9",
+    "map_points_file": "cf80444f5f569f8eb16050366f5e8af827439c7627db557e6f780f67302f1599",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 258,
+      "median": 0.4996071034239115,
+      "p90": 1.7263720303125876,
+      "rms": 1.038518073376854,
+      "peak": 2.5092558653121984
+     },
+     "within_three_seconds": {
+      "n": 228,
+      "median": 0.5634628381644238,
+      "p90": 1.7767184960578621,
+      "rms": 1.0921211316931068,
+      "peak": 2.5092558653121984
+     },
+     "endpoint": 83.63069530964324,
+     "signed_dz": 3.266930305950153,
+     "time_span": 257.2999999523163,
+     "frames": 169
+    },
+    "final_delta_m": 2.5253670033772244,
+    "reference_end_distance_m": 84.96868640449155,
+    "earlier_stop": true
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "Partial",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     1148,
+     22949
+    ],
+    "expected": [
+     2427,
+     48515
+    ],
+    "seen": [
+     2427,
+     48515
+    ],
+    "frames": 169,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "6c0db3b38e0f92da32685d8a53c819551c95e35a4d52c538d4b2984790b97998",
+    "map_points_file": "0c091fd820cb30d5d31a826fcefd90013b7a5f343061b5b0ee90e77426c60f2c",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 258,
+      "median": 0.47048793779166276,
+      "p90": 1.5126117458266166,
+      "rms": 0.9357934270716447,
+      "peak": 2.3742424711340875
+     },
+     "within_three_seconds": {
+      "n": 228,
+      "median": 0.5202814357808607,
+      "p90": 1.5607502355209748,
+      "rms": 0.9839288226667355,
+      "peak": 2.3742424711340875
+     },
+     "endpoint": 83.66179607230507,
+     "signed_dz": 3.1456035212396434,
+     "time_span": 257.2999999523163,
+     "frames": 169
+    },
+    "final_delta_m": 2.3969853091953643,
+    "reference_end_distance_m": 84.96868640449155,
+    "earlier_stop": true
+   }
+  ],
+  "North": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "North",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     208,
+     4164
+    ],
+    "expected": [
+     3367,
+     67300
+    ],
+    "seen": [
+     3367,
+     67300
+    ],
+    "frames": 238,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "8d054ddd2d391c1bb420e22f46ed246a45a1f1588d9fcfe960bb1ee3c396875b",
+    "map_points_file": "5cda32a31934689fc8dc107a498f4f9cba0f8e25c6f425dba75cf3c6865d7828",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 10.246596386144873,
+      "p90": 16.822823522057128,
+      "rms": 10.846767149452022,
+      "peak": 18.93242324070136
+     },
+     "within_three_seconds": {
+      "n": 315,
+      "median": 10.509338982668496,
+      "p90": 16.722801433170165,
+      "rms": 11.028479994457632,
+      "peak": 18.93242324070136
+     },
+     "endpoint": 0.7637794234313479,
+     "signed_dz": 0.48088422332105796,
+     "time_span": 356.7999999523163,
+     "frames": 238
+    },
+    "final_delta_m": 0.17924011196678932,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "North",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     208,
+     4164
+    ],
+    "expected": [
+     3367,
+     67300
+    ],
+    "seen": [
+     3367,
+     67300
+    ],
+    "frames": 239,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "0dd1748d412400e5cd73881c1afde3f300ba21de32c7ee27e1091c31785b02db",
+    "map_points_file": "dbefd5ed1946a87b24b01dcbb3fe9aab92058766b7f81a9ea0e24d7c52f5347d",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.20502359090602096,
+      "p90": 0.35182667427627695,
+      "rms": 0.2325183725441481,
+      "peak": 0.636008022318306
+     },
+     "within_three_seconds": {
+      "n": 317,
+      "median": 0.20502359090602096,
+      "p90": 0.353784907594848,
+      "rms": 0.23494324413803158,
+      "peak": 0.636008022318306
+     },
+     "endpoint": 0.8635007434031541,
+     "signed_dz": 0.47555556292862,
+     "time_span": 356.7999999523163,
+     "frames": 239
+    },
+    "final_delta_m": 0.017737862410059868,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   }
+  ],
+  "East": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "East",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     216,
+     4280
+    ],
+    "expected": [
+     3359,
+     67184
+    ],
+    "seen": [
+     3359,
+     67184
+    ],
+    "frames": 236,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "49c7d57fb7fd3443306af88894deea5a773703bfb4134181dd0a28392cadf704",
+    "map_points_file": "b9507fee41f1450b64bcef9e788bc221d793f8ee0281f3ba0566ef64ad22e1aa",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 1.0878269680531647,
+      "p90": 12.067826713814656,
+      "rms": 5.626190936563735,
+      "peak": 13.988674940535995
+     },
+     "within_three_seconds": {
+      "n": 315,
+      "median": 1.2027631382114503,
+      "p90": 12.245315148104883,
+      "rms": 5.804408239614674,
+      "peak": 13.988674940535995
+     },
+     "endpoint": 12.628488289345116,
+     "signed_dz": 5.405455023020687,
+     "time_span": 356.69999980926514,
+     "frames": 236
+    },
+    "final_delta_m": 12.068326098658215,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "East",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     216,
+     4280
+    ],
+    "expected": [
+     3359,
+     67184
+    ],
+    "seen": [
+     3359,
+     67184
+    ],
+    "frames": 236,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "0bf85bf9e0b4a53cad4f59cc04a54576d0659a486c57692f545d061394dc30e1",
+    "map_points_file": "e8f1abcf079da5bd863f5ab663180bd9447b099ad9d70dee65270dc9aee1a52e",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.4974912155679251,
+      "p90": 0.821382527096157,
+      "rms": 0.5512975496486423,
+      "peak": 0.9466593245901674
+     },
+     "within_three_seconds": {
+      "n": 311,
+      "median": 0.49816655942608856,
+      "p90": 0.8237850931782096,
+      "rms": 0.5525826900017412,
+      "peak": 0.9434228711933167
+     },
+     "endpoint": 0.8909006135581067,
+     "signed_dz": 0.48329403727573217,
+     "time_span": 356.69999980926514,
+     "frames": 236
+    },
+    "final_delta_m": 0.10842703486241703,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   }
+  ],
+  "South": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "South",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     178,
+     3567
+    ],
+    "expected": [
+     3397,
+     67897
+    ],
+    "seen": [
+     3397,
+     67897
+    ],
+    "frames": 240,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "f534ea0e76ec2a8a2ee12e62135a04866ac4474c3050015a82d51088b21ef6f4",
+    "map_points_file": "d965a160de8c054f26f31104c919dd4d12450e5189649835aee5aac6ce1366a2",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 72.17601290404046,
+      "p90": 155.21521201409948,
+      "rms": 92.71822328598253,
+      "peak": 168.72695065224525
+     },
+     "within_three_seconds": {
+      "n": 309,
+      "median": 75.19021105374448,
+      "p90": 155.6812137708038,
+      "rms": 93.99985460542125,
+      "peak": 168.72695065224525
+     },
+     "endpoint": 123.22573739844816,
+     "signed_dz": 11.295395297459148,
+     "time_span": 356.7999999523163,
+     "frames": 240
+    },
+    "final_delta_m": 123.65627597329677,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "South",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     178,
+     3567
+    ],
+    "expected": [
+     3397,
+     67897
+    ],
+    "seen": [
+     3397,
+     67897
+    ],
+    "frames": 242,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "c9c1ee7c6bdab2bb457a36d8a0ccf510b91ca79bf16e4a7f9295630152937652",
+    "map_points_file": "f924317357000f725c877eaddd440b1bd3e4665763305c7fcebc1065f2d11ced",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.1572255071005919,
+      "p90": 0.3127342624600162,
+      "rms": 0.20014248773419888,
+      "peak": 0.6413085892602457
+     },
+     "within_three_seconds": {
+      "n": 309,
+      "median": 0.1565122397129131,
+      "p90": 0.30943407600315265,
+      "rms": 0.19659102612852467,
+      "peak": 0.6413085892602457
+     },
+     "endpoint": 0.8612926729751476,
+     "signed_dz": 0.46855201645613803,
+     "time_span": 356.7999999523163,
+     "frames": 242
+    },
+    "final_delta_m": 0.0121528645510078,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   }
+  ],
+  "West": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "West",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     190,
+     3805
+    ],
+    "expected": [
+     3385,
+     67659
+    ],
+    "seen": [
+     3385,
+     67659
+    ],
+    "frames": 240,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "26c29bc2ce74222624e9e4752f7dc36a0948cc2d0dfab20c17f3ecedd3420c04",
+    "map_points_file": "571f7ac8eda6a1c84a5d692e04a73ca137460b1e90f9bb21334aa9f9ee36540f",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.29881728571928584,
+      "p90": 0.5396368341266782,
+      "rms": 0.34392982361399205,
+      "peak": 0.6448377101171436
+     },
+     "within_three_seconds": {
+      "n": 328,
+      "median": 0.3003607007571729,
+      "p90": 0.5414744105930894,
+      "rms": 0.35076186124068703,
+      "peak": 0.6448377101171436
+     },
+     "endpoint": 0.8715004826723465,
+     "signed_dz": 0.4701856874875982,
+     "time_span": 356.7999999523163,
+     "frames": 240
+    },
+    "final_delta_m": 0.020912931930668024,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "West",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     190,
+     3805
+    ],
+    "expected": [
+     3385,
+     67659
+    ],
+    "seen": [
+     3385,
+     67659
+    ],
+    "frames": 241,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "92bafcfbf3b0457befa4a53758cbe1e8b428f37958518f975f2a111364ac6eb5",
+    "map_points_file": "aa033abf04680b1bd3ba8b05ae2a598989a72b1b000ce89acf599773c5108ac1",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.2505230569979525,
+      "p90": 0.44263006811445776,
+      "rms": 0.2870680390015609,
+      "peak": 0.6000638419165863
+     },
+     "within_three_seconds": {
+      "n": 325,
+      "median": 0.2540000633788716,
+      "p90": 0.45126596643865496,
+      "rms": 0.29155812548730725,
+      "peak": 0.6000638419165863
+     },
+     "endpoint": 0.8600353512601676,
+     "signed_dz": 0.45557841535327975,
+     "time_span": 356.7999999523163,
+     "frames": 241
+    },
+    "final_delta_m": 0.025048293137096403,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   }
+  ],
+  "Short": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "Short",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     158,
+     3169
+    ],
+    "expected": [
+     3417,
+     68295
+    ],
+    "seen": [
+     3417,
+     68295
+    ],
+    "frames": 246,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "7a0ea5978271b72be1667253a10b564617d94837b03feb927785428f780c28ec",
+    "map_points_file": "bc3c2cde492ad9b5cb24f8905d2696eab7f89deece84adb4bbfb337e61dbfd0e",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.2539087767561359,
+      "p90": 0.4593569337476485,
+      "rms": 0.30023299884107446,
+      "peak": 0.681062918832086
+     },
+     "within_three_seconds": {
+      "n": 331,
+      "median": 0.2596628061400832,
+      "p90": 0.45874842315376096,
+      "rms": 0.3043883116050962,
+      "peak": 0.681062918832086
+     },
+     "endpoint": 0.8622738718834995,
+     "signed_dz": 0.48124883069789226,
+     "time_span": 356.69999980926514,
+     "frames": 246
+    },
+    "final_delta_m": 0.09515094508759807,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "Short",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     158,
+     3169
+    ],
+    "expected": [
+     3417,
+     68295
+    ],
+    "seen": [
+     3417,
+     68295
+    ],
+    "frames": 246,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "ded0487f216a60bb567026491da51deeb039c29895979570f7464023792c79e5",
+    "map_points_file": "b72146ee4e9f89be3184bf85aba8e354519b2cf69b6fe205dbb8393a2c09bcae",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.29737247732244376,
+      "p90": 0.40762230099159635,
+      "rms": 0.2928601780902499,
+      "peak": 0.6906018825957057
+     },
+     "within_three_seconds": {
+      "n": 331,
+      "median": 0.2979400426266243,
+      "p90": 0.4179867703698272,
+      "rms": 0.29804498207695973,
+      "peak": 0.6906018825957057
+     },
+     "endpoint": 0.8644946423666798,
+     "signed_dz": 0.4658785053481244,
+     "time_span": 356.69999980926514,
+     "frames": 246
+    },
+    "final_delta_m": 0.10465242513675063,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   }
+  ],
+  "Medium": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "Medium",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     176,
+     3467
+    ],
+    "expected": [
+     3399,
+     67997
+    ],
+    "seen": [
+     3399,
+     67997
+    ],
+    "frames": 245,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "a3910bac49b44f19a7e742527725c53287992fda2483b025316f36d7303653a3",
+    "map_points_file": "749f3d08fcbf669559e0b65767229bbc205eeaadcd0e6d9705f0ca90dceb6719",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.4479102383688222,
+      "p90": 0.9272287713417466,
+      "rms": 0.5655850938776323,
+      "peak": 1.3013696550372618
+     },
+     "within_three_seconds": {
+      "n": 331,
+      "median": 0.4577560354835008,
+      "p90": 0.9590890060687725,
+      "rms": 0.5810177781519223,
+      "peak": 1.3013696550372618
+     },
+     "endpoint": 0.8439213602982183,
+     "signed_dz": 0.4711098999908954,
+     "time_span": 356.7999999523163,
+     "frames": 245
+    },
+    "final_delta_m": 0.02644985139625328,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "Medium",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     176,
+     3467
+    ],
+    "expected": [
+     3399,
+     67997
+    ],
+    "seen": [
+     3399,
+     67997
+    ],
+    "frames": 242,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "84bbf9c3749c0d8905a3c2f2853841fae2e8d76aac285d94dffcd2ed216c13d7",
+    "map_points_file": "79ca52b8f34284108f42c1c89fd348c0d9f48d08bb0a6e55e54702c7bdd6b2f9",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.3888410264023125,
+      "p90": 0.9678974368014729,
+      "rms": 0.5898387119126267,
+      "peak": 1.4294714789486063
+     },
+     "within_three_seconds": {
+      "n": 331,
+      "median": 0.4447074130015261,
+      "p90": 0.9710824418417413,
+      "rms": 0.6059548276888045,
+      "peak": 1.4294714789486063
+     },
+     "endpoint": 0.8570114155972529,
+     "signed_dz": 0.4725356731831152,
+     "time_span": 356.7999999523163,
+     "frames": 242
+    },
+    "final_delta_m": 0.01789619582252643,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   }
+  ],
+  "Long": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "Long",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     203,
+     4070
+    ],
+    "expected": [
+     3372,
+     67394
+    ],
+    "seen": [
+     3372,
+     67394
+    ],
+    "frames": 239,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "58808cea6766e02ee9afd83fb642051b1c54646b0bd4eced9dae1cb408db0e97",
+    "map_points_file": "12bc9ee4df342b676760a73d2891c5367d31bf52fb2f668d6c48af5d608fe4f9",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 68.5333952063962,
+      "p90": 118.43084652124044,
+      "rms": 76.31551563940553,
+      "peak": 135.96808668870554
+     },
+     "within_three_seconds": {
+      "n": 318,
+      "median": 68.67525655104086,
+      "p90": 116.4529953123979,
+      "rms": 77.07350604407232,
+      "peak": 135.96808668870554
+     },
+     "endpoint": 9.068559042209436,
+     "signed_dz": 5.575890035730528,
+     "time_span": 356.69999980926514,
+     "frames": 239
+    },
+    "final_delta_m": 9.38021683021807,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "Long",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     203,
+     4070
+    ],
+    "expected": [
+     3372,
+     67394
+    ],
+    "seen": [
+     3372,
+     67394
+    ],
+    "frames": 240,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "c2175e46983dbaf4d379c18bf3af62e1adbdf6ccc80c8465e93e946da78d00a9",
+    "map_points_file": "c5afd292455ee6747eb64c7752d9345d98e4589acf207100dc5014a53268918b",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 5.266363930491625,
+      "p90": 7.869776357160257,
+      "rms": 5.5089321969332685,
+      "peak": 9.115410708364756
+     },
+     "within_three_seconds": {
+      "n": 319,
+      "median": 5.266363930491625,
+      "p90": 7.728033385331405,
+      "rms": 5.582872920040586,
+      "peak": 9.115410708364756
+     },
+     "endpoint": 4.987984827394424,
+     "signed_dz": 4.644387916799809,
+     "time_span": 356.69999980926514,
+     "frames": 240
+    },
+    "final_delta_m": 4.7511377774996415,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   }
+  ],
+  "Overhang": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "Overhang",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     185,
+     3730
+    ],
+    "expected": [
+     3390,
+     67734
+    ],
+    "seen": [
+     3390,
+     67734
+    ],
+    "frames": 243,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "1a46430f55abe8bf866c5985eea18834c71f561766a3454a1ac6275d2636931c",
+    "map_points_file": "7cfcc12570ae499e16ab5715c5f275ae704c7213cfb40e0d6fb2e897c5ced960",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.627462994611798,
+      "p90": 1.434336194564658,
+      "rms": 0.8504590071976134,
+      "peak": 1.7327375323043626
+     },
+     "within_three_seconds": {
+      "n": 320,
+      "median": 0.654725495946978,
+      "p90": 1.4368922876331358,
+      "rms": 0.8648204057911862,
+      "peak": 1.7327375323043626
+     },
+     "endpoint": 0.8615917653487121,
+     "signed_dz": 0.4755871331082428,
+     "time_span": 356.7999999523163,
+     "frames": 243
+    },
+    "final_delta_m": 0.034780863375480954,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "Overhang",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     185,
+     3730
+    ],
+    "expected": [
+     3390,
+     67734
+    ],
+    "seen": [
+     3390,
+     67734
+    ],
+    "frames": 241,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "c823d82130dcb85baef7aca8d51aa980459ec5653bd9eb7b1f0c49e303fc5500",
+    "map_points_file": "66d733070e9b35698d2539f945d5f98d8bae15336b446bc1bc35cb5a953e79c8",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.6518299013391564,
+      "p90": 1.3549709016617888,
+      "rms": 0.833867345167231,
+      "peak": 1.6399915469864497
+     },
+     "within_three_seconds": {
+      "n": 321,
+      "median": 0.6642684773101172,
+      "p90": 1.354771310535532,
+      "rms": 0.8471964810748029,
+      "peak": 1.6399915469864497
+     },
+     "endpoint": 0.8450873041186844,
+     "signed_dz": 0.47371619024709094,
+     "time_span": 356.7999999523163,
+     "frames": 241
+    },
+    "final_delta_m": 0.023204904905513857,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   }
+  ],
+  "Leading": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "Leading",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     150,
+     2994
+    ],
+    "expected": [
+     3425,
+     68470
+    ],
+    "seen": [
+     3425,
+     68470
+    ],
+    "frames": 244,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "63d3df2977c5b10dd4b8dc96dbc9c3ea374338df0a89b40f288b15abef160dd6",
+    "map_points_file": "716b58053c56de50f7d063189fca0a1b2b0e2fee2f493cf6bce017eff0f2c04a",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.18892878731671697,
+      "p90": 0.37128496919575865,
+      "rms": 0.23224623502634492,
+      "peak": 0.607227044250846
+     },
+     "within_three_seconds": {
+      "n": 328,
+      "median": 0.19945052275341127,
+      "p90": 0.3789469543843047,
+      "rms": 0.2360000459916423,
+      "peak": 0.607227044250846
+     },
+     "endpoint": 0.8420067306059479,
+     "signed_dz": 0.47386060957188797,
+     "time_span": 356.7999999523163,
+     "frames": 244
+    },
+    "final_delta_m": 0.027330190246599766,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "Leading",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     150,
+     2994
+    ],
+    "expected": [
+     3425,
+     68470
+    ],
+    "seen": [
+     3425,
+     68470
+    ],
+    "frames": 244,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "63d3df2977c5b10dd4b8dc96dbc9c3ea374338df0a89b40f288b15abef160dd6",
+    "map_points_file": "716b58053c56de50f7d063189fca0a1b2b0e2fee2f493cf6bce017eff0f2c04a",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.18892878731671697,
+      "p90": 0.37128496919575865,
+      "rms": 0.23224623502634492,
+      "peak": 0.607227044250846
+     },
+     "within_three_seconds": {
+      "n": 328,
+      "median": 0.19945052275341127,
+      "p90": 0.3789469543843047,
+      "rms": 0.2360000459916423,
+      "peak": 0.607227044250846
+     },
+     "endpoint": 0.8420067306059479,
+     "signed_dz": 0.47386060957188797,
+     "time_span": 356.7999999523163,
+     "frames": 244
+    },
+    "final_delta_m": 0.027330190246599766,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   }
+  ],
+  "Stop": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "Stop",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     922,
+     18442
+    ],
+    "expected": [
+     2653,
+     53022
+    ],
+    "seen": [
+     2653,
+     53022
+    ],
+    "frames": 184,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "24b003510017b87690d561500f7e0a8e32324074d20f027112ae183e1d329e48",
+    "map_points_file": "145be5a1ed3a5ee9cca15c9d0e141b65415dff490b8c6428922ccfe664ac81d5",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 277,
+      "median": 0.43681320170619503,
+      "p90": 31.18341104167998,
+      "rms": 14.892793642973727,
+      "peak": 35.29883020738985
+     },
+     "within_three_seconds": {
+      "n": 246,
+      "median": 0.46105568512898887,
+      "p90": 30.666817748761545,
+      "rms": 14.82836347952068,
+      "peak": 35.29883020738985
+     },
+     "endpoint": 46.0843551732565,
+     "signed_dz": 2.6173945209414673,
+     "time_span": 276.2999999523163,
+     "frames": 184
+    },
+    "final_delta_m": 35.31489031852597,
+    "reference_end_distance_m": 73.5812771836804,
+    "earlier_stop": true
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "Stop",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     922,
+     18442
+    ],
+    "expected": [
+     2653,
+     53022
+    ],
+    "seen": [
+     2653,
+     53022
+    ],
+    "frames": 184,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "42cfb69674a9bb5cc6f5c7c3ce23239618589b16301c28ed4d2e4a14c338961c",
+    "map_points_file": "b8af7b559cb01f02dfe4ca52dddd8f03006138809e19bb04fa322f9a9e858fb5",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 277,
+      "median": 0.43681320170619503,
+      "p90": 2.0057598597952926,
+      "rms": 1.1265598222732929,
+      "peak": 2.859186732937896
+     },
+     "within_three_seconds": {
+      "n": 247,
+      "median": 0.4553583702123016,
+      "p90": 1.8792839572769544,
+      "rms": 1.118054051079231,
+      "peak": 2.859186732937896
+     },
+     "endpoint": 72.09844283260426,
+     "signed_dz": 3.6027768476080357,
+     "time_span": 276.2999999523163,
+     "frames": 184
+    },
+    "final_delta_m": 2.8782002113814626,
+    "reference_end_distance_m": 73.5812771836804,
+    "earlier_stop": true
+   }
+  ],
+  "Brief": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "Brief",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     179,
+     3551
+    ],
+    "expected": [
+     3396,
+     67913
+    ],
+    "seen": [
+     3396,
+     67913
+    ],
+    "frames": 245,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "63fd270fc32551f324456d162ef651b00b54360d73d898463b18eeb00a7f1a98",
+    "map_points_file": "f4209a4694e5b7884e23af17ca773adbb5c8dbd89625581aa76542f95b233721",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.18148222127659336,
+      "p90": 0.3062801921861828,
+      "rms": 0.21243196895731295,
+      "peak": 0.6596518340710636
+     },
+     "within_three_seconds": {
+      "n": 326,
+      "median": 0.18866715378872784,
+      "p90": 0.30434111007546794,
+      "rms": 0.21366149978315682,
+      "peak": 0.6596518340710636
+     },
+     "endpoint": 0.8350913075752988,
+     "signed_dz": 0.47287794533780003,
+     "time_span": 356.69999980926514,
+     "frames": 245
+    },
+    "final_delta_m": 0.0679187698123569,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "Brief",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     179,
+     3551
+    ],
+    "expected": [
+     3396,
+     67913
+    ],
+    "seen": [
+     3396,
+     67913
+    ],
+    "frames": 245,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "7568e416c965b66bb232c829da017bc3c5001439ba343de69cd776a5b0d33bdf",
+    "map_points_file": "3a94756ac568a4b82616c8735039d01e9b97356a6a0604531f61747f1a9fa0ca",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.15277306471105145,
+      "p90": 0.2578574858803414,
+      "rms": 0.1820596340239863,
+      "peak": 0.6980584533946869
+     },
+     "within_three_seconds": {
+      "n": 326,
+      "median": 0.15983617580396375,
+      "p90": 0.26008209055856585,
+      "rms": 0.18487340011960324,
+      "peak": 0.6980584533946869
+     },
+     "endpoint": 0.8488874193303649,
+     "signed_dz": 0.4713892748155015,
+     "time_span": 356.69999980926514,
+     "frames": 245
+    },
+    "final_delta_m": 0.06548423928488235,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   }
+  ],
+  "Extended": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "Extended",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     160,
+     3213
+    ],
+    "expected": [
+     3415,
+     68251
+    ],
+    "seen": [
+     3415,
+     68251
+    ],
+    "frames": 245,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "5be68f96d0895c43147f7687ab9ac756b53d050dd75cccf41ba19aa8e7595642",
+    "map_points_file": "7140139764b08022a0f797f82d73f23ed227534a25fd16bf705a257cf3180d6c",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.7031999957737297,
+      "p90": 2.024595128389709,
+      "rms": 0.9432527442905069,
+      "peak": 2.208441646093216
+     },
+     "within_three_seconds": {
+      "n": 327,
+      "median": 0.7085530760021075,
+      "p90": 2.034267926274556,
+      "rms": 0.9607404219434463,
+      "peak": 2.208441646093216
+     },
+     "endpoint": 0.8604570625093213,
+     "signed_dz": 0.4591549389323454,
+     "time_span": 356.7999999523163,
+     "frames": 245
+    },
+    "final_delta_m": 0.011110590208730724,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "Extended",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     160,
+     3213
+    ],
+    "expected": [
+     3415,
+     68251
+    ],
+    "seen": [
+     3415,
+     68251
+    ],
+    "frames": 245,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "c01b414932398625456a16ebd5988dfa36eee1c6425a844d27f015b65906685d",
+    "map_points_file": "089d2f1d152e5a30fc44771b83b50803079d97be3c0e02b7e91099d71b0b52d7",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.8353176293584279,
+      "p90": 1.665608379501149,
+      "rms": 1.0246764432222413,
+      "peak": 1.8256941079092648
+     },
+     "within_three_seconds": {
+      "n": 327,
+      "median": 0.8373031839988683,
+      "p90": 1.6887633808122982,
+      "rms": 1.0453627833317152,
+      "peak": 1.8256941079092648
+     },
+     "endpoint": 0.8777719993640494,
+     "signed_dz": 0.47330451549894137,
+     "time_span": 356.7999999523163,
+     "frames": 245
+    },
+    "final_delta_m": 0.026608836601846604,
+    "reference_end_distance_m": 0.8518405560631996,
+    "earlier_stop": false
+   }
+  ],
+  "Staggered": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "Staggered",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     161,
+     3166
+    ],
+    "expected": [
+     3414,
+     68298
+    ],
+    "seen": [
+     3414,
+     68298
+    ],
+    "frames": 240,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "6279e65567d3e5d11506b89d1a4af823a50fa912d23f957277c89c682092cdc9",
+    "map_points_file": "e3645884570e4e6fd49cbd99ce4f39877fb6af0a5a9d5402c7fe44c257a97b88",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.5061763827733653,
+      "p90": 1.0406915984459029,
+      "rms": 0.6807253936910852,
+      "peak": 2.1308018222789404
+     },
+     "within_three_seconds": {
+      "n": 324,
+      "median": 0.5134371017066254,
+      "p90": 0.9975712316105821,
+      "rms": 0.6415103516538575,
+      "peak": 1.8495437561069512
+     },
+     "endpoint": 0.8444122574733692,
+     "signed_dz": 0.48242500457782855,
+     "time_span": 356.69999980926514,
+     "frames": 240
+    },
+    "final_delta_m": 0.08928006969753496,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "Staggered",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     161,
+     3166
+    ],
+    "expected": [
+     3414,
+     68298
+    ],
+    "seen": [
+     3414,
+     68298
+    ],
+    "frames": 241,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "d157b15d34297cf294f3f8d4b606f32cd2f004db2748854dcef0859920a6c437",
+    "map_points_file": "7e9592d9b6c5c8db831ff90280a6d2b8e70afbef73d1fd3ad0426a5cbcad552b",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.1771735276031094,
+      "p90": 0.35727901934111167,
+      "rms": 0.21644169576542446,
+      "peak": 0.5743002622930706
+     },
+     "within_three_seconds": {
+      "n": 325,
+      "median": 0.180683291573792,
+      "p90": 0.3595111897882355,
+      "rms": 0.2198869236463417,
+      "peak": 0.5743002622930706
+     },
+     "endpoint": 0.8262385553805466,
+     "signed_dz": 0.4711344649873488,
+     "time_span": 356.69999980926514,
+     "frames": 241
+    },
+    "final_delta_m": 0.06367126271633969,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   }
+  ],
+  "Concentrated": [
+   {
+    "version": "M217",
+    "scene": "field",
+    "case": "Concentrated",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     187,
+     3770
+    ],
+    "expected": [
+     3388,
+     67694
+    ],
+    "seen": [
+     3388,
+     67694
+    ],
+    "frames": 233,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "3b90f2677d2e285618758f1941d77aef80324826e947d3e40beac2addcd42841",
+    "map_points_file": "7b618fb8208b10e8d0e0f8e3651e0d15496f1bb57e9dc80368247ea30cad4221",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 147.39814361525887,
+      "p90": 169.1666693883985,
+      "rms": 134.52586153352178,
+      "peak": 174.8410793323676
+     },
+     "within_three_seconds": {
+      "n": 310,
+      "median": 149.71577719202617,
+      "p90": 169.6332159190793,
+      "rms": 137.80347156626934,
+      "peak": 174.8410793323676
+     },
+     "endpoint": 116.65440639244633,
+     "signed_dz": 12.963832304265509,
+     "time_span": 356.69999980926514,
+     "frames": 233
+    },
+    "final_delta_m": 116.22132723980815,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   },
+   {
+    "version": "M244",
+    "scene": "field",
+    "case": "Concentrated",
+    "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "total": [
+     3575,
+     71464
+    ],
+    "excluded": [
+     187,
+     3770
+    ],
+    "expected": [
+     3388,
+     67694
+    ],
+    "seen": [
+     3388,
+     67694
+    ],
+    "frames": 234,
+    "match_zero": 0,
+    "alerts": 0,
+    "index": "fd17aea33ec1d9a130dc03f42a2a123c65fdc7f52419036b48a1275f5bbc87ba",
+    "map_points_file": "e604aa1776dca49f182d6857d5db1c2624e6e471d6db25cc0d241094d7d4d523",
+    "config": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.4713933277339645,
+      "p90": 0.7444662243165353,
+      "rms": 0.511282730068528,
+      "peak": 1.0116886196672008
+     },
+     "within_three_seconds": {
+      "n": 316,
+      "median": 0.4754426624568573,
+      "p90": 0.7472517379157728,
+      "rms": 0.5193243467588734,
+      "peak": 1.0116886196672008
+     },
+     "endpoint": 0.8679949578197845,
+     "signed_dz": 0.48322545548365764,
+     "time_span": 356.69999980926514,
+     "frames": 234
+    },
+    "final_delta_m": 0.072053051897821,
+    "reference_end_distance_m": 0.8456760376910382,
+    "earlier_stop": false
+   }
+  ]
+ }
+}

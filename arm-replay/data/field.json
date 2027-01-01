@@ -1,0 +1,594 @@
+{
+ "field": [
+  {
+   "name": "M217",
+   "case": "field",
+   "input": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+   "params": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "points": "43a5c94116c32474706adaf11e2934d3f95521fad3b0c5387f50b56dab0fce5c",
+   "index": "6cee89ae056b1c925c1167f75e92d0aec84a279f35928cfe98b070ed3b2b1d12",
+   "received": [
+    3575,
+    71464
+   ],
+   "keyframes": 247,
+   "no_matches": 0,
+   "updates": 1785,
+   "shorter_intervals": 0,
+   "motion": {
+    "all": {
+     "n": 357,
+     "median": 0.0,
+     "p90": 0.0,
+     "rms": 0.0,
+     "peak": 0.0
+    },
+    "within_three_seconds": {
+     "n": 331,
+     "median": 0.0,
+     "p90": 0.0,
+     "rms": 0.0,
+     "peak": 0.0
+    },
+    "endpoint": 0.8518405560631996,
+    "signed_dz": 0.45934319457244316,
+    "time_span": 356.7999999523163,
+    "frames": 247
+   }
+  },
+  {
+   "name": "M244",
+   "case": "field",
+   "input": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+   "params": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "points": "43a5c94116c32474706adaf11e2934d3f95521fad3b0c5387f50b56dab0fce5c",
+   "index": "6cee89ae056b1c925c1167f75e92d0aec84a279f35928cfe98b070ed3b2b1d12",
+   "received": [
+    3575,
+    71464
+   ],
+   "keyframes": 247,
+   "no_matches": 0,
+   "updates": 1785,
+   "shorter_intervals": 0,
+   "motion": {
+    "all": {
+     "n": 357,
+     "median": 0.0,
+     "p90": 0.0,
+     "rms": 0.0,
+     "peak": 0.0
+    },
+    "within_three_seconds": {
+     "n": 331,
+     "median": 0.0,
+     "p90": 0.0,
+     "rms": 0.0,
+     "peak": 0.0
+    },
+    "endpoint": 0.8518405560631996,
+    "signed_dz": 0.45934319457244316,
+    "time_span": 356.7999999523163,
+    "frames": 247
+   }
+  }
+ ],
+ "drop2": [
+  {
+   "name": "M217",
+   "case": "drop2",
+   "input": "701388a35ec8c19f25d09f55fae5249141d7d7beb14ddc5c3d3b25b774089f8d",
+   "params": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "points": "0117ca08b74cd44da290033b6a5e308e3881a29d03bd90ef2b409c09f10fb619",
+   "index": "a8fa3d7a2f17e6421475e9075a3ae956b7eb5f0da0476408a083239ebeb65327",
+   "received": [
+    3214,
+    64430
+   ],
+   "keyframes": 242,
+   "no_matches": 0,
+   "updates": 1623,
+   "shorter_intervals": 0,
+   "motion": {
+    "all": {
+     "n": 357,
+     "median": 0.3611306805283562,
+     "p90": 0.5511794260551476,
+     "rms": 0.3922675022244414,
+     "peak": 0.9975647122145235
+    },
+    "within_three_seconds": {
+     "n": 331,
+     "median": 0.3820193922850899,
+     "p90": 0.5525772884902477,
+     "rms": 0.40069972959822964,
+     "peak": 0.9975647122145235
+    },
+    "endpoint": 0.855611766891307,
+    "signed_dz": 0.48286638784872743,
+    "time_span": 356.69999980926514,
+    "frames": 242
+   }
+  },
+  {
+   "name": "M244",
+   "case": "drop2",
+   "input": "701388a35ec8c19f25d09f55fae5249141d7d7beb14ddc5c3d3b25b774089f8d",
+   "params": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "points": "0182d06d22bb9fd94a776804a0e2f351b1314f28ca5e918c346c04c0fb1e051d",
+   "index": "d5658f31e04cd5e3f468941a5ff286a6065d8bf83f49365b6f3be33c2150abc2",
+   "received": [
+    3214,
+    64430
+   ],
+   "keyframes": 243,
+   "no_matches": 0,
+   "updates": 1623,
+   "shorter_intervals": 0,
+   "motion": {
+    "all": {
+     "n": 357,
+     "median": 0.2820642644361556,
+     "p90": 0.6021151099637446,
+     "rms": 0.37856448569415796,
+     "peak": 0.8166485018345103
+    },
+    "within_three_seconds": {
+     "n": 331,
+     "median": 0.29801546511653765,
+     "p90": 0.5888817698616718,
+     "rms": 0.3828945397564435,
+     "peak": 0.8166485018345103
+    },
+    "endpoint": 0.838033958733845,
+    "signed_dz": 0.47152511226677163,
+    "time_span": 356.69999980926514,
+    "frames": 243
+   }
+  }
+ ],
+ "drop6": [
+  {
+   "name": "M217",
+   "case": "drop6",
+   "input": "c19da68a68fdf8653c99792d3cdda13a5b8bf03eeb9adc85046b5fedc34c1135",
+   "params": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "points": "25bff8cbf42277a91b85278f3b5e09eb7a3a6f07ebbcab8fb57897815fdbb0f1",
+   "index": "94ce46e248906128d972f737a2ec55516e141d95e6dd6842be9e88b8a6ef23ae",
+   "received": [
+    2392,
+    47501
+   ],
+   "keyframes": 230,
+   "no_matches": 0,
+   "updates": 1260,
+   "shorter_intervals": 0,
+   "motion": {
+    "all": {
+     "n": 357,
+     "median": 0.16247916320111896,
+     "p90": 0.3080731877515412,
+     "rms": 0.20494686425407452,
+     "peak": 0.7718715147958575
+    },
+    "within_three_seconds": {
+     "n": 316,
+     "median": 0.165851165510944,
+     "p90": 0.3070867325306784,
+     "rms": 0.20723953017830413,
+     "peak": 0.7718715147958575
+    },
+    "endpoint": 0.8442977345372363,
+    "signed_dz": 0.4707161764339527,
+    "time_span": 356.69999980926514,
+    "frames": 230
+   }
+  },
+  {
+   "name": "M244",
+   "case": "drop6",
+   "input": "c19da68a68fdf8653c99792d3cdda13a5b8bf03eeb9adc85046b5fedc34c1135",
+   "params": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "points": "25bff8cbf42277a91b85278f3b5e09eb7a3a6f07ebbcab8fb57897815fdbb0f1",
+   "index": "94ce46e248906128d972f737a2ec55516e141d95e6dd6842be9e88b8a6ef23ae",
+   "received": [
+    2392,
+    47501
+   ],
+   "keyframes": 230,
+   "no_matches": 0,
+   "updates": 1260,
+   "shorter_intervals": 0,
+   "motion": {
+    "all": {
+     "n": 357,
+     "median": 0.16247916320111896,
+     "p90": 0.3080731877515412,
+     "rms": 0.20494686425407452,
+     "peak": 0.7718715147958575
+    },
+    "within_three_seconds": {
+     "n": 316,
+     "median": 0.165851165510944,
+     "p90": 0.3070867325306784,
+     "rms": 0.20723953017830413,
+     "peak": 0.7718715147958575
+    },
+    "endpoint": 0.8442977345372363,
+    "signed_dz": 0.4707161764339527,
+    "time_span": 356.69999980926514,
+    "frames": 230
+   }
+  }
+ ],
+ "imu2": [
+  {
+   "name": "M217",
+   "case": "imu2",
+   "input": "f2a7e6f2ab611a3677fce83dfd897442236f9fddd59136093b0a18634940b6fc",
+   "params": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "points": "91b7182408f2254504273a0cf1dd91591dc4ad52c3895fa537af3781de2ca966",
+   "index": "471c580cb5b64435fb4c88f63af9e63ebe474dc10b4cb7d65e7285d631bcb68a",
+   "received": [
+    3575,
+    64430
+   ],
+   "keyframes": 247,
+   "no_matches": 0,
+   "updates": 1716,
+   "shorter_intervals": 0,
+   "motion": {
+    "all": {
+     "n": 357,
+     "median": 0.1463312442364632,
+     "p90": 0.31128283924492756,
+     "rms": 0.192917225382518,
+     "peak": 0.602874596023867
+    },
+    "within_three_seconds": {
+     "n": 331,
+     "median": 0.1515895888083641,
+     "p90": 0.31927125244791615,
+     "rms": 0.1976982631252264,
+     "peak": 0.602874596023867
+    },
+    "endpoint": 0.8456679063268424,
+    "signed_dz": 0.47747657806283034,
+    "time_span": 356.69999980926514,
+    "frames": 247
+   }
+  },
+  {
+   "name": "M244",
+   "case": "imu2",
+   "input": "f2a7e6f2ab611a3677fce83dfd897442236f9fddd59136093b0a18634940b6fc",
+   "params": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "points": "91b7182408f2254504273a0cf1dd91591dc4ad52c3895fa537af3781de2ca966",
+   "index": "471c580cb5b64435fb4c88f63af9e63ebe474dc10b4cb7d65e7285d631bcb68a",
+   "received": [
+    3575,
+    64430
+   ],
+   "keyframes": 247,
+   "no_matches": 0,
+   "updates": 1716,
+   "shorter_intervals": 0,
+   "motion": {
+    "all": {
+     "n": 357,
+     "median": 0.1463312442364632,
+     "p90": 0.31128283924492756,
+     "rms": 0.192917225382518,
+     "peak": 0.602874596023867
+    },
+    "within_three_seconds": {
+     "n": 331,
+     "median": 0.1515895888083641,
+     "p90": 0.31927125244791615,
+     "rms": 0.1976982631252264,
+     "peak": 0.602874596023867
+    },
+    "endpoint": 0.8456679063268424,
+    "signed_dz": 0.47747657806283034,
+    "time_span": 356.69999980926514,
+    "frames": 247
+   }
+  }
+ ],
+ "lidar2": [
+  {
+   "name": "M217",
+   "case": "lidar2",
+   "input": "d0f2839f2d1c2b2a8151d2a4bbf246496d04357064cb8ecad0abc2e0f5e4729a",
+   "params": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "points": "6f23d59985f7d50b83c30f1629733ab70b0d1920f81ad1035c9ebdb658337a5b",
+   "index": "87bff54e9d5d9c9be51995ac7ba7c3e477b637bc252c8c6a28c747b5aeccb781",
+   "received": [
+    3214,
+    71464
+   ],
+   "keyframes": 245,
+   "no_matches": 0,
+   "updates": 1614,
+   "shorter_intervals": 0,
+   "motion": {
+    "all": {
+     "n": 357,
+     "median": 0.1309921787676456,
+     "p90": 0.31821157509393483,
+     "rms": 0.19421527636065702,
+     "peak": 0.5032240318837566
+    },
+    "within_three_seconds": {
+     "n": 331,
+     "median": 0.13761888082156168,
+     "p90": 0.32920091904006765,
+     "rms": 0.19852542793672978,
+     "peak": 0.5032240318837566
+    },
+    "endpoint": 0.8484869047978406,
+    "signed_dz": 0.478416338385893,
+    "time_span": 356.69999980926514,
+    "frames": 245
+   }
+  },
+  {
+   "name": "M244",
+   "case": "lidar2",
+   "input": "d0f2839f2d1c2b2a8151d2a4bbf246496d04357064cb8ecad0abc2e0f5e4729a",
+   "params": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "points": "6f23d59985f7d50b83c30f1629733ab70b0d1920f81ad1035c9ebdb658337a5b",
+   "index": "87bff54e9d5d9c9be51995ac7ba7c3e477b637bc252c8c6a28c747b5aeccb781",
+   "received": [
+    3214,
+    71464
+   ],
+   "keyframes": 245,
+   "no_matches": 0,
+   "updates": 1614,
+   "shorter_intervals": 0,
+   "motion": {
+    "all": {
+     "n": 357,
+     "median": 0.1309921787676456,
+     "p90": 0.31821157509393483,
+     "rms": 0.19421527636065702,
+     "peak": 0.5032240318837566
+    },
+    "within_three_seconds": {
+     "n": 331,
+     "median": 0.13761888082156168,
+     "p90": 0.32920091904006765,
+     "rms": 0.19852542793672978,
+     "peak": 0.5032240318837566
+    },
+    "endpoint": 0.8484869047978406,
+    "signed_dz": 0.478416338385893,
+    "time_span": 356.69999980926514,
+    "frames": 245
+   }
+  }
+ ],
+ "imu6": [
+  {
+   "name": "M217",
+   "case": "imu6",
+   "input": "da1081234511c231bce720a63639223730b6e16f8d4d378d6e03bd906a5026d4",
+   "params": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "points": "321a13f135dfe7ffb512f1e95ca89ef0208b2f1ed0a9e83ea40d95ce6a1fb44d",
+   "index": "472a0cd834cd3c4c59d5b4a6e86c7bec819284f913f6a1b792e21320a62da16a",
+   "received": [
+    3575,
+    47501
+   ],
+   "keyframes": 239,
+   "no_matches": 0,
+   "updates": 1490,
+   "shorter_intervals": 0,
+   "motion": {
+    "all": {
+     "n": 357,
+     "median": 0.38970902900629467,
+     "p90": 0.8428937516369133,
+     "rms": 0.5148512353416393,
+     "peak": 1.0653956721512132
+    },
+    "within_three_seconds": {
+     "n": 324,
+     "median": 0.39847768484249235,
+     "p90": 0.8546774684723906,
+     "rms": 0.5212390164917249,
+     "peak": 1.0653956721512132
+    },
+    "endpoint": 0.8490497035399486,
+    "signed_dz": 0.4560304771649923,
+    "time_span": 356.7999999523163,
+    "frames": 239
+   }
+  },
+  {
+   "name": "M244",
+   "case": "imu6",
+   "input": "da1081234511c231bce720a63639223730b6e16f8d4d378d6e03bd906a5026d4",
+   "params": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "points": "321a13f135dfe7ffb512f1e95ca89ef0208b2f1ed0a9e83ea40d95ce6a1fb44d",
+   "index": "472a0cd834cd3c4c59d5b4a6e86c7bec819284f913f6a1b792e21320a62da16a",
+   "received": [
+    3575,
+    47501
+   ],
+   "keyframes": 239,
+   "no_matches": 0,
+   "updates": 1490,
+   "shorter_intervals": 0,
+   "motion": {
+    "all": {
+     "n": 357,
+     "median": 0.38970902900629467,
+     "p90": 0.8428937516369133,
+     "rms": 0.5148512353416393,
+     "peak": 1.0653956721512132
+    },
+    "within_three_seconds": {
+     "n": 324,
+     "median": 0.39847768484249235,
+     "p90": 0.8546774684723906,
+     "rms": 0.5212390164917249,
+     "peak": 1.0653956721512132
+    },
+    "endpoint": 0.8490497035399486,
+    "signed_dz": 0.4560304771649923,
+    "time_span": 356.7999999523163,
+    "frames": 239
+   }
+  }
+ ],
+ "lidar6": [
+  {
+   "name": "M217",
+   "case": "lidar6",
+   "input": "62d33854af57565f9cb97602bd242a4ae520b6bd9ea40cd3538d1b3d9ed4e34e",
+   "params": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "points": "7279ea621a2913bd9d25f019a3048c27400b389563e2a0c648d536c64dd39051",
+   "index": "e502fb6a03a18af8625e1ac2f418e053374799dcd0c528e4473a4a2abbe07922",
+   "received": [
+    2392,
+    71464
+   ],
+   "keyframes": 228,
+   "no_matches": 0,
+   "updates": 1226,
+   "shorter_intervals": 0,
+   "motion": {
+    "all": {
+     "n": 357,
+     "median": 0.15410387664679706,
+     "p90": 0.6849714047595893,
+     "rms": 0.33745298991028977,
+     "peak": 0.9684950070072065
+    },
+    "within_three_seconds": {
+     "n": 316,
+     "median": 0.15230701844272937,
+     "p90": 0.6813351262085194,
+     "rms": 0.3419578640366511,
+     "peak": 0.9684950070072065
+    },
+    "endpoint": 0.8263583950850392,
+    "signed_dz": 0.4810281557988233,
+    "time_span": 356.69999980926514,
+    "frames": 228
+   }
+  },
+  {
+   "name": "M244",
+   "case": "lidar6",
+   "input": "62d33854af57565f9cb97602bd242a4ae520b6bd9ea40cd3538d1b3d9ed4e34e",
+   "params": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "points": "7279ea621a2913bd9d25f019a3048c27400b389563e2a0c648d536c64dd39051",
+   "index": "e502fb6a03a18af8625e1ac2f418e053374799dcd0c528e4473a4a2abbe07922",
+   "received": [
+    2392,
+    71464
+   ],
+   "keyframes": 228,
+   "no_matches": 0,
+   "updates": 1226,
+   "shorter_intervals": 0,
+   "motion": {
+    "all": {
+     "n": 357,
+     "median": 0.15410387664679706,
+     "p90": 0.6849714047595893,
+     "rms": 0.33745298991028977,
+     "peak": 0.9684950070072065
+    },
+    "within_three_seconds": {
+     "n": 316,
+     "median": 0.15230701844272937,
+     "p90": 0.6813351262085194,
+     "rms": 0.3419578640366511,
+     "peak": 0.9684950070072065
+    },
+    "endpoint": 0.8263583950850392,
+    "signed_dz": 0.4810281557988233,
+    "time_span": 356.69999980926514,
+    "frames": 228
+   }
+  }
+ ],
+ "stressburst": [
+  {
+   "name": "M217",
+   "case": "stressburst",
+   "input": "a5228a09eb9a70672c627fbe0e21c26e7a775ff1644fbc75ac089383b22f43a7",
+   "params": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "points": "38687ab2187cbe064a44c32a4b4de4bbbd23fee34be3bc237bfdde93d53cce4a",
+   "index": "6ffe589110abef55362e4874c9aa387967a6efee35d5431ed1154f823f3c3260",
+   "received": [
+    3396,
+    67871
+   ],
+   "keyframes": 245,
+   "no_matches": 0,
+   "updates": 1696,
+   "shorter_intervals": 0,
+   "motion": {
+    "all": {
+     "n": 357,
+     "median": 1.235520893703601,
+     "p90": 4.009037716632655,
+     "rms": 2.161835809325072,
+     "peak": 6.411491680925026
+    },
+    "within_three_seconds": {
+     "n": 327,
+     "median": 1.3053901389673435,
+     "p90": 4.126403605174022,
+     "rms": 2.2423387549923173,
+     "peak": 6.411491680925026
+    },
+    "endpoint": 6.884816387560999,
+    "signed_dz": 5.054346661061457,
+    "time_span": 356.69999980926514,
+    "frames": 245
+   }
+  },
+  {
+   "name": "M244",
+   "case": "stressburst",
+   "input": "a5228a09eb9a70672c627fbe0e21c26e7a775ff1644fbc75ac089383b22f43a7",
+   "params": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "points": "c1f9c1192f19f6b789161d701e8a72847869d9794c995babd8b9fec8a679885e",
+   "index": "6a94827ca46c3a149a6786cc0d786b27b68aa0d8dcf528751a936f3e3a547dbc",
+   "received": [
+    3396,
+    67871
+   ],
+   "keyframes": 244,
+   "no_matches": 0,
+   "updates": 1697,
+   "shorter_intervals": 1,
+   "motion": {
+    "all": {
+     "n": 357,
+     "median": 0.172235810359629,
+     "p90": 0.325634087710986,
+     "rms": 0.21423547096511059,
+     "peak": 0.7851799334297763
+    },
+    "within_three_seconds": {
+     "n": 326,
+     "median": 0.17700699775324763,
+     "p90": 0.33215344875198993,
+     "rms": 0.21934642024992154,
+     "peak": 0.7851799334297763
+    },
+    "endpoint": 0.8538198720399504,
+    "signed_dz": 0.47868750542106625,
+    "time_span": 356.69999980926514,
+    "frames": 244
+   }
+  }
+ ]
+}

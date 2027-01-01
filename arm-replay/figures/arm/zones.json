@@ -1,0 +1,118 @@
+{
+ "bend": [
+  {
+   "name": "Upstream",
+   "key": "ArmOriginalJ",
+   "n": 0,
+   "p90_cm": null,
+   "common": null,
+   "common_p90_cm": null,
+   "within5_cm": null
+  },
+  {
+   "name": "M217",
+   "key": "ArmAuditFiveA",
+   "n": 879,
+   "p90_cm": 5.160692572593691,
+   "common": 715,
+   "common_p90_cm": 5.224916815757751,
+   "within5_cm": 631
+  },
+  {
+   "name": "M244",
+   "key": "ArmObserveO",
+   "n": 866,
+   "p90_cm": 2.0625206828117304,
+   "common": 715,
+   "common_p90_cm": 1.6685753464698816,
+   "within5_cm": 711
+  }
+ ],
+ "upper": [
+  {
+   "name": "Upstream",
+   "key": "ArmOriginalJ",
+   "n": 0,
+   "p90_cm": null,
+   "common": null,
+   "common_p90_cm": null,
+   "within5_cm": null
+  },
+  {
+   "name": "M217",
+   "key": "ArmAuditFiveA",
+   "n": 1675,
+   "p90_cm": 4.053518772125252,
+   "common": 1354,
+   "common_p90_cm": 3.9803583025932343,
+   "within5_cm": 1268
+  },
+  {
+   "name": "M244",
+   "key": "ArmObserveO",
+   "n": 1671,
+   "p90_cm": 2.062203884124747,
+   "common": 1354,
+   "common_p90_cm": 1.709111928939814,
+   "within5_cm": 1347
+  }
+ ],
+ "west": [
+  {
+   "name": "Upstream",
+   "key": "ArmOriginalJ",
+   "n": 290,
+   "p90_cm": 202.64513421058652,
+   "common": null,
+   "common_p90_cm": null,
+   "within5_cm": null
+  },
+  {
+   "name": "M217",
+   "key": "ArmAuditFiveA",
+   "n": 597,
+   "p90_cm": 203.77552890777585,
+   "common": 279,
+   "common_p90_cm": 31.10073077678681,
+   "within5_cm": 129
+  },
+  {
+   "name": "M244",
+   "key": "ArmObserveO",
+   "n": 878,
+   "p90_cm": 2.424911022186276,
+   "common": 279,
+   "common_p90_cm": 2.4906847476959566,
+   "within5_cm": 268
+  }
+ ],
+ "tail": [
+  {
+   "name": "Upstream",
+   "key": "ArmOriginalJ",
+   "n": 0,
+   "p90_cm": null,
+   "common": null,
+   "common_p90_cm": null,
+   "within5_cm": null
+  },
+  {
+   "name": "M217",
+   "key": "ArmAuditFiveA",
+   "n": 0,
+   "p90_cm": null,
+   "common": null,
+   "common_p90_cm": null,
+   "within5_cm": null
+  },
+  {
+   "name": "M244",
+   "key": "ArmObserveO",
+   "n": 161,
+   "p90_cm": 2.1323204040527344,
+   "common": null,
+   "common_p90_cm": null,
+   "within5_cm": null
+  }
+ ]
+}

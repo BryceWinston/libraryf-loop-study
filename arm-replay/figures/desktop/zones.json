@@ -1,0 +1,118 @@
+{
+ "bend": [
+  {
+   "name": "Upstream",
+   "key": "LBStock5",
+   "n": 0,
+   "p90_cm": null,
+   "common": null,
+   "common_p90_cm": null,
+   "within5_cm": null
+  },
+  {
+   "name": "M217",
+   "key": "LB217c",
+   "n": 875,
+   "p90_cm": 2.01118755340576,
+   "common": 709,
+   "common_p90_cm": 1.6747431755065767,
+   "within5_cm": 704
+  },
+  {
+   "name": "M244",
+   "key": "X244Five",
+   "n": 878,
+   "p90_cm": 2.89191630482674,
+   "common": 709,
+   "common_p90_cm": 2.3851255923509638,
+   "within5_cm": 681
+  }
+ ],
+ "upper": [
+  {
+   "name": "Upstream",
+   "key": "LBStock5",
+   "n": 0,
+   "p90_cm": null,
+   "common": null,
+   "common_p90_cm": null,
+   "within5_cm": null
+  },
+  {
+   "name": "M217",
+   "key": "LB217c",
+   "n": 1670,
+   "p90_cm": 1.7249836921691888,
+   "common": 1457,
+   "common_p90_cm": 1.557283520698554,
+   "within5_cm": 1450
+  },
+  {
+   "name": "M244",
+   "key": "X244Five",
+   "n": 1679,
+   "p90_cm": 2.1601097583770716,
+   "common": 1457,
+   "common_p90_cm": 1.8267594575882073,
+   "within5_cm": 1423
+  }
+ ],
+ "west": [
+  {
+   "name": "Upstream",
+   "key": "LBStock5",
+   "n": 298,
+   "p90_cm": 72.30586779117584,
+   "common": 62,
+   "common_p90_cm": 7.327534496784212,
+   "within5_cm": 36
+  },
+  {
+   "name": "M217",
+   "key": "LB217c",
+   "n": 932,
+   "p90_cm": 2.2561023235321076,
+   "common": 62,
+   "common_p90_cm": 2.110181987285608,
+   "within5_cm": 57
+  },
+  {
+   "name": "M244",
+   "key": "X244Five",
+   "n": 899,
+   "p90_cm": 2.0843045711517227,
+   "common": 62,
+   "common_p90_cm": 2.319152235984787,
+   "within5_cm": 60
+  }
+ ],
+ "tail": [
+  {
+   "name": "Upstream",
+   "key": "LBStock5",
+   "n": 0,
+   "p90_cm": null,
+   "common": null,
+   "common_p90_cm": null,
+   "within5_cm": null
+  },
+  {
+   "name": "M217",
+   "key": "LB217c",
+   "n": 178,
+   "p90_cm": 1.6260848045349163,
+   "common": 123,
+   "common_p90_cm": 1.5616315603256223,
+   "within5_cm": 123
+  },
+  {
+   "name": "M244",
+   "key": "X244Five",
+   "n": 149,
+   "p90_cm": 1.7112858295440614,
+   "common": 123,
+   "common_p90_cm": 1.7554943561554202,
+   "within5_cm": 123
+  }
+ ]
+}

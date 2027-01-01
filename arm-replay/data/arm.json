@@ -1,0 +1,443 @@
+{
+ "library": {
+  "upstream": {
+   "scene": "library",
+   "input": "2d94aebf7d43c017c54a88d80d1420b68a8a0a9e542e912e8ef21fccfe9834a0",
+   "expected": [
+    11098,
+    213167
+   ],
+   "seen": [
+    11098,
+    213167
+   ],
+   "preset": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "frames": 688,
+   "cross_built": true,
+   "hardware": false,
+   "emulator": "a27658c701c79bfb779cac181c3bfe4948236ac9415c11e2c4bb48e3c584a567",
+   "binary": "201b1fc98ca04bed8d2e9f395cc80aaf16fc77a836366f8efd549ac314c73f2f",
+   "original_skip": 2,
+   "bad": 0,
+   "queue_alerts": 0,
+   "map_points_file": "4f530388c6ea058687ca52ebf2312a540995b5521f52c02658c3c4497b19842e",
+   "index": "b304f83bf653e70bed8dec0fdfda5de7089cb7af240e832827ab516aacf1bd73",
+   "points_xyz": "8c8d710aa3224abcbe9bfe32fd010f49d66a26c774a40c249190688cf4437400",
+   "observations_sha256": "7e7603535dc27d2b4c8c03762d030ae40513a95ca6bc7863e2c6b4320362dd36",
+   "observed_binary": "af60ffd11fefde3d78443218f4571495b059a615b6616c2ac31a932644bf8e37",
+   "same_outputs": true
+  },
+  "M217": {
+   "scene": "library",
+   "input": "2d94aebf7d43c017c54a88d80d1420b68a8a0a9e542e912e8ef21fccfe9834a0",
+   "expected": [
+    11098,
+    213167
+   ],
+   "seen": [
+    11098,
+    213167
+   ],
+   "preset": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "frames": 712,
+   "cross_built": true,
+   "hardware": false,
+   "emulator": "a27658c701c79bfb779cac181c3bfe4948236ac9415c11e2c4bb48e3c584a567",
+   "binary": "02fb49e2b4279ddd0975a907de7fe068c8cc82a1736452d9e41de3556eb40ace",
+   "original_skip": 2,
+   "bad": 0,
+   "queue_alerts": 0,
+   "map_points_file": "1aa937aafd0e77d1b1561a07f0f2e712663d325a8164273f405bfb5238cf531c",
+   "index": "b433f458894aae5fd85459fb11ecb183aa90aa6dc6e0c1fd6be5ca0bf7484c71",
+   "points_xyz": "4f6a8946cfec36c35640cffadd6ebb874c795a690651f7b1f706714d2e3fd772",
+   "observations_sha256": "f1f3d9c703076141baea5fd8af342c67514441cca16354538db2042f429a5cb4",
+   "observed_binary": "1ddeb7e67b824409150d932f1dc31b51e7206f055381b9db471da39fcd2cfd36",
+   "same_outputs": true,
+   "localization": {
+    "attempts": 5079,
+    "valid": 5079,
+    "rows": 5079,
+    "max_gap": 0.416914701461792,
+    "reversals": 0,
+    "received": [
+     11098,
+     213167
+    ],
+    "map_unchanged": true,
+    "trace_sha": "d77cbcf1c734f379fd004030e054280266f1604ea489c4f16d001ef1d226229e"
+   }
+  },
+  "M244": {
+   "scene": "library",
+   "input": "2d94aebf7d43c017c54a88d80d1420b68a8a0a9e542e912e8ef21fccfe9834a0",
+   "expected": [
+    11098,
+    213167
+   ],
+   "seen": [
+    11098,
+    213167
+   ],
+   "preset": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "frames": 695,
+   "cross_built": true,
+   "hardware": false,
+   "emulator": "a27658c701c79bfb779cac181c3bfe4948236ac9415c11e2c4bb48e3c584a567",
+   "binary": "9dc4f4788d4c5fbe5b30b225700d13c5153de4f743188d3281bc2750f9dab319",
+   "original_skip": 2,
+   "bad": 0,
+   "queue_alerts": 0,
+   "map_points_file": "91bcd7003e1b6532b8cf6ffecf058eff940d95bb01aaa6f7cc09a135957b07e4",
+   "index": "c901fa311fa2a86982d6fbfb69cf7fc8f08b78da1149871959c96286bc1ba680",
+   "points_xyz": "7854b374b0a0d425b631d0f7be34c9c53f8dd821fd4e0fa1856274e4343ba712",
+   "observations_sha256": "3ab4c0b96e61638548087fadf166eb62f4c0cb44f26fcc399eae14c62787499e",
+   "observed_binary": "4547ff4cdaf91b38a6f1c84066caaef88e9f0c953b2b1bd305842f6602dcd1c7",
+   "same_outputs": true,
+   "localization": {
+    "attempts": 5079,
+    "valid": 5079,
+    "rows": 5079,
+    "max_gap": 0.416914701461792,
+    "reversals": 0,
+    "received": [
+     11098,
+     213167
+    ],
+    "map_unchanged": true,
+    "trace_sha": "25f2f443f83c1101d5262fd207130fde02a308f4b5e00c0585f289e7d1522633"
+   }
+  }
+ },
+ "field": {
+  "full": {
+   "M217": {
+    "scene": "field",
+    "input": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "expected": [
+     3575,
+     71464
+    ],
+    "seen": [
+     3575,
+     71464
+    ],
+    "preset": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "frames": 247,
+    "binary": "02fb49e2b4279ddd0975a907de7fe068c8cc82a1736452d9e41de3556eb40ace",
+    "bad": 0,
+    "queue_alerts": 0,
+    "map_points_file": "6a7ddd3f4ace7d3bf3b020b050e89e7bdd36d9d28afc07ed78c33aa220360d4f",
+    "index": "6692216a6a9498ce36ddcea7809a4774a72ea3d88328e40e70e5327f7d9d642b",
+    "endpoint": 0.8508361363789754,
+    "signed_dz": 0.4675577301157139,
+    "length": 480.28333799286816,
+    "localization": {
+     "attempts": 1785,
+     "valid": 1785,
+     "rows": 1785,
+     "max_gap": 0.20055389404296875,
+     "reversals": 0,
+     "received": [
+      3575,
+      71464
+     ],
+     "map_unchanged": true,
+     "trace_sha": "bc179f57135fa8c79383c60068452875fddbc7a4a7c28a8b9d490e002590aa76"
+    }
+   },
+   "M244": {
+    "scene": "field",
+    "input": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+    "expected": [
+     3575,
+     71464
+    ],
+    "seen": [
+     3575,
+     71464
+    ],
+    "preset": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "frames": 247,
+    "binary": "9dc4f4788d4c5fbe5b30b225700d13c5153de4f743188d3281bc2750f9dab319",
+    "bad": 0,
+    "queue_alerts": 0,
+    "map_points_file": "6a7ddd3f4ace7d3bf3b020b050e89e7bdd36d9d28afc07ed78c33aa220360d4f",
+    "index": "6692216a6a9498ce36ddcea7809a4774a72ea3d88328e40e70e5327f7d9d642b",
+    "endpoint": 0.8508361363789754,
+    "signed_dz": 0.4675577301157139,
+    "length": 480.28333799286816,
+    "localization": {
+     "attempts": 1785,
+     "valid": 1785,
+     "rows": 1785,
+     "max_gap": 0.20055389404296875,
+     "reversals": 0,
+     "received": [
+      3575,
+      71464
+     ],
+     "map_unchanged": true,
+     "trace_sha": "bc179f57135fa8c79383c60068452875fddbc7a4a7c28a8b9d490e002590aa76"
+    }
+   }
+  },
+  "drop2": {
+   "M217": {
+    "scene": "drop2",
+    "input": "701388a35ec8c19f25d09f55fae5249141d7d7beb14ddc5c3d3b25b774089f8d",
+    "expected": [
+     3214,
+     64430
+    ],
+    "seen": [
+     3214,
+     64430
+    ],
+    "preset": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "frames": 243,
+    "binary": "02fb49e2b4279ddd0975a907de7fe068c8cc82a1736452d9e41de3556eb40ace",
+    "bad": 0,
+    "queue_alerts": 0,
+    "map_points_file": "e88886b2b7ae1eeccb68fb81e7ed8b4d5ad5089070739b922768d9398558198b",
+    "index": "6748c7fd45b5934802900ff066009d746fb2cfe7d97921decb84eb52152256ff",
+    "endpoint": 0.8125068096865345,
+    "signed_dz": 0.4869852345335193,
+    "length": 478.7659414753372,
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.3054375859230664,
+      "p90": 0.6601453014166292,
+      "rms": 0.3897338691668884,
+      "peak": 0.8424791565773275
+     },
+     "within_three_seconds": {
+      "n": 331,
+      "median": 0.30982807258989453,
+      "p90": 0.666240904653662,
+      "rms": 0.39282563105612367,
+      "peak": 0.8424791565773275
+     },
+     "endpoint": 0.8125068096865345,
+     "signed_dz": 0.4869852345335193,
+     "time_span": 356.69999980926514,
+     "frames": 243
+    }
+   },
+   "M244": {
+    "scene": "drop2",
+    "input": "701388a35ec8c19f25d09f55fae5249141d7d7beb14ddc5c3d3b25b774089f8d",
+    "expected": [
+     3214,
+     64430
+    ],
+    "seen": [
+     3214,
+     64430
+    ],
+    "preset": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "frames": 243,
+    "binary": "9dc4f4788d4c5fbe5b30b225700d13c5153de4f743188d3281bc2750f9dab319",
+    "bad": 0,
+    "queue_alerts": 0,
+    "map_points_file": "68bb194ac6671bffd6af7bf7cd0e4590dd10465775d243e65f63d04a950aacf1",
+    "index": "a08302228e89ac25c283fd83287ee314d7afd4c849e4ee44ecdbee890a1bb511",
+    "endpoint": 0.8159852602089626,
+    "signed_dz": 0.4797182872927911,
+    "length": 478.548659287453,
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.36237146638576784,
+      "p90": 0.7156704312540862,
+      "rms": 0.4399243129001276,
+      "peak": 0.8781199984622895
+     },
+     "within_three_seconds": {
+      "n": 331,
+      "median": 0.3695890803009056,
+      "p90": 0.7237237414657547,
+      "rms": 0.4440635668002428,
+      "peak": 0.8781199984622895
+     },
+     "endpoint": 0.8159852602089626,
+     "signed_dz": 0.4797182872927911,
+     "time_span": 356.69999980926514,
+     "frames": 243
+    }
+   }
+  },
+  "drop6": {
+   "M217": {
+    "scene": "drop6",
+    "input": "c19da68a68fdf8653c99792d3cdda13a5b8bf03eeb9adc85046b5fedc34c1135",
+    "expected": [
+     2392,
+     47501
+    ],
+    "seen": [
+     2392,
+     47501
+    ],
+    "preset": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "frames": 230,
+    "binary": "02fb49e2b4279ddd0975a907de7fe068c8cc82a1736452d9e41de3556eb40ace",
+    "bad": 0,
+    "queue_alerts": 0,
+    "map_points_file": "1d6015616315acfa67d506870348cf7f71a6eb38cddaceab889c29b17d528c2f",
+    "index": "f58ecc87c4fc1d1123b8ca654ee87442c4c960f7aff9dfe5e028fe5883a9409a",
+    "endpoint": 0.810203386810014,
+    "signed_dz": 0.4764636274502859,
+    "length": 479.4486105251776,
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.5388125348670816,
+      "p90": 0.945119604794899,
+      "rms": 0.608295324090078,
+      "peak": 1.0378452166131953
+     },
+     "within_three_seconds": {
+      "n": 315,
+      "median": 0.5188134344814594,
+      "p90": 0.9477062657779186,
+      "rms": 0.6062787801504158,
+      "peak": 1.0378452166131953
+     },
+     "endpoint": 0.810203386810014,
+     "signed_dz": 0.4764636274502859,
+     "time_span": 356.69999980926514,
+     "frames": 230
+    }
+   },
+   "M244": {
+    "scene": "drop6",
+    "input": "c19da68a68fdf8653c99792d3cdda13a5b8bf03eeb9adc85046b5fedc34c1135",
+    "expected": [
+     2392,
+     47501
+    ],
+    "seen": [
+     2392,
+     47501
+    ],
+    "preset": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "frames": 230,
+    "binary": "9dc4f4788d4c5fbe5b30b225700d13c5153de4f743188d3281bc2750f9dab319",
+    "bad": 0,
+    "queue_alerts": 0,
+    "map_points_file": "da2b10fa25d9feb19c3efbaf7fccb6ed863e92bf59280849b7f0e4250dd6a139",
+    "index": "df6fc4a849fd90ce6d8b0ec8e24e45af861643b7cc66d0db87e39cbe843256a1",
+    "endpoint": 0.827245680924411,
+    "signed_dz": 0.4699675074040257,
+    "length": 480.50161948248274,
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.46985939066087806,
+      "p90": 0.9275554607677878,
+      "rms": 0.5735992243609133,
+      "peak": 1.2380831831620551
+     },
+     "within_three_seconds": {
+      "n": 315,
+      "median": 0.4686800642914099,
+      "p90": 0.9427314775328601,
+      "rms": 0.5740984515238409,
+      "peak": 1.2380831831620551
+     },
+     "endpoint": 0.8272456809244111,
+     "signed_dz": 0.4699675074040257,
+     "time_span": 356.69999980926514,
+     "frames": 230
+    }
+   }
+  },
+  "South": {
+   "M217": {
+    "scene": "turncheck",
+    "input": "e77a6d8a89b4a9e01b83bdee6d0150d2611a6b13ca5597f58072856981c8981a",
+    "expected": [
+     3397,
+     67897
+    ],
+    "seen": [
+     3397,
+     67897
+    ],
+    "preset": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "frames": 240,
+    "binary": "02fb49e2b4279ddd0975a907de7fe068c8cc82a1736452d9e41de3556eb40ace",
+    "bad": 0,
+    "queue_alerts": 0,
+    "map_points_file": "66d1ebe0275ad642eddfe87c1521bc0c069175898ec4146f1f26f36fc92833de",
+    "index": "1c99fea50585c44b7c309bb0f05cae016b378ba2656cb43e48918f74d09fd77b",
+    "endpoint": 130.27128045262293,
+    "signed_dz": 8.984346186160028,
+    "length": 479.08124761358175,
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 71.71017498264817,
+      "p90": 154.80721549126577,
+      "rms": 92.80382415216548,
+      "peak": 168.00524715046842
+     },
+     "within_three_seconds": {
+      "n": 313,
+      "median": 74.65976404997129,
+      "p90": 154.88284104325584,
+      "rms": 93.54321716855108,
+      "peak": 168.00524715046842
+     },
+     "endpoint": 130.27128045262293,
+     "signed_dz": 8.984346186160028,
+     "time_span": 356.7999999523163,
+     "frames": 240
+    }
+   },
+   "M244": {
+    "scene": "turncheck",
+    "input": "e77a6d8a89b4a9e01b83bdee6d0150d2611a6b13ca5597f58072856981c8981a",
+    "expected": [
+     3397,
+     67897
+    ],
+    "seen": [
+     3397,
+     67897
+    ],
+    "preset": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+    "frames": 240,
+    "binary": "9dc4f4788d4c5fbe5b30b225700d13c5153de4f743188d3281bc2750f9dab319",
+    "bad": 0,
+    "queue_alerts": 0,
+    "map_points_file": "007684fdad1ffcde283f16f53813c844b856b4314003a94b34f3da0eb1412eaf",
+    "index": "b24af0139a931a3f44a475c6655aacfba9cb455418fc3b8a7cbead990cc5eea9",
+    "endpoint": 0.8415750073569737,
+    "signed_dz": 0.46310620949967435,
+    "length": 479.4067770685551,
+    "motion": {
+     "all": {
+      "n": 357,
+      "median": 0.1331269302469372,
+      "p90": 0.2485616781207369,
+      "rms": 0.1649572533080445,
+      "peak": 0.47446257821826227
+     },
+     "within_three_seconds": {
+      "n": 313,
+      "median": 0.13030956516802722,
+      "p90": 0.24384077139832022,
+      "rms": 0.16107474872654265,
+      "peak": 0.47446257821826227
+     },
+     "endpoint": 0.8415750073569737,
+     "signed_dz": 0.46310620949967435,
+     "time_span": 356.7999999523163,
+     "frames": 240
+    }
+   }
+  }
+ }
+}

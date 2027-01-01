@@ -1,0 +1,3644 @@
+{
+ "offline": {
+  "library": {
+   "scene": "library",
+   "input_sha256": "2d94aebf7d43c017c54a88d80d1420b68a8a0a9e542e912e8ef21fccfe9834a0",
+   "params_sha256": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "skip": 2,
+   "library_sha256": "e4271968a1096a356cda1eaf56f8d56bec0a80461ec6ca0392f15279ecef418f",
+   "audit": false,
+   "expected": [
+    11098,
+    213167
+   ],
+   "map_unchanged": true,
+   "same_recording": true,
+   "cloud_sha256": "f3ff03f8d124c0172ebbe9d9fb902b20a1401976a5ee43c6d6b6dc35bc8015a3",
+   "places_sha256": "8c492ec52d0bd9e48884a0e8d229cce80083a44eea8bf4b4dccf6634f0fcad1a",
+   "slam": {
+    "seen": [
+     11098,
+     213167
+    ],
+    "all_inputs": true,
+    "imu_interruptions": 0,
+    "stale": 0,
+    "queue_alerts": 0,
+    "keyframes": 695,
+    "height_span_m": 3.0894836289097625,
+    "length_m": 1402.4921642020943,
+    "endpoint_gap_m": 229.80700674881624,
+    "dz_m": -2.8330111134207683,
+    "corrections": 5621,
+    "no_matches": 0,
+    "refinements": [
+     [
+      "multi-view solve applied",
+      1
+     ],
+     [
+      "revisit slope applied",
+      1
+     ]
+    ]
+   },
+   "loc": {
+    "attempted": 5079,
+    "valid": 5079,
+    "seen": [
+     11098,
+     213167
+    ],
+    "all_inputs": true,
+    "loc_rows": 5079,
+    "max_gap_s": 0.416914701461792,
+    "backwards": 0,
+    "valid_fraction": 1.0,
+    "consistent": true
+   }
+  },
+  "field": {
+   "scene": "field",
+   "input_sha256": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+   "params_sha256": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "skip": 2,
+   "library_sha256": "e4271968a1096a356cda1eaf56f8d56bec0a80461ec6ca0392f15279ecef418f",
+   "audit": false,
+   "expected": [
+    3575,
+    71464
+   ],
+   "map_unchanged": true,
+   "same_recording": true,
+   "cloud_sha256": "43a5c94116c32474706adaf11e2934d3f95521fad3b0c5387f50b56dab0fce5c",
+   "places_sha256": "6cee89ae056b1c925c1167f75e92d0aec84a279f35928cfe98b070ed3b2b1d12",
+   "slam": {
+    "seen": [
+     3575,
+     71464
+    ],
+    "all_inputs": true,
+    "imu_interruptions": 0,
+    "stale": 0,
+    "queue_alerts": 0,
+    "keyframes": 247,
+    "height_span_m": 8.435651142457722,
+    "length_m": 480.33682052255966,
+    "endpoint_gap_m": 0.8518405560631996,
+    "dz_m": 0.45934319457244316,
+    "corrections": 1785,
+    "no_matches": 0,
+    "refinements": [
+     [
+      "multi-view solve applied",
+      0
+     ],
+     [
+      "revisit slope applied",
+      0
+     ]
+    ]
+   },
+   "loc": {
+    "attempted": 1785,
+    "valid": 1785,
+    "seen": [
+     3575,
+     71464
+    ],
+    "all_inputs": true,
+    "loc_rows": 1785,
+    "max_gap_s": 0.20055389404296875,
+    "backwards": 0,
+    "valid_fraction": 1.0,
+    "consistent": true
+   }
+  },
+  "office": {
+   "scene": "office",
+   "input_sha256": "0416a0df713bf1d08cf846d1ad09bf72d4ca3bf5db789c7b75fd72124461facb",
+   "params_sha256": "1024b8ad7f44fdf97570a6ef10fd4ab4dfb08c6872489686b02a0e33c2001b66",
+   "skip": 2,
+   "library_sha256": "e4271968a1096a356cda1eaf56f8d56bec0a80461ec6ca0392f15279ecef418f",
+   "audit": false,
+   "expected": [
+    452,
+    8301
+   ],
+   "map_unchanged": true,
+   "same_recording": true,
+   "cloud_sha256": "367a5c1cd1174301960478d73a4c69f4883fbc072994cc839e0d02126c6dc18d",
+   "places_sha256": "756fb41a67fb44fb8947803f465143296a1fbe85c30777b0bba10265757ee817",
+   "slam": {
+    "seen": [
+     452,
+     8301
+    ],
+    "all_inputs": true,
+    "imu_interruptions": 0,
+    "stale": 0,
+    "queue_alerts": 0,
+    "keyframes": 38,
+    "height_span_m": 0.4725567593646163,
+    "length_m": 35.8786319156482,
+    "endpoint_gap_m": 0.4919813039247592,
+    "dz_m": -0.4725567593646163,
+    "corrections": 225,
+    "no_matches": 0,
+    "refinements": []
+   },
+   "loc": {
+    "attempted": 225,
+    "valid": 225,
+    "seen": [
+     452,
+     8301
+    ],
+    "all_inputs": true,
+    "loc_rows": 225,
+    "max_gap_s": 0.2002701759338379,
+    "backwards": 0,
+    "valid_fraction": 1.0,
+    "consistent": true
+   }
+  },
+  "grass2": {
+   "scene": "grass2",
+   "input_sha256": "7efc33842b4cf74137c7ef3957b63da6a18f303f5d882197e157aabeb0bb10e3",
+   "params_sha256": "36b9939af930d9c0a4ba02620263b6470f900230146733d24a5c0e6b3bc726c9",
+   "skip": 0,
+   "library_sha256": "e4271968a1096a356cda1eaf56f8d56bec0a80461ec6ca0392f15279ecef418f",
+   "audit": false,
+   "expected": [
+    1934,
+    38672
+   ],
+   "map_unchanged": true,
+   "same_recording": true,
+   "cloud_sha256": "caab71145aa6a19b811cd319686c0bbce3a5e78e6bb4c5ad89917e1159bf8e54",
+   "places_sha256": "c02099b6f2247560c3ca6c68d2ca360f85faa97b46ca8431ea2ff3ec21580611",
+   "slam": {
+    "seen": [
+     1934,
+     38672
+    ],
+    "all_inputs": true,
+    "imu_interruptions": 0,
+    "stale": 0,
+    "queue_alerts": 0,
+    "keyframes": 249,
+    "height_span_m": 14.243660594580552,
+    "length_m": 259.885433427793,
+    "endpoint_gap_m": 2.5028140172418563,
+    "dz_m": 0.5611150430286107,
+    "corrections": 1931,
+    "no_matches": 0,
+    "refinements": []
+   },
+   "loc": {
+    "attempted": 966,
+    "valid": 966,
+    "seen": [
+     1934,
+     38672
+    ],
+    "all_inputs": true,
+    "loc_rows": 966,
+    "max_gap_s": 0.3000452518463135,
+    "backwards": 0,
+    "valid_fraction": 1.0,
+    "consistent": true
+   }
+  },
+  "building1": {
+   "scene": "building1",
+   "input_sha256": "e5cd59bc2f26342342cd4cb714cfdada411c955087b2f303a8432f536afdf939",
+   "params_sha256": "36b9939af930d9c0a4ba02620263b6470f900230146733d24a5c0e6b3bc726c9",
+   "skip": 0,
+   "library_sha256": "e4271968a1096a356cda1eaf56f8d56bec0a80461ec6ca0392f15279ecef418f",
+   "audit": false,
+   "expected": [
+    8961,
+    179212
+   ],
+   "map_unchanged": true,
+   "same_recording": true,
+   "cloud_sha256": "84b99c57b8613cd68150b8e97b8f1ff273f668069c9ab006b4729341f4185345",
+   "places_sha256": "edba185acea04bbe328d1c9348b027f96e89ba55b8f60075197f0dceab435121",
+   "slam": {
+    "seen": [
+     8961,
+     179212
+    ],
+    "all_inputs": true,
+    "imu_interruptions": 0,
+    "stale": 0,
+    "queue_alerts": 0,
+    "keyframes": 1241,
+    "height_span_m": 75.41287161590729,
+    "length_m": 1234.7098485897598,
+    "endpoint_gap_m": 101.76612154572875,
+    "dz_m": 29.74681375799157,
+    "corrections": 8958,
+    "no_matches": 0,
+    "refinements": []
+   },
+   "loc": {
+    "attempted": 4406,
+    "valid": 4406,
+    "seen": [
+     8961,
+     179212
+    ],
+    "all_inputs": true,
+    "loc_rows": 4406,
+    "max_gap_s": 0.30072927474975586,
+    "backwards": 0,
+    "valid_fraction": 1.0,
+    "consistent": true
+   }
+  },
+  "building2": {
+   "scene": "building2",
+   "input_sha256": "e4c8e427fc20d181dca70dcb493d67fdaa57153c71b5360a3758efafb1616707",
+   "params_sha256": "36b9939af930d9c0a4ba02620263b6470f900230146733d24a5c0e6b3bc726c9",
+   "skip": 0,
+   "library_sha256": "e4271968a1096a356cda1eaf56f8d56bec0a80461ec6ca0392f15279ecef418f",
+   "audit": false,
+   "expected": [
+    1690,
+    33804
+   ],
+   "map_unchanged": true,
+   "same_recording": true,
+   "cloud_sha256": "fb00b0bc19e6877775bb9e659badb30deece6bdcb8b07b105cb985d5fb46a2eb",
+   "places_sha256": "4ff4f01ccf7063369f2dd065a79818709fc90bfda6b04bbfdc2bcd63145b1e40",
+   "slam": {
+    "seen": [
+     1690,
+     33804
+    ],
+    "all_inputs": true,
+    "imu_interruptions": 0,
+    "stale": 0,
+    "queue_alerts": 0,
+    "keyframes": 260,
+    "height_span_m": 28.813628639131874,
+    "length_m": 219.76963236149138,
+    "endpoint_gap_m": 37.521204637562924,
+    "dz_m": 4.887096341725847,
+    "corrections": 1687,
+    "no_matches": 0,
+    "refinements": []
+   },
+   "loc": {
+    "attempted": 816,
+    "valid": 816,
+    "seen": [
+     1690,
+     33804
+    ],
+    "all_inputs": true,
+    "loc_rows": 816,
+    "max_gap_s": 0.3000760078430176,
+    "backwards": 0,
+    "valid_fraction": 1.0,
+    "consistent": true
+   }
+  },
+  "building3": {
+   "scene": "building3",
+   "input_sha256": "ded5023226679368666c5fb51c0bcbea5de0d451ad5317b9794e2dcc69e62097",
+   "params_sha256": "36b9939af930d9c0a4ba02620263b6470f900230146733d24a5c0e6b3bc726c9",
+   "skip": 0,
+   "library_sha256": "e4271968a1096a356cda1eaf56f8d56bec0a80461ec6ca0392f15279ecef418f",
+   "audit": false,
+   "expected": [
+    965,
+    19302
+   ],
+   "map_unchanged": true,
+   "same_recording": true,
+   "cloud_sha256": "c6a1738374d5f4dd36a992bea9d44b0c20a73dc3cd282665115d4add4e06a167",
+   "places_sha256": "93cf37eba33574af6df9f51eea0694099a493301a4509e57c1bc5a024b029497",
+   "slam": {
+    "seen": [
+     965,
+     19302
+    ],
+    "all_inputs": true,
+    "imu_interruptions": 0,
+    "stale": 0,
+    "queue_alerts": 0,
+    "keyframes": 140,
+    "height_span_m": 26.604484555969897,
+    "length_m": 136.06656435510794,
+    "endpoint_gap_m": 95.29939195322646,
+    "dz_m": 22.607861215362895,
+    "corrections": 962,
+    "no_matches": 0,
+    "refinements": []
+   },
+   "loc": {
+    "attempted": 446,
+    "valid": 446,
+    "seen": [
+     965,
+     19302
+    ],
+    "all_inputs": true,
+    "loc_rows": 446,
+    "max_gap_s": 0.30371785163879395,
+    "backwards": 0,
+    "valid_fraction": 1.0,
+    "consistent": true
+   }
+  },
+  "road1": {
+   "scene": "road1",
+   "input_sha256": "3e1e7369d5dae2c255837e939e16bc1717b6fc1d60ad664ade649d61d3bff875",
+   "params_sha256": "36b9939af930d9c0a4ba02620263b6470f900230146733d24a5c0e6b3bc726c9",
+   "skip": 0,
+   "library_sha256": "e4271968a1096a356cda1eaf56f8d56bec0a80461ec6ca0392f15279ecef418f",
+   "audit": false,
+   "expected": [
+    14207,
+    284123
+   ],
+   "map_unchanged": true,
+   "same_recording": true,
+   "cloud_sha256": "5b0e76364f5b5120c8241166ce002d388bc8e34e890b86bcf6581f608c1f678e",
+   "places_sha256": "bd1b3e1d9cdb1800367799d3194acd35afa42361a939f8ca99f33cbda6ae832c",
+   "slam": {
+    "seen": [
+     14207,
+     284123
+    ],
+    "all_inputs": true,
+    "imu_interruptions": 0,
+    "stale": 0,
+    "queue_alerts": 0,
+    "keyframes": 1980,
+    "height_span_m": 141.96734552441947,
+    "length_m": 1793.4092852533659,
+    "endpoint_gap_m": 232.4754148315609,
+    "dz_m": 52.908999007401974,
+    "corrections": 14204,
+    "no_matches": 0,
+    "refinements": []
+   },
+   "loc": {
+    "attempted": 6945,
+    "valid": 6945,
+    "seen": [
+     14207,
+     284123
+    ],
+    "all_inputs": true,
+    "loc_rows": 6945,
+    "max_gap_s": 0.30414748191833496,
+    "backwards": 0,
+    "valid_fraction": 1.0,
+    "consistent": true
+   }
+  }
+ },
+ "online": {
+  "Map217Single": {
+   "bag": "library",
+   "release": "M217",
+   "tag": "Map217Single",
+   "cores": "7",
+   "source": "2d94aebf7d43c017c54a88d80d1420b68a8a0a9e542e912e8ef21fccfe9834a0",
+   "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+   "stride": 2,
+   "profile": "loopback and private SHM, reliable publisher and vendor best_effort subscriber",
+   "player_cpu": 18,
+   "environment_notes": {
+    "slam": {
+     "shm_warning": false,
+     "start_failed": false
+    }
+   },
+   "recording_read_ahead_mib": 160,
+   "slam": {
+    "sent": [
+     11098,
+     213167
+    ],
+    "received": [
+     11098,
+     213167
+    ],
+    "worker": [
+     11098,
+     213167
+    ],
+    "queue_events": 0,
+    "queued_loss": 0,
+    "zero": 0,
+    "updates": 5547,
+    "lidar_backsteps": 0,
+    "imu_gaps": 0,
+    "complete_processing": true,
+    "delay_99_s": 0.0012701805774122477,
+    "max_delay_s": 0.022535785101354122,
+    "save_result": 0,
+    "save_s": 2.0345073639182374,
+    "end_gap_m": 228.0039267440016,
+    "signed_height_m": -1.4397061824537356,
+    "keyframes": 695,
+    "pcd_sha": "1be7a59be9d915b6db2e1f40493a53b06ae8fe13f12b1e6770f2b4892b2b1753",
+    "places_sha": "0fccfbdc458aac12e0ad0886f7f63f4384982808e291dfcbe2358d5b39c02d8b",
+    "output_xyz_sha256": "de812dd6b16a8ccbc614da5d6f45927719a691ba34ccca04d99ebd76df7ae96d",
+    "app_sha256": "b29e1a86ae88007a84c6971a4fc1def0e6f6d36d0095c351546fb4799decae6e",
+    "registration_attempts": 39,
+    "speed_factor": 1.0
+   },
+   "pair": {
+    "n": 695,
+    "offline_n": 695,
+    "same_global_pcd": true,
+    "same_index": true,
+    "same_points": true,
+    "by_index_difference_m": {
+     "median": 0.0,
+     "p90": 0.0,
+     "peak": 0.0
+    },
+    "native": {
+     "valid": true,
+     "angles": [
+      90.02826396482652,
+      89.93970393205481,
+      89.88058284350456,
+      90.15144925961413
+     ],
+     "errors_deg": [
+      0.028263964826521715,
+      -0.06029606794518827,
+      -0.11941715649544449,
+      0.15144925961412525
+     ],
+     "rms": 0.1020193646085019,
+     "worst": 0.15144925961412525,
+     "ratio": 1.027904376366641,
+     "mean_rms_m": 0.3327135048113921,
+     "share": 0.6847774706392622,
+     "length": [
+      103.55495064791785,
+      101.10988708352347,
+      103.87195397477835,
+      101.05215656531897
+     ]
+    }
+   },
+   "config_sha": "8f560335babd6ee414478e308de5b9c9c35b0df0084070aa06c37b825eb5e06d",
+   "config_without_tag_sha": "4031a1507946287563af7c8efaeae139a825dbdc2db222a31d2434b0c794bf21"
+  },
+  "Field217A": {
+   "bag": "field",
+   "release": "M217",
+   "tag": "Field217A",
+   "cores": "8",
+   "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+   "library": "722eb3ab4cfe9779e230978bc0f3017467aae9af552a1abe047639151d8fafab",
+   "stride": 2,
+   "profile": "loopback and private SHM, reliable publisher and vendor best_effort subscriber",
+   "player_cpu": 21,
+   "environment_notes": {
+    "slam": {
+     "shm_warning": false,
+     "start_failed": false
+    },
+    "loc": {
+     "shm_warning": false,
+     "start_failed": false
+    }
+   },
+   "slam": {
+    "sent": [
+     3575,
+     71464
+    ],
+    "received": [
+     3575,
+     71464
+    ],
+    "worker": [
+     3575,
+     71464
+    ],
+    "queue_events": 0,
+    "queued_loss": 0,
+    "zero": 0,
+    "updates": 1785,
+    "lidar_backsteps": 0,
+    "imu_gaps": 0,
+    "complete_processing": true,
+    "delay_99_s": 0.00222717403434217,
+    "max_delay_s": 0.04634086391888559,
+    "save_result": 0,
+    "save_s": 1.9093881519511342,
+    "end_gap_m": 0.8518405560631996,
+    "signed_height_m": 0.45934319457244316,
+    "keyframes": 247,
+    "pcd_sha": "43a5c94116c32474706adaf11e2934d3f95521fad3b0c5387f50b56dab0fce5c",
+    "places_sha": "6cee89ae056b1c925c1167f75e92d0aec84a279f35928cfe98b070ed3b2b1d12",
+    "output_xyz_sha256": "2a8d7701f47e5a0e56e599eabce11e9accacc1e3edcca5ca9e5f32db80fc78e6",
+    "app_sha256": "b29e1a86ae88007a84c6971a4fc1def0e6f6d36d0095c351546fb4799decae6e",
+    "registration_attempts": 24,
+    "speed_factor": 1.0
+   },
+   "loc": {
+    "sent": [
+     3575,
+     71464
+    ],
+    "received": [
+     3575,
+     71464
+    ],
+    "full_reception": true,
+    "localization": [
+     1785,
+     1786,
+     1786
+    ],
+    "negative": 0,
+    "max_gap": 0.20055389404296875,
+    "poses": 1786
+   },
+   "unchanged": true,
+   "config_sha": "c43e07e83623c1214ef646b6540034eddc5aff4ada35f75d8d47a9096ba56103",
+   "config_without_tag_sha": "4031a1507946287563af7c8efaeae139a825dbdc2db222a31d2434b0c794bf21"
+  },
+  "FinalSingle": {
+   "bag": "library",
+   "release": "M244clean",
+   "tag": "FinalSingle",
+   "cores": "7",
+   "source": "2d94aebf7d43c017c54a88d80d1420b68a8a0a9e542e912e8ef21fccfe9834a0",
+   "library": "e4271968a1096a356cda1eaf56f8d56bec0a80461ec6ca0392f15279ecef418f",
+   "stride": 2,
+   "profile": "loopback and private SHM, reliable publisher and vendor best_effort subscriber",
+   "player_cpu": 18,
+   "environment_notes": {
+    "slam": {
+     "shm_warning": false,
+     "start_failed": false
+    }
+   },
+   "recording_read_ahead_mib": 160,
+   "slam": {
+    "sent": [
+     11098,
+     213167
+    ],
+    "received": [
+     11098,
+     213167
+    ],
+    "worker": [
+     11098,
+     213167
+    ],
+    "queue_events": 0,
+    "queued_loss": 0,
+    "zero": 0,
+    "updates": 5621,
+    "lidar_backsteps": 0,
+    "imu_gaps": 0,
+    "complete_processing": true,
+    "delay_99_s": 0.0011430764431133867,
+    "max_delay_s": 0.014146644971333444,
+    "save_result": 0,
+    "save_s": 1.990078889997676,
+    "end_gap_m": 229.80700674881624,
+    "signed_height_m": -2.8330111134207683,
+    "keyframes": 695,
+    "pcd_sha": "f3ff03f8d124c0172ebbe9d9fb902b20a1401976a5ee43c6d6b6dc35bc8015a3",
+    "places_sha": "8c492ec52d0bd9e48884a0e8d229cce80083a44eea8bf4b4dccf6634f0fcad1a",
+    "output_xyz_sha256": "aca15a79cbd8e1e46d26512238d79dcca3f78129fcfcdc41f1a2f76dfbfdd9ad",
+    "app_sha256": "0e037dbc9b48db466aee58a859133e7193cc4f49992aa28947f3a5931f740e5c",
+    "registration_attempts": 37,
+    "speed_factor": 1.0
+   },
+   "pair": {
+    "n": 695,
+    "offline_n": 695,
+    "same_global_pcd": true,
+    "same_index": true,
+    "same_points": true,
+    "by_index_difference_m": {
+     "median": 0.0,
+     "p90": 0.0,
+     "peak": 0.0
+    },
+    "native": {
+     "valid": true,
+     "angles": [
+      90.01647741443033,
+      89.91559003423428,
+      89.87318635693262,
+      90.19474619440277
+     ],
+     "errors_deg": [
+      0.016477414430326576,
+      -0.08440996576571536,
+      -0.1268136430673792,
+      0.19474619440276797
+     ],
+     "rms": 0.12389948326088704,
+     "worst": 0.19474619440276797,
+     "ratio": 1.0171349972342107,
+     "mean_rms_m": 0.3366576822192431,
+     "share": 0.7168343800354062,
+     "length": [
+      103.08222646702511,
+      101.83651263999455,
+      103.45730870622424,
+      101.7144321919361
+     ]
+    }
+   },
+   "config_sha": "e2f8406d94752acb95ef8886649f2fa234af22b42a08d1738cd3cf26fff836b5",
+   "config_without_tag_sha": "4031a1507946287563af7c8efaeae139a825dbdc2db222a31d2434b0c794bf21",
+   "same_offline_index": true,
+   "same_offline_pcd": true
+  },
+  "FinalFieldLive": {
+   "bag": "field",
+   "release": "M244clean",
+   "tag": "FinalFieldLive",
+   "cores": "7",
+   "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+   "library": "e4271968a1096a356cda1eaf56f8d56bec0a80461ec6ca0392f15279ecef418f",
+   "stride": 2,
+   "profile": "loopback and private SHM, reliable publisher and vendor best_effort subscriber",
+   "player_cpu": 18,
+   "environment_notes": {
+    "slam": {
+     "shm_warning": false,
+     "start_failed": false
+    },
+    "loc": {
+     "shm_warning": false,
+     "start_failed": false
+    }
+   },
+   "recording_read_ahead_mib": 160,
+   "slam": {
+    "sent": [
+     3575,
+     71464
+    ],
+    "received": [
+     3575,
+     71464
+    ],
+    "worker": [
+     3575,
+     71464
+    ],
+    "queue_events": 0,
+    "queued_loss": 0,
+    "zero": 0,
+    "updates": 1785,
+    "lidar_backsteps": 0,
+    "imu_gaps": 0,
+    "complete_processing": true,
+    "delay_99_s": 0.0012401915737427771,
+    "max_delay_s": 0.013452530023641884,
+    "save_result": 0,
+    "save_s": 1.2478806909639388,
+    "end_gap_m": 0.8518405560631996,
+    "signed_height_m": 0.45934319457244316,
+    "keyframes": 247,
+    "pcd_sha": "43a5c94116c32474706adaf11e2934d3f95521fad3b0c5387f50b56dab0fce5c",
+    "places_sha": "6cee89ae056b1c925c1167f75e92d0aec84a279f35928cfe98b070ed3b2b1d12",
+    "output_xyz_sha256": "2a8d7701f47e5a0e56e599eabce11e9accacc1e3edcca5ca9e5f32db80fc78e6",
+    "app_sha256": "0e037dbc9b48db466aee58a859133e7193cc4f49992aa28947f3a5931f740e5c",
+    "registration_attempts": 24,
+    "speed_factor": 1.0
+   },
+   "loc": {
+    "sent": [
+     3575,
+     71464
+    ],
+    "received": [
+     3575,
+     71464
+    ],
+    "full_reception": true,
+    "localization": [
+     1785,
+     1786,
+     1786
+    ],
+    "negative": 0,
+    "max_gap": 0.20055389404296875,
+    "poses": 1786
+   },
+   "unchanged": true,
+   "config_sha": "f774e107f75fc78cf2010fea3f9ec3ed34877e248d066d02ab799f1f3501bb63",
+   "config_without_tag_sha": "4031a1507946287563af7c8efaeae139a825dbdc2db222a31d2434b0c794bf21",
+   "same_offline_index": true,
+   "same_offline_pcd": true
+  },
+  "FieldSecondLive": {
+   "bag": "field",
+   "release": "M244clean",
+   "tag": "FieldSecondLive",
+   "cores": "7",
+   "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+   "library": "e4271968a1096a356cda1eaf56f8d56bec0a80461ec6ca0392f15279ecef418f",
+   "stride": 2,
+   "profile": "loopback and private SHM, reliable publisher and vendor best_effort subscriber",
+   "player_cpu": 18,
+   "environment_notes": {
+    "slam": {
+     "shm_warning": false,
+     "start_failed": false
+    }
+   },
+   "recording_read_ahead_mib": 160,
+   "slam": {
+    "sent": [
+     3575,
+     71464
+    ],
+    "received": [
+     3575,
+     71464
+    ],
+    "worker": [
+     3575,
+     71464
+    ],
+    "queue_events": 0,
+    "queued_loss": 0,
+    "zero": 0,
+    "updates": 1785,
+    "lidar_backsteps": 0,
+    "imu_gaps": 0,
+    "complete_processing": true,
+    "delay_99_s": 0.0013548149191774427,
+    "max_delay_s": 0.022878895979374647,
+    "save_result": 0,
+    "save_s": 1.3542739880504087,
+    "end_gap_m": 0.8518405560631996,
+    "signed_height_m": 0.45934319457244316,
+    "keyframes": 247,
+    "pcd_sha": "43a5c94116c32474706adaf11e2934d3f95521fad3b0c5387f50b56dab0fce5c",
+    "places_sha": "6cee89ae056b1c925c1167f75e92d0aec84a279f35928cfe98b070ed3b2b1d12",
+    "output_xyz_sha256": "2a8d7701f47e5a0e56e599eabce11e9accacc1e3edcca5ca9e5f32db80fc78e6",
+    "app_sha256": "0e037dbc9b48db466aee58a859133e7193cc4f49992aa28947f3a5931f740e5c",
+    "registration_attempts": 24,
+    "speed_factor": 1.0
+   },
+   "config_sha": "75fcea6e8332b4d7f3285a68e746dc6727463801f3271e63c297f2f5c8e1a874",
+   "config_without_tag_sha": "4031a1507946287563af7c8efaeae139a825dbdc2db222a31d2434b0c794bf21",
+   "same_offline_index": true,
+   "same_offline_pcd": true
+  },
+  "FieldThirdLive": {
+   "bag": "field",
+   "release": "M244clean",
+   "tag": "FieldThirdLive",
+   "cores": "7",
+   "source": "c055ac9532bcfda4afc98306590d3d73b5f53c6c048ef8cf5fd7bdd3bdc2cd99",
+   "library": "e4271968a1096a356cda1eaf56f8d56bec0a80461ec6ca0392f15279ecef418f",
+   "stride": 2,
+   "profile": "loopback and private SHM, reliable publisher and vendor best_effort subscriber",
+   "player_cpu": 18,
+   "environment_notes": {
+    "slam": {
+     "shm_warning": false,
+     "start_failed": false
+    }
+   },
+   "recording_read_ahead_mib": 160,
+   "slam": {
+    "sent": [
+     3575,
+     71464
+    ],
+    "received": [
+     3575,
+     71464
+    ],
+    "worker": [
+     3575,
+     71464
+    ],
+    "queue_events": 0,
+    "queued_loss": 0,
+    "zero": 0,
+    "updates": 1785,
+    "lidar_backsteps": 0,
+    "imu_gaps": 0,
+    "complete_processing": true,
+    "delay_99_s": 0.0013194154994562268,
+    "max_delay_s": 0.013538887025788426,
+    "save_result": 0,
+    "save_s": 1.2776799909770489,
+    "end_gap_m": 0.8518405560631996,
+    "signed_height_m": 0.45934319457244316,
+    "keyframes": 247,
+    "pcd_sha": "43a5c94116c32474706adaf11e2934d3f95521fad3b0c5387f50b56dab0fce5c",
+    "places_sha": "6cee89ae056b1c925c1167f75e92d0aec84a279f35928cfe98b070ed3b2b1d12",
+    "output_xyz_sha256": "2a8d7701f47e5a0e56e599eabce11e9accacc1e3edcca5ca9e5f32db80fc78e6",
+    "app_sha256": "0e037dbc9b48db466aee58a859133e7193cc4f49992aa28947f3a5931f740e5c",
+    "registration_attempts": 24,
+    "speed_factor": 1.0
+   },
+   "config_sha": "ff6636fc7b3789f8552f7ddbbd6c890da761ae4eb32cb1ffe689f0f30285852c",
+   "config_without_tag_sha": "4031a1507946287563af7c8efaeae139a825dbdc2db222a31d2434b0c794bf21",
+   "same_offline_index": true,
+   "same_offline_pcd": true
+  }
+ },
+ "cadence": {
+  "Map217Single": {
+   "columns": [
+    "elapsed_s",
+    "received_lidar",
+    "received_imu",
+    "updates"
+   ],
+   "counts": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     96,
+     1649,
+     46
+    ],
+    [
+     20,
+     196,
+     3389,
+     96
+    ],
+    [
+     30,
+     296,
+     5244,
+     146
+    ],
+    [
+     40,
+     396,
+     6983,
+     196
+    ],
+    [
+     50,
+     496,
+     8777,
+     246
+    ],
+    [
+     60,
+     596,
+     10567,
+     296
+    ],
+    [
+     70,
+     696,
+     12295,
+     346
+    ],
+    [
+     80,
+     796,
+     14049,
+     396
+    ],
+    [
+     90,
+     896,
+     15808,
+     446
+    ],
+    [
+     100,
+     996,
+     17578,
+     496
+    ],
+    [
+     110,
+     1096,
+     19318,
+     546
+    ],
+    [
+     120,
+     1196,
+     21099,
+     596
+    ],
+    [
+     130,
+     1296,
+     22878,
+     646
+    ],
+    [
+     140,
+     1396,
+     24635,
+     696
+    ],
+    [
+     150,
+     1496,
+     26391,
+     746
+    ],
+    [
+     160,
+     1596,
+     28125,
+     796
+    ],
+    [
+     170,
+     1696,
+     29819,
+     846
+    ],
+    [
+     180,
+     1796,
+     31708,
+     896
+    ],
+    [
+     190,
+     1896,
+     33648,
+     946
+    ],
+    [
+     200,
+     1996,
+     35617,
+     996
+    ],
+    [
+     210,
+     2096,
+     37580,
+     1046
+    ],
+    [
+     220,
+     2196,
+     39543,
+     1096
+    ],
+    [
+     230,
+     2296,
+     41497,
+     1146
+    ],
+    [
+     240,
+     2396,
+     43460,
+     1196
+    ],
+    [
+     250,
+     2496,
+     45401,
+     1246
+    ],
+    [
+     260,
+     2596,
+     47341,
+     1296
+    ],
+    [
+     270,
+     2696,
+     49263,
+     1346
+    ],
+    [
+     280,
+     2796,
+     51195,
+     1396
+    ],
+    [
+     290,
+     2896,
+     53112,
+     1446
+    ],
+    [
+     300,
+     2996,
+     55033,
+     1496
+    ],
+    [
+     310,
+     3096,
+     56942,
+     1546
+    ],
+    [
+     320,
+     3196,
+     58859,
+     1596
+    ],
+    [
+     330,
+     3296,
+     60778,
+     1646
+    ],
+    [
+     340,
+     3396,
+     62710,
+     1696
+    ],
+    [
+     350,
+     3496,
+     64651,
+     1746
+    ],
+    [
+     360,
+     3596,
+     66607,
+     1796
+    ],
+    [
+     370,
+     3696,
+     68529,
+     1846
+    ],
+    [
+     380,
+     3796,
+     70497,
+     1896
+    ],
+    [
+     390,
+     3896,
+     72438,
+     1946
+    ],
+    [
+     400,
+     3996,
+     74363,
+     1996
+    ],
+    [
+     410,
+     4096,
+     76305,
+     2046
+    ],
+    [
+     420,
+     4196,
+     78252,
+     2096
+    ],
+    [
+     430,
+     4296,
+     80217,
+     2146
+    ],
+    [
+     440,
+     4396,
+     82181,
+     2196
+    ],
+    [
+     450,
+     4496,
+     84152,
+     2246
+    ],
+    [
+     460,
+     4596,
+     86121,
+     2296
+    ],
+    [
+     470,
+     4696,
+     88095,
+     2346
+    ],
+    [
+     480,
+     4796,
+     90083,
+     2396
+    ],
+    [
+     490,
+     4896,
+     92062,
+     2446
+    ],
+    [
+     500,
+     4996,
+     94008,
+     2496
+    ],
+    [
+     510,
+     5096,
+     95917,
+     2546
+    ],
+    [
+     520,
+     5196,
+     97847,
+     2596
+    ],
+    [
+     530,
+     5296,
+     99774,
+     2646
+    ],
+    [
+     540,
+     5396,
+     101743,
+     2696
+    ],
+    [
+     550,
+     5496,
+     103724,
+     2746
+    ],
+    [
+     560,
+     5596,
+     105684,
+     2796
+    ],
+    [
+     570,
+     5696,
+     107658,
+     2846
+    ],
+    [
+     580,
+     5796,
+     109634,
+     2896
+    ],
+    [
+     590,
+     5896,
+     111606,
+     2946
+    ],
+    [
+     600,
+     5996,
+     113574,
+     2996
+    ],
+    [
+     610,
+     6096,
+     115533,
+     3046
+    ],
+    [
+     620,
+     6196,
+     117493,
+     3096
+    ],
+    [
+     630,
+     6296,
+     119426,
+     3146
+    ],
+    [
+     640,
+     6396,
+     121375,
+     3196
+    ],
+    [
+     650,
+     6496,
+     123313,
+     3246
+    ],
+    [
+     660,
+     6596,
+     125250,
+     3296
+    ],
+    [
+     670,
+     6696,
+     127190,
+     3346
+    ],
+    [
+     680,
+     6796,
+     129136,
+     3396
+    ],
+    [
+     690,
+     6896,
+     131105,
+     3446
+    ],
+    [
+     700,
+     6996,
+     133067,
+     3496
+    ],
+    [
+     710,
+     7096,
+     135030,
+     3546
+    ],
+    [
+     720,
+     7196,
+     137012,
+     3596
+    ],
+    [
+     730,
+     7296,
+     138970,
+     3646
+    ],
+    [
+     740,
+     7396,
+     140910,
+     3696
+    ],
+    [
+     750,
+     7496,
+     142839,
+     3746
+    ],
+    [
+     760,
+     7596,
+     144776,
+     3796
+    ],
+    [
+     770,
+     7696,
+     146710,
+     3846
+    ],
+    [
+     780,
+     7796,
+     148642,
+     3896
+    ],
+    [
+     790,
+     7896,
+     150588,
+     3946
+    ],
+    [
+     800,
+     7996,
+     152534,
+     3996
+    ],
+    [
+     810,
+     8096,
+     154471,
+     4046
+    ],
+    [
+     820,
+     8196,
+     156408,
+     4096
+    ],
+    [
+     830,
+     8296,
+     158358,
+     4146
+    ],
+    [
+     840,
+     8396,
+     160292,
+     4196
+    ],
+    [
+     850,
+     8496,
+     162210,
+     4246
+    ],
+    [
+     860,
+     8596,
+     164158,
+     4296
+    ],
+    [
+     870,
+     8696,
+     166095,
+     4346
+    ],
+    [
+     880,
+     8796,
+     168041,
+     4396
+    ],
+    [
+     890,
+     8896,
+     170016,
+     4446
+    ],
+    [
+     900,
+     8996,
+     171984,
+     4496
+    ],
+    [
+     910,
+     9096,
+     173936,
+     4546
+    ],
+    [
+     920,
+     9196,
+     175908,
+     4596
+    ],
+    [
+     930,
+     9296,
+     177867,
+     4646
+    ],
+    [
+     940,
+     9396,
+     179798,
+     4696
+    ],
+    [
+     950,
+     9496,
+     181709,
+     4746
+    ],
+    [
+     960,
+     9596,
+     183624,
+     4796
+    ],
+    [
+     970,
+     9696,
+     185547,
+     4846
+    ],
+    [
+     980,
+     9796,
+     187500,
+     4896
+    ],
+    [
+     990,
+     9896,
+     189461,
+     4946
+    ],
+    [
+     1000,
+     9996,
+     191432,
+     4996
+    ],
+    [
+     1010,
+     10096,
+     193415,
+     5046
+    ],
+    [
+     1020,
+     10196,
+     195387,
+     5096
+    ],
+    [
+     1030,
+     10296,
+     197353,
+     5146
+    ],
+    [
+     1040,
+     10396,
+     199323,
+     5196
+    ],
+    [
+     1050,
+     10496,
+     201286,
+     5246
+    ],
+    [
+     1060,
+     10596,
+     203251,
+     5296
+    ],
+    [
+     1070,
+     10696,
+     205226,
+     5346
+    ],
+    [
+     1080,
+     10796,
+     207214,
+     5396
+    ],
+    [
+     1090,
+     10896,
+     209196,
+     5446
+    ],
+    [
+     1100,
+     10996,
+     211170,
+     5496
+    ],
+    [
+     1110,
+     11096,
+     213134,
+     5546
+    ],
+    [
+     1120,
+     11098,
+     213167,
+     5547
+    ],
+    [
+     1121,
+     11098,
+     213167,
+     5547
+    ]
+   ],
+   "interior": {
+    "n": 110,
+    "interval_min_s": 10,
+    "interval_max_s": 10,
+    "min_updates": 50,
+    "median_updates": 50.0,
+    "max_updates": 50
+   },
+   "recorded_s": 1109.770724215,
+   "sent_duration_s": 1109.7718951470451
+  },
+  "Field217A": {
+   "columns": [
+    "elapsed_s",
+    "received_lidar",
+    "received_imu",
+    "updates"
+   ],
+   "counts": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     99,
+     1952,
+     47
+    ],
+    [
+     20,
+     199,
+     3952,
+     97
+    ],
+    [
+     30,
+     299,
+     5952,
+     147
+    ],
+    [
+     40,
+     399,
+     7952,
+     197
+    ],
+    [
+     50,
+     499,
+     9952,
+     247
+    ],
+    [
+     60,
+     599,
+     11952,
+     297
+    ],
+    [
+     70,
+     699,
+     13952,
+     347
+    ],
+    [
+     80,
+     799,
+     15952,
+     397
+    ],
+    [
+     90,
+     899,
+     17952,
+     447
+    ],
+    [
+     100,
+     999,
+     19952,
+     497
+    ],
+    [
+     110,
+     1099,
+     21952,
+     547
+    ],
+    [
+     120,
+     1199,
+     23952,
+     597
+    ],
+    [
+     130,
+     1299,
+     25952,
+     647
+    ],
+    [
+     140,
+     1399,
+     27952,
+     697
+    ],
+    [
+     150,
+     1499,
+     29952,
+     747
+    ],
+    [
+     160,
+     1599,
+     31952,
+     797
+    ],
+    [
+     170,
+     1699,
+     33952,
+     847
+    ],
+    [
+     180,
+     1799,
+     35952,
+     897
+    ],
+    [
+     190,
+     1899,
+     37952,
+     947
+    ],
+    [
+     200,
+     1999,
+     39952,
+     997
+    ],
+    [
+     210,
+     2099,
+     41952,
+     1047
+    ],
+    [
+     220,
+     2199,
+     43950,
+     1097
+    ],
+    [
+     230,
+     2299,
+     45950,
+     1147
+    ],
+    [
+     240,
+     2399,
+     47950,
+     1197
+    ],
+    [
+     250,
+     2499,
+     49950,
+     1247
+    ],
+    [
+     260,
+     2599,
+     51949,
+     1297
+    ],
+    [
+     270,
+     2699,
+     53949,
+     1347
+    ],
+    [
+     280,
+     2799,
+     55947,
+     1397
+    ],
+    [
+     290,
+     2899,
+     57947,
+     1447
+    ],
+    [
+     300,
+     2999,
+     59947,
+     1497
+    ],
+    [
+     310,
+     3099,
+     61948,
+     1547
+    ],
+    [
+     320,
+     3199,
+     63948,
+     1597
+    ],
+    [
+     330,
+     3299,
+     65948,
+     1647
+    ],
+    [
+     340,
+     3399,
+     67948,
+     1697
+    ],
+    [
+     350,
+     3499,
+     69948,
+     1747
+    ],
+    [
+     360,
+     3575,
+     71464,
+     1785
+    ],
+    [
+     365,
+     3575,
+     71464,
+     1785
+    ]
+   ],
+   "interior": {
+    "n": 34,
+    "interval_min_s": 10,
+    "interval_max_s": 10,
+    "min_updates": 50,
+    "median_updates": 50.0,
+    "max_updates": 50
+   },
+   "recorded_s": 357.46640428300003,
+   "sent_duration_s": 357.46950393600855
+  },
+  "FinalSingle": {
+   "columns": [
+    "elapsed_s",
+    "received_lidar",
+    "received_imu",
+    "updates"
+   ],
+   "counts": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     95,
+     1625,
+     46
+    ],
+    [
+     20,
+     195,
+     3387,
+     96
+    ],
+    [
+     30,
+     295,
+     5229,
+     146
+    ],
+    [
+     40,
+     395,
+     6968,
+     196
+    ],
+    [
+     50,
+     495,
+     8762,
+     246
+    ],
+    [
+     60,
+     595,
+     10552,
+     296
+    ],
+    [
+     70,
+     695,
+     12293,
+     346
+    ],
+    [
+     80,
+     795,
+     14034,
+     396
+    ],
+    [
+     90,
+     895,
+     15793,
+     446
+    ],
+    [
+     100,
+     995,
+     17563,
+     496
+    ],
+    [
+     110,
+     1095,
+     19303,
+     546
+    ],
+    [
+     120,
+     1195,
+     21084,
+     596
+    ],
+    [
+     130,
+     1295,
+     22863,
+     646
+    ],
+    [
+     140,
+     1395,
+     24620,
+     696
+    ],
+    [
+     150,
+     1495,
+     26376,
+     746
+    ],
+    [
+     160,
+     1595,
+     28113,
+     796
+    ],
+    [
+     170,
+     1695,
+     29817,
+     846
+    ],
+    [
+     180,
+     1795,
+     31694,
+     896
+    ],
+    [
+     190,
+     1895,
+     33634,
+     946
+    ],
+    [
+     200,
+     1995,
+     35603,
+     996
+    ],
+    [
+     210,
+     2095,
+     37566,
+     1046
+    ],
+    [
+     220,
+     2195,
+     39528,
+     1096
+    ],
+    [
+     230,
+     2295,
+     41482,
+     1146
+    ],
+    [
+     240,
+     2395,
+     43445,
+     1196
+    ],
+    [
+     250,
+     2495,
+     45386,
+     1259
+    ],
+    [
+     260,
+     2595,
+     47327,
+     1309
+    ],
+    [
+     270,
+     2695,
+     49249,
+     1359
+    ],
+    [
+     280,
+     2795,
+     51181,
+     1409
+    ],
+    [
+     290,
+     2895,
+     53098,
+     1459
+    ],
+    [
+     300,
+     2995,
+     55019,
+     1509
+    ],
+    [
+     310,
+     3095,
+     56928,
+     1559
+    ],
+    [
+     320,
+     3196,
+     58845,
+     1609
+    ],
+    [
+     330,
+     3296,
+     60764,
+     1659
+    ],
+    [
+     340,
+     3396,
+     62696,
+     1709
+    ],
+    [
+     350,
+     3496,
+     64651,
+     1759
+    ],
+    [
+     360,
+     3596,
+     66593,
+     1811
+    ],
+    [
+     370,
+     3696,
+     68517,
+     1880
+    ],
+    [
+     380,
+     3796,
+     70485,
+     1930
+    ],
+    [
+     390,
+     3896,
+     72425,
+     1980
+    ],
+    [
+     400,
+     3996,
+     74350,
+     2030
+    ],
+    [
+     410,
+     4096,
+     76292,
+     2080
+    ],
+    [
+     420,
+     4196,
+     78239,
+     2130
+    ],
+    [
+     430,
+     4296,
+     80204,
+     2180
+    ],
+    [
+     440,
+     4396,
+     82168,
+     2230
+    ],
+    [
+     450,
+     4496,
+     84139,
+     2280
+    ],
+    [
+     460,
+     4596,
+     86108,
+     2330
+    ],
+    [
+     470,
+     4696,
+     88082,
+     2380
+    ],
+    [
+     480,
+     4796,
+     90071,
+     2430
+    ],
+    [
+     490,
+     4896,
+     92050,
+     2481
+    ],
+    [
+     500,
+     4996,
+     93996,
+     2532
+    ],
+    [
+     510,
+     5096,
+     95905,
+     2582
+    ],
+    [
+     520,
+     5196,
+     97834,
+     2632
+    ],
+    [
+     530,
+     5296,
+     99764,
+     2682
+    ],
+    [
+     540,
+     5396,
+     101731,
+     2732
+    ],
+    [
+     550,
+     5496,
+     103712,
+     2782
+    ],
+    [
+     560,
+     5596,
+     105671,
+     2832
+    ],
+    [
+     570,
+     5696,
+     107646,
+     2887
+    ],
+    [
+     580,
+     5796,
+     109621,
+     2937
+    ],
+    [
+     590,
+     5896,
+     111594,
+     2987
+    ],
+    [
+     600,
+     5996,
+     113562,
+     3037
+    ],
+    [
+     610,
+     6096,
+     115521,
+     3087
+    ],
+    [
+     620,
+     6196,
+     117481,
+     3137
+    ],
+    [
+     630,
+     6296,
+     119414,
+     3187
+    ],
+    [
+     640,
+     6396,
+     121363,
+     3237
+    ],
+    [
+     650,
+     6496,
+     123301,
+     3287
+    ],
+    [
+     660,
+     6596,
+     125238,
+     3337
+    ],
+    [
+     670,
+     6696,
+     127178,
+     3387
+    ],
+    [
+     680,
+     6796,
+     129125,
+     3437
+    ],
+    [
+     690,
+     6896,
+     131094,
+     3487
+    ],
+    [
+     700,
+     6996,
+     133056,
+     3537
+    ],
+    [
+     710,
+     7096,
+     135018,
+     3587
+    ],
+    [
+     720,
+     7196,
+     137000,
+     3637
+    ],
+    [
+     730,
+     7296,
+     138958,
+     3690
+    ],
+    [
+     740,
+     7396,
+     140898,
+     3740
+    ],
+    [
+     750,
+     7496,
+     142827,
+     3790
+    ],
+    [
+     760,
+     7596,
+     144764,
+     3840
+    ],
+    [
+     770,
+     7696,
+     146698,
+     3891
+    ],
+    [
+     780,
+     7796,
+     148630,
+     3941
+    ],
+    [
+     790,
+     7896,
+     150576,
+     3991
+    ],
+    [
+     800,
+     7996,
+     152522,
+     4041
+    ],
+    [
+     810,
+     8096,
+     154459,
+     4091
+    ],
+    [
+     820,
+     8196,
+     156396,
+     4141
+    ],
+    [
+     830,
+     8296,
+     158346,
+     4191
+    ],
+    [
+     840,
+     8396,
+     160280,
+     4241
+    ],
+    [
+     850,
+     8496,
+     162198,
+     4291
+    ],
+    [
+     860,
+     8596,
+     164147,
+     4341
+    ],
+    [
+     870,
+     8696,
+     166084,
+     4391
+    ],
+    [
+     880,
+     8796,
+     168029,
+     4441
+    ],
+    [
+     890,
+     8895,
+     169996,
+     4491
+    ],
+    [
+     900,
+     8996,
+     171969,
+     4541
+    ],
+    [
+     910,
+     9096,
+     173921,
+     4591
+    ],
+    [
+     920,
+     9196,
+     175896,
+     4641
+    ],
+    [
+     930,
+     9296,
+     177855,
+     4691
+    ],
+    [
+     940,
+     9396,
+     179786,
+     4741
+    ],
+    [
+     950,
+     9496,
+     181697,
+     4791
+    ],
+    [
+     960,
+     9596,
+     183612,
+     4841
+    ],
+    [
+     970,
+     9696,
+     185535,
+     4891
+    ],
+    [
+     980,
+     9796,
+     187488,
+     4941
+    ],
+    [
+     990,
+     9896,
+     189449,
+     4991
+    ],
+    [
+     1000,
+     9996,
+     191420,
+     5041
+    ],
+    [
+     1010,
+     10096,
+     193403,
+     5091
+    ],
+    [
+     1020,
+     10196,
+     195375,
+     5147
+    ],
+    [
+     1030,
+     10296,
+     197339,
+     5198
+    ],
+    [
+     1040,
+     10396,
+     199311,
+     5248
+    ],
+    [
+     1050,
+     10496,
+     201274,
+     5314
+    ],
+    [
+     1060,
+     10596,
+     203236,
+     5364
+    ],
+    [
+     1070,
+     10696,
+     205214,
+     5414
+    ],
+    [
+     1080,
+     10796,
+     207202,
+     5466
+    ],
+    [
+     1090,
+     10896,
+     209184,
+     5520
+    ],
+    [
+     1100,
+     10996,
+     211158,
+     5570
+    ],
+    [
+     1110,
+     11096,
+     213122,
+     5620
+    ],
+    [
+     1120,
+     11098,
+     213167,
+     5621
+    ],
+    [
+     1121,
+     11098,
+     213167,
+     5621
+    ]
+   ],
+   "interior": {
+    "n": 110,
+    "interval_min_s": 10,
+    "interval_max_s": 10,
+    "min_updates": 50,
+    "median_updates": 50.0,
+    "max_updates": 69
+   },
+   "recorded_s": 1109.770724215,
+   "sent_duration_s": 1109.7717262239894
+  },
+  "FinalFieldLive": {
+   "columns": [
+    "elapsed_s",
+    "received_lidar",
+    "received_imu",
+    "updates"
+   ],
+   "counts": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     97,
+     1907,
+     46
+    ],
+    [
+     20,
+     197,
+     3907,
+     96
+    ],
+    [
+     30,
+     297,
+     5908,
+     146
+    ],
+    [
+     40,
+     397,
+     7907,
+     196
+    ],
+    [
+     50,
+     497,
+     9908,
+     246
+    ],
+    [
+     60,
+     597,
+     11908,
+     296
+    ],
+    [
+     70,
+     697,
+     13908,
+     346
+    ],
+    [
+     80,
+     797,
+     15908,
+     396
+    ],
+    [
+     90,
+     897,
+     17908,
+     446
+    ],
+    [
+     100,
+     997,
+     19908,
+     496
+    ],
+    [
+     110,
+     1097,
+     21908,
+     546
+    ],
+    [
+     120,
+     1197,
+     23908,
+     596
+    ],
+    [
+     130,
+     1297,
+     25908,
+     646
+    ],
+    [
+     140,
+     1397,
+     27908,
+     696
+    ],
+    [
+     150,
+     1497,
+     29908,
+     746
+    ],
+    [
+     160,
+     1597,
+     31908,
+     796
+    ],
+    [
+     170,
+     1697,
+     33908,
+     846
+    ],
+    [
+     180,
+     1797,
+     35908,
+     896
+    ],
+    [
+     190,
+     1897,
+     37909,
+     946
+    ],
+    [
+     200,
+     1997,
+     39909,
+     996
+    ],
+    [
+     210,
+     2097,
+     41909,
+     1046
+    ],
+    [
+     220,
+     2197,
+     43907,
+     1096
+    ],
+    [
+     230,
+     2297,
+     45907,
+     1146
+    ],
+    [
+     240,
+     2397,
+     47907,
+     1196
+    ],
+    [
+     250,
+     2497,
+     49907,
+     1246
+    ],
+    [
+     260,
+     2597,
+     51906,
+     1296
+    ],
+    [
+     270,
+     2697,
+     53906,
+     1346
+    ],
+    [
+     280,
+     2797,
+     55904,
+     1396
+    ],
+    [
+     290,
+     2897,
+     57904,
+     1446
+    ],
+    [
+     300,
+     2997,
+     59904,
+     1496
+    ],
+    [
+     310,
+     3097,
+     61904,
+     1546
+    ],
+    [
+     320,
+     3197,
+     63904,
+     1596
+    ],
+    [
+     330,
+     3297,
+     65904,
+     1646
+    ],
+    [
+     340,
+     3397,
+     67904,
+     1696
+    ],
+    [
+     350,
+     3497,
+     69904,
+     1746
+    ],
+    [
+     360,
+     3575,
+     71464,
+     1785
+    ],
+    [
+     364,
+     3575,
+     71464,
+     1785
+    ]
+   ],
+   "interior": {
+    "n": 34,
+    "interval_min_s": 10,
+    "interval_max_s": 10,
+    "min_updates": 50,
+    "median_updates": 50.0,
+    "max_updates": 50
+   },
+   "recorded_s": 357.46640428300003,
+   "sent_duration_s": 357.46707410295494
+  },
+  "FieldSecondLive": {
+   "columns": [
+    "elapsed_s",
+    "received_lidar",
+    "received_imu",
+    "updates"
+   ],
+   "counts": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     95,
+     1869,
+     45
+    ],
+    [
+     20,
+     195,
+     3870,
+     95
+    ],
+    [
+     30,
+     295,
+     5869,
+     145
+    ],
+    [
+     40,
+     395,
+     7870,
+     195
+    ],
+    [
+     50,
+     495,
+     9869,
+     245
+    ],
+    [
+     60,
+     595,
+     11870,
+     295
+    ],
+    [
+     70,
+     695,
+     13870,
+     345
+    ],
+    [
+     80,
+     795,
+     15870,
+     395
+    ],
+    [
+     90,
+     895,
+     17870,
+     445
+    ],
+    [
+     100,
+     995,
+     19870,
+     495
+    ],
+    [
+     110,
+     1095,
+     21870,
+     545
+    ],
+    [
+     120,
+     1195,
+     23870,
+     595
+    ],
+    [
+     130,
+     1295,
+     25870,
+     645
+    ],
+    [
+     140,
+     1395,
+     27870,
+     695
+    ],
+    [
+     150,
+     1495,
+     29870,
+     745
+    ],
+    [
+     160,
+     1595,
+     31870,
+     795
+    ],
+    [
+     170,
+     1695,
+     33870,
+     845
+    ],
+    [
+     180,
+     1795,
+     35870,
+     895
+    ],
+    [
+     190,
+     1895,
+     37870,
+     945
+    ],
+    [
+     200,
+     1995,
+     39870,
+     995
+    ],
+    [
+     210,
+     2095,
+     41870,
+     1045
+    ],
+    [
+     220,
+     2195,
+     43868,
+     1095
+    ],
+    [
+     230,
+     2295,
+     45868,
+     1145
+    ],
+    [
+     240,
+     2395,
+     47868,
+     1195
+    ],
+    [
+     250,
+     2495,
+     49868,
+     1245
+    ],
+    [
+     260,
+     2595,
+     51868,
+     1295
+    ],
+    [
+     270,
+     2695,
+     53868,
+     1345
+    ],
+    [
+     280,
+     2795,
+     55866,
+     1395
+    ],
+    [
+     290,
+     2895,
+     57866,
+     1445
+    ],
+    [
+     300,
+     2995,
+     59866,
+     1495
+    ],
+    [
+     310,
+     3095,
+     61866,
+     1545
+    ],
+    [
+     320,
+     3195,
+     63866,
+     1595
+    ],
+    [
+     330,
+     3295,
+     65866,
+     1645
+    ],
+    [
+     340,
+     3395,
+     67866,
+     1695
+    ],
+    [
+     350,
+     3495,
+     69866,
+     1745
+    ],
+    [
+     360,
+     3575,
+     71464,
+     1785
+    ],
+    [
+     365,
+     3575,
+     71464,
+     1785
+    ]
+   ],
+   "interior": {
+    "n": 34,
+    "interval_min_s": 10,
+    "interval_max_s": 10,
+    "min_updates": 50,
+    "median_updates": 50.0,
+    "max_updates": 50
+   },
+   "recorded_s": 357.46640428300003,
+   "sent_duration_s": 357.4670455279993
+  },
+  "FieldThirdLive": {
+   "columns": [
+    "elapsed_s",
+    "received_lidar",
+    "received_imu",
+    "updates"
+   ],
+   "counts": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     97,
+     1899,
+     46
+    ],
+    [
+     20,
+     197,
+     3900,
+     96
+    ],
+    [
+     30,
+     297,
+     5900,
+     146
+    ],
+    [
+     40,
+     397,
+     7900,
+     196
+    ],
+    [
+     50,
+     497,
+     9900,
+     246
+    ],
+    [
+     60,
+     597,
+     11900,
+     296
+    ],
+    [
+     70,
+     697,
+     13900,
+     346
+    ],
+    [
+     80,
+     797,
+     15900,
+     396
+    ],
+    [
+     90,
+     897,
+     17900,
+     446
+    ],
+    [
+     100,
+     997,
+     19900,
+     496
+    ],
+    [
+     110,
+     1097,
+     21900,
+     546
+    ],
+    [
+     120,
+     1197,
+     23900,
+     596
+    ],
+    [
+     130,
+     1297,
+     25900,
+     646
+    ],
+    [
+     140,
+     1397,
+     27900,
+     695
+    ],
+    [
+     150,
+     1497,
+     29900,
+     745
+    ],
+    [
+     160,
+     1597,
+     31900,
+     796
+    ],
+    [
+     170,
+     1697,
+     33901,
+     845
+    ],
+    [
+     180,
+     1797,
+     35901,
+     895
+    ],
+    [
+     190,
+     1897,
+     37901,
+     946
+    ],
+    [
+     200,
+     1997,
+     39901,
+     996
+    ],
+    [
+     210,
+     2097,
+     41901,
+     1046
+    ],
+    [
+     220,
+     2197,
+     43899,
+     1096
+    ],
+    [
+     230,
+     2297,
+     45899,
+     1146
+    ],
+    [
+     240,
+     2397,
+     47899,
+     1196
+    ],
+    [
+     250,
+     2497,
+     49899,
+     1246
+    ],
+    [
+     260,
+     2597,
+     51898,
+     1296
+    ],
+    [
+     270,
+     2697,
+     53898,
+     1346
+    ],
+    [
+     280,
+     2797,
+     55896,
+     1396
+    ],
+    [
+     290,
+     2897,
+     57896,
+     1446
+    ],
+    [
+     300,
+     2997,
+     59896,
+     1496
+    ],
+    [
+     310,
+     3097,
+     61896,
+     1546
+    ],
+    [
+     320,
+     3197,
+     63896,
+     1596
+    ],
+    [
+     330,
+     3297,
+     65896,
+     1646
+    ],
+    [
+     340,
+     3397,
+     67897,
+     1696
+    ],
+    [
+     350,
+     3497,
+     69897,
+     1746
+    ],
+    [
+     360,
+     3575,
+     71464,
+     1785
+    ],
+    [
+     364,
+     3575,
+     71464,
+     1785
+    ]
+   ],
+   "interior": {
+    "n": 34,
+    "interval_min_s": 10,
+    "interval_max_s": 10,
+    "min_updates": 49,
+    "median_updates": 50.0,
+    "max_updates": 51
+   },
+   "recorded_s": 357.46640428300003,
+   "sent_duration_s": 357.46709207398817
+  }
+ },
+ "clean_vs_observer": {
+  "reference": "X244Five",
+  "same_input": true,
+  "same_settings": true,
+  "same_3d": true,
+  "same_index": true,
+  "same_xyz": true
+ },
+ "hardware": "Intel Core i7-13700, x86-64, isolated Ubuntu 22.04 userland under WSL 2",
+ "rebuild": {
+  "checked_files": 199,
+  "source": "595c3e9bfbeecdd7a9c04cad8ba285633d974dcf6d8891df62cffe4ec44463c7",
+  "builds": {
+   "M244": {
+    "reused": 192,
+    "exact": 198,
+    "rviz_target_excluded": 1,
+    "library": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def"
+   },
+   "M244clean": {
+    "exact": 198,
+    "rviz_target_excluded": 1,
+    "library": "e4271968a1096a356cda1eaf56f8d56bec0a80461ec6ca0392f15279ecef418f"
+   }
+  }
+ },
+ "incremental_vs_clean": {
+  "field": {
+   "digests": {
+    "library_sha256": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "cloud_sha256": "43a5c94116c32474706adaf11e2934d3f95521fad3b0c5387f50b56dab0fce5c",
+    "places_sha256": "6cee89ae056b1c925c1167f75e92d0aec84a279f35928cfe98b070ed3b2b1d12"
+   },
+   "checked": {
+    "places_sha256": true,
+    "cloud_sha256": true,
+    "scene": true,
+    "input_sha256": true,
+    "params_sha256": true,
+    "skip": true,
+    "expected": true,
+    "map_unchanged": true,
+    "same_recording": true,
+    "audit": true,
+    "slam": true,
+    "loc": true,
+    "coordinates": true,
+    "positions": true
+   },
+   "previous_fixes": {
+    "attempted": 1785,
+    "valid": 1785,
+    "max_gap_s": 0.20055389404296875
+   },
+   "comparisons": {
+    "map_common_ms": {
+     "n": 247,
+     "p90_m": 0.0,
+     "largest_m": 0.0,
+     "angle_p90_deg": 0.0
+    },
+    "fix_common_ms": {
+     "n": 1785,
+     "p90_m": 0.0,
+     "largest_m": 0.0,
+     "angle_p90_deg": 0.0
+    },
+    "fix_interpolated": {
+     "n": 1785,
+     "p90_m": 0.0,
+     "largest_m": 0.0
+    }
+   }
+  },
+  "office": {
+   "digests": {
+    "library_sha256": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "cloud_sha256": "367a5c1cd1174301960478d73a4c69f4883fbc072994cc839e0d02126c6dc18d",
+    "places_sha256": "756fb41a67fb44fb8947803f465143296a1fbe85c30777b0bba10265757ee817"
+   },
+   "checked": {
+    "places_sha256": true,
+    "cloud_sha256": true,
+    "scene": true,
+    "input_sha256": true,
+    "params_sha256": true,
+    "skip": true,
+    "expected": true,
+    "map_unchanged": true,
+    "same_recording": true,
+    "audit": true,
+    "slam": true,
+    "loc": true,
+    "coordinates": true,
+    "positions": true
+   },
+   "previous_fixes": {
+    "attempted": 225,
+    "valid": 225,
+    "max_gap_s": 0.2002701759338379
+   },
+   "comparisons": {
+    "map_common_ms": {
+     "n": 38,
+     "p90_m": 0.0,
+     "largest_m": 0.0,
+     "angle_p90_deg": 0.0
+    },
+    "fix_common_ms": {
+     "n": 225,
+     "p90_m": 0.0,
+     "largest_m": 0.0,
+     "angle_p90_deg": 0.0
+    },
+    "fix_interpolated": {
+     "n": 225,
+     "p90_m": 0.0,
+     "largest_m": 0.0
+    }
+   }
+  },
+  "grass2": {
+   "digests": {
+    "library_sha256": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "cloud_sha256": "caab71145aa6a19b811cd319686c0bbce3a5e78e6bb4c5ad89917e1159bf8e54",
+    "places_sha256": "c02099b6f2247560c3ca6c68d2ca360f85faa97b46ca8431ea2ff3ec21580611"
+   },
+   "checked": {
+    "places_sha256": true,
+    "cloud_sha256": true,
+    "scene": true,
+    "input_sha256": true,
+    "params_sha256": true,
+    "skip": true,
+    "expected": true,
+    "map_unchanged": true,
+    "same_recording": true,
+    "audit": true,
+    "slam": true,
+    "loc": false,
+    "coordinates": true,
+    "positions": false
+   },
+   "previous_fixes": {
+    "attempted": 875,
+    "valid": 875,
+    "max_gap_s": 0.30426502227783203
+   },
+   "comparisons": {
+    "map_common_ms": {
+     "n": 249,
+     "p90_m": 0.0,
+     "largest_m": 0.0,
+     "angle_p90_deg": 0.0
+    },
+    "fix_common_ms": {
+     "n": 316,
+     "p90_m": 0.006583184240879815,
+     "largest_m": 0.011911825781881593,
+     "angle_p90_deg": 0.05414968247847797
+    },
+    "fix_interpolated": {
+     "n": 965,
+     "p90_m": 0.03684810218078979,
+     "largest_m": 0.1264852485113661
+    }
+   }
+  },
+  "building1": {
+   "digests": {
+    "library_sha256": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "cloud_sha256": "84b99c57b8613cd68150b8e97b8f1ff273f668069c9ab006b4729341f4185345",
+    "places_sha256": "edba185acea04bbe328d1c9348b027f96e89ba55b8f60075197f0dceab435121"
+   },
+   "checked": {
+    "places_sha256": true,
+    "cloud_sha256": true,
+    "scene": true,
+    "input_sha256": true,
+    "params_sha256": true,
+    "skip": true,
+    "expected": true,
+    "map_unchanged": true,
+    "same_recording": true,
+    "audit": true,
+    "slam": true,
+    "loc": true,
+    "coordinates": true,
+    "positions": false
+   },
+   "previous_fixes": {
+    "attempted": 4406,
+    "valid": 4406,
+    "max_gap_s": 0.30072927474975586
+   },
+   "comparisons": {
+    "map_common_ms": {
+     "n": 1241,
+     "p90_m": 0.0,
+     "largest_m": 0.0,
+     "angle_p90_deg": 0.0
+    },
+    "fix_common_ms": {
+     "n": 4405,
+     "p90_m": 0.005357035466160371,
+     "largest_m": 0.052041766659132585,
+     "angle_p90_deg": 0.07496090053028982
+    },
+    "fix_interpolated": {
+     "n": 4406,
+     "p90_m": 0.005356963072803246,
+     "largest_m": 0.052041766659132585
+    }
+   }
+  },
+  "building2": {
+   "digests": {
+    "library_sha256": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "cloud_sha256": "108bc3a862397578e5b4701d9ebc3eea3a167d61a90f7fd61218e1f090a1177c",
+    "places_sha256": "cb9aee2857db5fd4069d2949c7643504dd33969202bda8e21f2040406998f8bb"
+   },
+   "checked": {
+    "places_sha256": false,
+    "cloud_sha256": false,
+    "scene": true,
+    "input_sha256": true,
+    "params_sha256": true,
+    "skip": true,
+    "expected": true,
+    "map_unchanged": true,
+    "same_recording": true,
+    "audit": true,
+    "slam": false,
+    "loc": false,
+    "coordinates": false,
+    "positions": false
+   },
+   "previous_fixes": {
+    "attempted": 820,
+    "valid": 820,
+    "max_gap_s": 0.3001444339752197
+   },
+   "comparisons": {
+    "map_common_ms": {
+     "n": 260,
+     "p90_m": 5.623537676455825e-07,
+     "largest_m": 0.010842132203510274,
+     "angle_p90_deg": 1.394982389353509e-07
+    },
+    "fix_common_ms": {
+     "n": 755,
+     "p90_m": 0.0051542559118257876,
+     "largest_m": 0.04121352135624685,
+     "angle_p90_deg": 0.06941613736847412
+    },
+    "fix_interpolated": {
+     "n": 816,
+     "p90_m": 0.006612319470409363,
+     "largest_m": 0.17027312906996178
+    }
+   }
+  },
+  "building3": {
+   "digests": {
+    "library_sha256": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "cloud_sha256": "c6a1738374d5f4dd36a992bea9d44b0c20a73dc3cd282665115d4add4e06a167",
+    "places_sha256": "93cf37eba33574af6df9f51eea0694099a493301a4509e57c1bc5a024b029497"
+   },
+   "checked": {
+    "places_sha256": true,
+    "cloud_sha256": true,
+    "scene": true,
+    "input_sha256": true,
+    "params_sha256": true,
+    "skip": true,
+    "expected": true,
+    "map_unchanged": true,
+    "same_recording": true,
+    "audit": true,
+    "slam": true,
+    "loc": true,
+    "coordinates": true,
+    "positions": true
+   },
+   "previous_fixes": {
+    "attempted": 446,
+    "valid": 446,
+    "max_gap_s": 0.30371785163879395
+   },
+   "comparisons": {
+    "map_common_ms": {
+     "n": 140,
+     "p90_m": 0.0,
+     "largest_m": 0.0,
+     "angle_p90_deg": 0.0
+    },
+    "fix_common_ms": {
+     "n": 446,
+     "p90_m": 0.0,
+     "largest_m": 0.0,
+     "angle_p90_deg": 0.0
+    },
+    "fix_interpolated": {
+     "n": 446,
+     "p90_m": 0.0,
+     "largest_m": 0.0
+    }
+   }
+  },
+  "road1": {
+   "digests": {
+    "library_sha256": "d47fef410784a603b21bb152ee999f6ede3578e03c5ffb436bd77b972c063def",
+    "cloud_sha256": "5b0e76364f5b5120c8241166ce002d388bc8e34e890b86bcf6581f608c1f678e",
+    "places_sha256": "bd1b3e1d9cdb1800367799d3194acd35afa42361a939f8ca99f33cbda6ae832c"
+   },
+   "checked": {
+    "places_sha256": true,
+    "cloud_sha256": true,
+    "scene": true,
+    "input_sha256": true,
+    "params_sha256": true,
+    "skip": true,
+    "expected": true,
+    "map_unchanged": true,
+    "same_recording": true,
+    "audit": true,
+    "slam": true,
+    "loc": false,
+    "coordinates": true,
+    "positions": false
+   },
+   "previous_fixes": {
+    "attempted": 6575,
+    "valid": 6575,
+    "max_gap_s": 0.3098278045654297
+   },
+   "comparisons": {
+    "map_common_ms": {
+     "n": 1980,
+     "p90_m": 0.0,
+     "largest_m": 0.0,
+     "angle_p90_deg": 0.0
+    },
+    "fix_common_ms": {
+     "n": 3900,
+     "p90_m": 0.006867712619464785,
+     "largest_m": 0.05622354442970707,
+     "angle_p90_deg": 0.07386115102293977
+    },
+    "fix_interpolated": {
+     "n": 6944,
+     "p90_m": 0.03495294364216729,
+     "largest_m": 0.16429950038367552
+    }
+   }
+  }
+ },
+ "prior_development_run": {
+  "version": "M230",
+  "concurrent_load": true,
+  "slam": {
+   "sent": [
+    11098,
+    213167
+   ],
+   "worker": [
+    11096,
+    213167
+   ],
+   "received": [
+    11096,
+    213167
+   ],
+   "complete_processing": false,
+   "queued_loss": 0,
+   "delay_99_s": 0.00415022530592978,
+   "max_delay_s": 2.927657308988273
+  }
+ }
+}

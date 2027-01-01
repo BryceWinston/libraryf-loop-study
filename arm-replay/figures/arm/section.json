@@ -1,0 +1,29 @@
+{
+ "results": [
+  {
+   "name": "Upstream",
+   "key": "ArmOriginalJ",
+   "total": null,
+   "p90_cm": null,
+   "within5": null
+  },
+  {
+   "name": "M217",
+   "key": "ArmAuditFiveA",
+   "total": 715,
+   "p90_cm": 5.224916815757751,
+   "within5": 631
+  },
+  {
+   "name": "M244",
+   "key": "ArmObserveO",
+   "total": 715,
+   "p90_cm": 1.6685753464698816,
+   "within5": 711
+  }
+ ],
+ "coordinate": "Y",
+ "fixed_tile": -25,
+ "length": 47,
+ "scale": 0.75
+}

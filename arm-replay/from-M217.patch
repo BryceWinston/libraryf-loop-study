@@ -1,0 +1,464 @@
+diff --git a/src/core/lio/laser_mapping.cc b/src/core/lio/laser_mapping.cc
+--- a/src/core/lio/laser_mapping.cc
++++ b/src/core/lio/laser_mapping.cc
+@@ -240,7 +240,27 @@
+         skip_lidar_cnt_++;
+         skip_lidar_cnt_ = skip_lidar_cnt_ % skip_lidar_num_;
+ 
+-        if (skip_lidar_cnt_ != 0 && p_imu_->continuity.lost < .25) {
++        // Interpret the inlier normals as data directions, not just a point count.
++        // On almost planar or sparsely observed surfaces, processing the next
++        // return sooner bounds the time spent on inertial prediction alone.
++        bool weak_support=false;
++        if (options_.is_in_slam_mode_ && skip_lidar_num_==2 && skip_lidar_cnt_!=0 &&
++            !kf_.ConstantVelocity() && effect_feat_num_>0 && effect_feat_num_<=800 &&
++            scan_undistort_->size()<=12000 && corr_norm_.size()>=size_t(effect_feat_num_)) {
++            double xx=0.,xy=0.,yy=0.;
++            for (int j=0;j<effect_feat_num_;++j) {
++                const auto& normal=corr_norm_[j];
++                const double x=normal.x(),y=normal.y();
++                xx+=x*x; xy+=x*y; yy+=y*y;
++            }
++            // The smaller horizontal eigenvalue limits the information available
++            // along the less constrained direction. The thresholds are in units
++            // of independent, horizontal, unit-normal correspondences.
++            const double support=.5*(xx+yy-std::hypot(xx-yy,2.*xy));
++            weak_support=effect_feat_num_<400 || support<12.;
++            if(weak_support)LOG(INFO)<<"shortened inertial interval, inliers "<<effect_feat_num_<<" weak axis "<<support;
++        }
++        if (skip_lidar_cnt_ != 0 && p_imu_->continuity.lost < .25 && !weak_support) {
+             /// 更新UI中的内容
+             if (ui_) {
+                 ui_->UpdateNavState(kf_.GetX());
+diff --git a/src/core/lio/resume_scan.cc b/src/core/lio/resume_scan.cc
+--- a/src/core/lio/resume_scan.cc
++++ b/src/core/lio/resume_scan.cc
+@@ -54,6 +54,118 @@
+         return seen;
+     }
+ };
++// Coarse horizontal correlation only when the normal local seeds are weak.
++// A masked interval may end midway through a turn. A velocity prior alone
++// then biases the first recoverable estimate toward the incoming tangent.
++// Scores are computed from the training split and recent scans only.
++static std::vector<Hypothesis> Correlation(const std::deque<Frame>& recent,const Samples& train,
++                 const Hypothesis& current,const Vec& forward,double dt,bool restricted=false) {
++    constexpr int n=161,c=80;
++    constexpr double bin=.45;
++    using Plane=std::vector<float>;
++    Plane image(n*n,0.f);
++    const Vec origin=recent.back().p;
++    size_t populated=0;
++    for(const auto& f:recent) for(const auto&point:f.points) {
++        const Vec v=point-origin;
++        if(!v.allFinite()||v.z()<-.34||v.z()>6.5||v.head<2>().squaredNorm()>29.*29.) continue;
++        int ix=c+int(std::round(v.x()/bin)),iy=c+int(std::round(v.y()/bin));
++        float value=float(std::min(1.,.58+.38*std::max(-.2,v.z())));
++        if(image[iy*n+ix]<.01f)++populated;
++        image[iy*n+ix]=std::max(image[iy*n+ix],value);
++    }
++    if(populated<62)return {};
++    Plane smoothed(n*n,0.f);
++    for(int i=3;i<n-3;i++)for(int j=3;j<n-3;++j) {
++        float v=image[i*n+j];
++        if(v<.01f)continue;
++        for(int y=-2;y<=2;++y)for(int x=-2;x<=2;++x) {
++            auto &cell=smoothed[(i+y)*n+j+x];
++            cell=std::max(cell,v*float(1./(1.+.72*(x*x+y*y))));
++        }
++    }
++    struct Sample {double x,y;float weight;};
++    std::vector<Sample> elevated;
++    const size_t stride=std::max<size_t>(1,(train.size()+349)/350);
++    double denom=0.;
++    for(size_t i=0;i<train.size();i+=stride) {
++        Vec v=current.r*train[i];
++        double h=v.head<2>().squaredNorm();
++        if(v.z() < -.30||v.z()>6.4||h<2.25||h>23.*23.)continue;
++        float w=float(std::min(1.,.54+.5*std::max(-.2,v.z())))*float(std::min(1.,.5+h*.012));
++        elevated.push_back({v.x(),v.y(),w});
++        denom+=w;
++    }
++    if(elevated.size()<24||denom<10.)return {};
++    struct Peak{int k,x,y;double score;};
++    std::vector<Peak> peaks;
++    struct Probe { int off; float w; };
++    std::vector<Probe> pixels;
++    const double range=restricted ? std::min(1.35,.30+.63*dt)+.04 : std::min(2.85,.72+dt);
++    const int a=int(std::ceil(range/.063));
++    // Search a local patch around the motion forecast. Include zero velocity
++    // if plausible. Reject hypotheses outside the kinematic envelope.
++    const double radius=std::min(5.4,.62+1.26*dt);
++    const int side=int(std::ceil(radius/bin));
++    const int x0=int(std::round(forward.x()/bin)),y0=int(std::round(forward.y()/bin));
++    const double motion=std::min(12.,1.3+4.3*dt);
++    const double sigma=.6+.73*dt;
++    for(int k=-a;k<=a;++k) {
++        const double yaw=k*.063,co=std::cos(yaw),si=std::sin(yaw);
++        // Constant body-speed model for the re-acquisition seed, between
++        // completing a turn early and completing it at the end of the interval.
++        const Mat rel=Eigen::AngleAxisd(yaw,Vec::UnitZ())*current.r*recent.back().r.transpose();
++        const double turn=std::atan2(rel(1,0),rel(0,0));
++        const Vec ddir=Eigen::AngleAxisd(turn,Vec::UnitZ())*forward-forward;
++        pixels.clear();
++        for(const auto&e:elevated){
++            const int x=c+int(std::round((co*e.x-si*e.y)/bin));
++            const int y=c+int(std::round((si*e.x+co*e.y)/bin));
++            if(std::min(x,n-1-x)<std::abs(x0)+side||std::min(y,n-1-y)<std::abs(y0)+side)continue;
++            pixels.push_back({y*n+x,e.weight});
++        }
++        if(pixels.size()<elevated.size()*.7)continue;
++        for(int x=x0-side;x<=x0+side;++x)for(int y=y0-side;y<=y0+side;++y) {
++            const double dx=bin*x-forward.x(),dy=bin*y-forward.y(),d=dx*dx+dy*dy;
++            if(d>radius*radius || (x*x+y*y)*bin*bin>motion*motion)continue;
++            const int shift=y*n+x;
++            double total=0.;
++            for(const auto&t:pixels)total+=t.w*smoothed[t.off+shift];
++            double score=total/denom-.038*d/(sigma*sigma+d);
++            if(restricted) {
++                const double proj=std::clamp((dx*ddir.x()+dy*ddir.y())/
++                    std::max(.02,ddir.head<2>().squaredNorm()),0.,1.);
++                const double vx=dx-proj*ddir.x(),vy=dy-proj*ddir.y();
++                const double distance=vx*vx+vy*vy;
++                const double scale=.28+.30*dt;
++                if (distance>4.*scale*scale) continue;
++                score-=0.15*distance/(distance+scale*scale);
++            }
++            if(score>.11)peaks.push_back({k,x,y,score});
++        }
++    }
++    std::stable_sort(peaks.begin(),peaks.end(),[](auto&a,auto&b){return a.score>b.score;});
++    std::vector<Peak> chosen;
++    std::vector<Hypothesis> guesses;
++    for(const auto&v:peaks) {
++        // Parallel facades and road edges can produce many high votes with
++        // essentially identical heading. Retain at most two variants from
++        // a narrow angular band so turns still reach 3-D verification.
++        int similar=0;
++        for (const auto& p:chosen) if (std::abs(p.k-v.k)<=2) ++similar;
++        if(similar>=2)continue;
++        bool close=false;
++        for(const auto&q:chosen) if(std::abs(v.k-q.k)<=2 &&
++             (v.x-q.x)*(v.x-q.x)+(v.y-q.y)*(v.y-q.y)<=5){close=true;break;}
++        if(close)continue;
++        chosen.push_back(v);
++        Vec p(bin*v.x,bin*v.y,.5*(forward.z()+current.p.z()));
++        guesses.emplace_back(p,Eigen::AngleAxisd(.063*v.k,Vec::UnitZ())*current.r);
++        if(chosen.size()>=10)break;
++    }
++    return guesses;
++}
++
+ double Evaluate(const Index& grid,const Samples& points,const Hypothesis& q,double reach,int& support) {
+     double good=0.,total=0.;
+     support=0;
+@@ -162,42 +274,279 @@
+     std::stable_sort(seeds.begin(),seeds.end(),[](const Hypothesis&a,const Hypothesis&b){return a.score>b.score;});
+     Hypothesis best=baseline;
+     best.score=Evaluate(fine,train,best,.59,count)-deviation(best);
+-    for(size_t i=0;i<std::min(seeds.size(),size_t(5));++i){
+-        Hypothesis q=seeds[i];
++    auto refine=[&](Hypothesis q){
+         for(int j=0;j<5&&Step(wide,train,1.25,q);++j){}
+         for(int j=0;j<6&&Step(fine,train,.62,q);++j){}
+         q.score=Evaluate(fine,train,q,.59,count)-deviation(q);
+         if(q.score>best.score)best=q;
++    };
++    const auto main_count=std::min(seeds.size(),size_t(5));
++    for(size_t i=0;i<main_count;++i)refine(seeds[i]);
++    double arrival=0.,duration=0.;
++    for(size_t i=recent.size()-1;i>0;--i) {
++        const double span=recent[i].stamp-recent[i-1].stamp;
++        if(!(span>.02&&span<.36)||duration+span>.83)break;
++        const Mat change=recent[i].r*recent[i-1].r.transpose();
++        arrival+=std::atan2(change(1,0),change(0,0));
++        duration+=span;
++    }
++    if(duration>.37 && std::abs(arrival)<=.135 &&
++       dt>1.2 && forward.norm()>.75 && best.score+deviation(best)<.25) {
++        // Keep one candidate per possible turning direction at moderate to
++        // full progress. This branch is bounded independently of map duration.
++        std::vector<Mat> directions;
++        for(size_t j=0;j<seeds.size();++j) {
++            const auto& guess=seeds[j];
++            const double pace=guess.p.norm()/forward.norm();
++            if(pace<.60 || pace>1.15)continue;
++            const auto inc=Eigen::AngleAxisd(guess.r*r.transpose()).angle();
++            if(inc<.30)continue;
++            bool skip=false;
++            for(auto& v:directions)if((v-guess.r).squaredNorm()<.035)skip=true;
++            if(skip)continue;
++            directions.push_back(guess.r);
++            if(j>=main_count) {
++                const auto previous=best;
++                refine(guess);
++                // Different orientations can trade motion regularity against
++                // geometric overlap. A supplementary directional search
++                // must not erase a better supported original hypothesis.
++                if(best.score+deviation(best)<previous.score+deviation(previous))
++                    best=previous;
++            }
++            if(directions.size()>=6)break;
++        }
++    }
++    // Only train-set scores are used to decide if a wider search is warranted.
++    const double prev_fit=best.score+deviation(best);
++    const Hypothesis local_solution=best;
++    bool independent=false;
++    const double inc_angle=Eigen::AngleAxisd(best.r*r.transpose()).angle();
++    if(dt>=.63 && (prev_fit<.265 || inc_angle>.24)) {
++        auto extra=Correlation(recent,train,baseline,forward,dt);
++        report.seeds+=int(extra.size());
++        double reference=prev_fit-.26*deviation(best);
++        Hypothesis candidate=best;
++        for (auto trial:extra) {
++            for(int pass=0;pass<3 && Step(wide,train,1.12,trial);++pass){}
++            for(int pass=0;pass<7 && Step(fine,train,.64,trial);++pass){}
++            const double raw=Evaluate(fine,train,trial,.59,count);
++            const double quality=raw-.26*deviation(trial);
++            const bool agreement=prev_fit>.10 && (trial.p-best.p).squaredNorm()<.25 &&
++                    (trial.r-best.r).squaredNorm()<.045;
++            if(quality>reference && count>=48 && (raw>.155 || (agreement && raw>.13))) {
++                reference=quality;
++                candidate=trial;
++            }
++        }
++        const bool consistent=prev_fit>.10 && (candidate.p-best.p).squaredNorm()<.25 &&
++                 (candidate.r-best.r).squaredNorm()<.045;
++        const double gain=std::max(.030,std::min(.060,.20*prev_fit));
++        if(reference>prev_fit-.26*deviation(best)+(consistent?.010:gain)) {
++            best=candidate;
++            independent=true;
++        }
++    }
++    if(!independent && prev_fit<.24 && dt>.70 && recent.size()>=4) {
++        // Require agreement of the recent short angular increments. A rapid
++        // heading change can be absent from every point in the missing span.
++        double covered=0.,turn=0.,absolute=0.;
++        int intervals=0;
++        for(size_t i=recent.size()-1;i>0;--i) {
++            const double t=recent[i].stamp-recent[i-1].stamp;
++            if(!(t>.02&&t<.36)||covered+t>.83)break;
++            const Mat step=recent[i].r*recent[i-1].r.transpose();
++            const double a=std::atan2(step(1,0),step(0,0));
++            turn+=a;absolute+=std::abs(a);covered+=t;++intervals;
++        }
++        if(intervals>=3 && covered>.37 && std::abs(turn)>.135 &&
++           std::abs(turn)>.72*absolute) {
++            const Mat imu=r*tail.r.transpose();
++            const double predicted=std::atan2(imu(1,0),imu(0,0));
++            const double radius=std::min(1.35,.30+.63*dt);
++            // A turn can end early or persist. Provide a bounded family of
++            // tangents, downselect cheaply and then use true 3-D observations.
++            const double reach=std::min(2.50,1.28*dt*std::abs(turn)/covered);
++            std::vector<Hypothesis> proposals;
++            for(double a=.10; a<reach+.035; a+=.063) {
++                const double angle=std::copysign(a,turn);
++                const double yaw=std::remainder(angle-predicted,2.*M_PI);
++                if(std::abs(yaw)>radius)continue;
++                const Mat orientation=Eigen::AngleAxisd(yaw,Vec::UnitZ())*r;
++                const Vec after=Eigen::AngleAxisd(angle,Vec::UnitZ())*forward;
++                for(double mix:{.20,.46,.68,.94})for(double speed:{.45,.72,1.,1.24}){
++                    Hypothesis v(speed*((1.-mix)*forward+mix*after),orientation);
++                    v.score=Evaluate(fine,coarse,v,.88,count);
++                    proposals.push_back(v);
++                }
++            }
++            report.seeds+=int(proposals.size());
++            std::stable_sort(proposals.begin(),proposals.end(),
++                [](const Hypothesis&a,const Hypothesis&b){return a.score>b.score;});
++            std::vector<Hypothesis> retained,solutions;
++            double high=std::max(.14,prev_fit+.035);
++            for(auto q:proposals){
++                bool same=false;
++                for(const auto& t:retained)if((q.p-t.p).norm()<.5&&(q.r-t.r).norm()<.17)same=true;
++                if(same)continue;
++                if(retained.size()>=9)break;
++                retained.push_back(q);
++                for(int j=0;j<9&&Step(fine,train,.74,q);++j){}
++                if(Eigen::AngleAxisd(q.r*r.transpose()).angle()>radius||
++                   (q.p-start).norm()>std::min(11.,.75+3.*dt))continue;
++                const double health=Evaluate(fine,train,q,.59,count);
++                if(health>.10 && count>=42) {
++                    q.score=health; solutions.push_back(q);
++                }
++                if(health>high && count>=42) {
++                    best=q;high=health;independent=true;
++                }
++            }
++            if(independent && solutions.size()>=2) {
++                // The neighborhood search has a finite capture radius. Average
++                // only proposals that agree on the heading and remain in a
++                // single local basin, using the training residual as a weight.
++                Vec position=Vec::Zero(),rotation=Vec::Zero();
++                double sum=0.;int hits=0;
++                for(const auto& q:solutions) {
++                    const Eigen::AngleAxisd angle(q.r*best.r.transpose());
++                    if(q.score<.75*high || std::abs(angle.angle())>.095 ||
++                       (q.p-best.p).norm()>.74)continue;
++                    position+=q.score*q.p;
++                    rotation+=(q.score*angle.angle())*angle.axis();
++                    sum+=q.score;++hits;
++                }
++                if(hits>=2 && sum>0.) {
++                    rotation/=sum;
++                    Mat orientation=best.r;
++                    if(rotation.norm()>1.e-8)
++                        orientation=Eigen::AngleAxisd(rotation.norm(),rotation.normalized())*orientation;
++                    Hypothesis average(position/sum,orientation);
++                    const double quality=Evaluate(fine,train,average,.59,count);
++                    if(count>=42 && quality>=.90*high)best=average;
++                }
++            }
++        }
++    }
++    const bool reverse_mode=best.p.dot(forward)<.28*forward.squaredNorm() &&
++       (best.p-forward).norm()>.50+.30*dt*dt;
++    if(dt>=1.2 && (!independent||reverse_mode) && prev_fit<.25 && forward.head<2>().norm()>.65) {
++        const double limit=std::min(1.35,.30+.63*dt);
++        const int count_yaw=int(std::ceil(limit/.063));
++        const Mat relative=r*tail.r.transpose();
++        const double forecast=std::atan2(relative(1,0),relative(0,0));
++        const double distance=forward.head<2>().norm();
++        const Vec tangent(forward.x()/distance,forward.y()/distance,0.);
++        std::vector<Hypothesis> band;
++        for(int j=-count_yaw;j<=count_yaw;++j) {
++            const double angle=limit*j/count_yaw;
++            const Mat rotation=Eigen::AngleAxisd(angle,Vec::UnitZ())*r;
++            const Vec bearing=Eigen::AngleAxisd(.5*(angle+forecast),Vec::UnitZ())*tangent;
++            const Vec side=Vec::UnitZ().cross(bearing);
++            const double span=std::min(2.5,.40+.67*dt);
++            for(int u=-4;u<=4;++u) {
++                const double length=distance+.25*u*span;
++                if(length<.20)continue;
++                for(int v=-1;v<=1;++v) {
++                    Vec pos=bearing*length+(.34*v*span)*side;
++                    pos.z()=forward.z()*length/distance;
++                    Hypothesis h(pos,rotation);
++                    h.score=Evaluate(fine,coarse,h,.75,count)-.025*std::abs(u)/4.;
++                    band.push_back(h);
++                }
++            }
++        }
++        report.seeds+=int(band.size());
++        std::stable_sort(band.begin(),band.end(),[](const Hypothesis&a,const Hypothesis&b){return a.score>b.score;});
++        std::vector<Hypothesis> selected;
++        double high=prev_fit+.03;
++        for(auto h:band) {
++            if(selected.size()>=10)break;
++            bool near=false;
++            for(const auto&v:selected)if((h.p-v.p).norm()<.49 && (h.r-v.r).squaredNorm()<.032)near=true;
++            if(near)continue;
++            selected.push_back(h);
++            for(int step=0;step<11&&Step(fine,train,.65,h);++step){}
++            const double score=Evaluate(fine,train,h,.59,count);
++            if(score>high && count>=48 && (h.p-start).norm()<=std::min(11.,.75+3.*dt) &&
++                Eigen::AngleAxisd(h.r*r.transpose()).angle()<=limit) {
++                high=score;best=h;independent=true;
++            }
++        }
+     }
+     report.baseline=Evaluate(fine,check,baseline,.59,count);
+-    report.check=Evaluate(fine,check,best,.59,report.inliers);
+-    report.shift=(best.p-start).norm();
+-    report.rotation=Eigen::AngleAxisd(best.r*r.transpose()).angle();
+-    // A repeated fence or planar floor can validate a large backward jump.
+-    // If recent motion is well determined and still fast, require an alternative
+-    // with evidence that the platform could have stopped or reversed.
+-    if(recent.size()>=3 && forward.norm()>.45 && dt<2.5) {
+-        const Vec dir=forward.normalized();
+-        const double speed=forward.norm()/dt;
+-        int support=0,conflict=0;
+-        for(const auto&f:recent){
+-            const double h=tail.stamp-f.stamp;
+-            if(h<.19||h>1.7)continue;
+-            const Vec v=(tail.p-f.p)/h;
+-            const double along=v.dot(dir);
+-            if(along>.68*speed&&along<1.50*speed&&(v-dir*along).norm()<.53)++support;
+-            else ++conflict;
+-        }
+-        const double expected=forward.norm();
+-        const double along=best.p.dot(dir);
+-        const double departure=(best.p-forward).norm();
+-        const bool contradictory=along<.28*expected && departure>.50+.30*dt*dt;
+-        if(support>=2 && conflict<=1 && contradictory) {
+-            return false;
+-        }
+-    }
+-    if(report.inliers<15||report.check<.12||report.check-deviation(best)<report.baseline-deviation(baseline)+.015||
+-       report.shift>std::min(11.,.75+3.*dt)||report.rotation>std::min(1.35,.30+.63*dt))return false;
++    auto eligible=[&](const Hypothesis& solution,bool wide_search) {
++        report.check=Evaluate(fine,check,solution,.59,report.inliers);
++        report.shift=(solution.p-start).norm();
++        report.rotation=Eigen::AngleAxisd(solution.r*r.transpose()).angle();
++        // A repeated fence or planar floor can validate a large backward jump.
++        // If recent motion is well determined and still fast, require an alternative
++        // with evidence that the platform could have stopped or reversed.
++        if(recent.size()>=3 && forward.norm()>.45 && dt<2.5) {
++            const Vec dir=forward.normalized();
++            const double speed=forward.norm()/dt;
++            int support=0,conflict=0;
++            for(const auto&f:recent){
++                const double h=tail.stamp-f.stamp;
++                if(h<.19||h>1.7)continue;
++                const Vec v=(tail.p-f.p)/h;
++                const double along=v.dot(dir);
++                if(along>.68*speed&&along<1.50*speed&&(v-dir*along).norm()<.53)++support;
++                else ++conflict;
++            }
++            const double expected=forward.norm();
++            const double along=solution.p.dot(dir);
++            const double departure=(solution.p-forward).norm();
++            const bool contradictory=along<.28*expected && departure>.50+.30*dt*dt;
++            if(support>=2 && conflict<=1 && contradictory) {
++                return false;
++            }
++        }
++        // Compare the held-out geometry with the predicted pose. A genuine
++        // turn is not expected to keep the original velocity direction.
++        const bool insufficient=wide_search ?
++            (report.inliers<24 || report.check<report.baseline+.054) :
++            (report.check-deviation(solution)<report.baseline-deviation(baseline)+.015);
++        if(report.inliers<15||report.check<.12||insufficient||
++           report.shift>std::min(11.,.75+3.*dt)||report.rotation>std::min(1.35,.30+.63*dt))return false;
++        return true;
++    };
++    if(!eligible(best,independent)) {
++        // A fallback has the same validation as the original local matcher.
++        // Do not publish a partially accepted transform or remove any limit.
++        if (independent && eligible(local_solution,false)) {
++            best=local_solution;
++        } else {
++            const bool contrary=forward.norm()>.45 &&
++                local_solution.p.dot(forward)<.28*forward.squaredNorm() &&
++                (local_solution.p-forward).norm()>.50+.30*dt*dt;
++            if(!contrary || dt<.8)return false;
++            auto relevant=Correlation(recent,train,baseline,forward,dt,true);
++            report.seeds+=int(relevant.size());
++            double quality=0.;
++            for(auto cand:relevant) {
++                for(int i=0;i<3 && Step(wide,train,1.1,cand);++i){}
++                for(int i=0;i<8 && Step(fine,train,.65,cand);++i){}
++                if(Eigen::AngleAxisd(cand.r*r.transpose()).angle()>std::min(1.35,.30+.63*dt) ||
++                   (cand.p-start).norm()>std::min(11.,.75+3.*dt)) continue;
++                if(cand.p.dot(forward)<.28*forward.squaredNorm() &&
++                   (cand.p-forward).norm()>.50+.30*dt*dt)continue;
++                const double value=Evaluate(fine,train,cand,.59,count);
++                if(value>.16 && count>=48 && value>quality) {
++                    quality=value;best=cand;
++                }
++            }
++            // A stop behind a temporal gap violates the constant-velocity
++            // extrapolation. Do not replace strong geometric evidence for
++            // that stop with a worse match that merely fits an old speed.
++            const double previous_check=report.check;
++            const int previous_inliers=report.inliers;
++            if(quality<=0.||!eligible(best,true))return false;
++            const bool support_lost=report.inliers*4<3*previous_inliers;
++            const bool less_accurate=quality<prev_fit && report.check<previous_check;
++            if(support_lost && less_accurate)return false;
++        }
++    }
+     p=tail.p+best.p;r=best.r;return true;
+ }
+ }

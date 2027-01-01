@@ -1,0 +1,21 @@
+{
+ "upstream": "DeepRoboticsLab/lightning-lm-deep-robotics",
+ "base": "9eb9f9381ca5aea8d3d0008a3ca94e6265c9ecbf",
+ "code_from": "https://github.com/DeepRoboticsLab/lightning-lm-deep-robotics/pull/10",
+ "contributor": "wjq0825",
+ "commit": "30852f09cdc5e9df4ce984c6e29e5cb7e7b920e8",
+ "license": "BSD-3-Clause",
+ "program": "M244",
+ "map_sha": "f220087f9dc09fd2f31dc04071f002a9fec457566e51f57f933c632403498801",
+ "layer_sha": "5ea529bbbc1a6b864b3452b3b048ba418800539562b952923451b855235679d7",
+ "verified_source": "85deaf85ea20417e0b5677346957b940ebf2aadc985dc77c7f7bb31534911c31",
+ "implementation": "OpenAI Codex assisted the integration, development, tests and writing.",
+ "submitted": "eb7f193fafdda1f4d89122889bd4009b31a3eb7d",
+ "changes": [
+  "src/core/lio/laser_mapping.cc",
+  "src/core/lio/resume_scan.cc"
+ ],
+ "delta": "640c636b2da620a3dabbb9a98eac62651646421df885c40a2b14b37d3d992a67",
+ "verified_count": 199,
+ "reconstructed_source": "595c3e9bfbeecdd7a9c04cad8ba285633d974dcf6d8891df62cffe4ec44463c7"
+}

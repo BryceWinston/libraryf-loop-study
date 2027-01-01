@@ -1,0 +1,83 @@
+[
+ {
+  "label": "Upstream",
+  "source": "ArmOriginalJ",
+  "cloud": {
+   "cell_m": 0.41,
+   "saturation_count": 16,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 1170621,
+   "density_sha256": "bb12768b113131bd53980932752e7aa78e6d6c7d619aa70d0746ba0cf03bb6ca"
+  },
+  "crop": {
+   "cell_m": 0.16,
+   "saturation_count": 10,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 178660,
+   "density_sha256": "fc010ffb50788ab9c3f40e6ad0c7524d1b646ab54617a9d156c9e65bb98e4ce6"
+  },
+  "keyframes": 688,
+  "map": "8c8d710aa3224abcbe9bfe32fd010f49d66a26c774a40c249190688cf4437400",
+  "views": "7e7603535dc27d2b4c8c03762d030ae40513a95ca6bc7863e2c6b4320362dd36"
+ },
+ {
+  "label": "M217",
+  "source": "ArmAuditFiveA",
+  "cloud": {
+   "cell_m": 0.41,
+   "saturation_count": 16,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 1133672,
+   "density_sha256": "e0790fc028081b5c75f58eb218c7fd33657f24c51d1e758c7b554d1dd03df513"
+  },
+  "crop": {
+   "cell_m": 0.16,
+   "saturation_count": 10,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 181998,
+   "density_sha256": "23f05784f252823b327be44ffcf7da243b70965759ea9f4f3cce76b5dd4645d9"
+  },
+  "keyframes": 712,
+  "map": "4f6a8946cfec36c35640cffadd6ebb874c795a690651f7b1f706714d2e3fd772",
+  "views": "f1f3d9c703076141baea5fd8af342c67514441cca16354538db2042f429a5cb4"
+ },
+ {
+  "label": "M244",
+  "source": "ArmObserveO",
+  "cloud": {
+   "cell_m": 0.41,
+   "saturation_count": 16,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 1099103,
+   "density_sha256": "751a7101213af7e12121f6ccd2360cb10b76ddf82a5f11875299291d3438990e"
+  },
+  "crop": {
+   "cell_m": 0.16,
+   "saturation_count": 10,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 185353,
+   "density_sha256": "3abc0b842abc35b6f63362cc5c354107a1558ca6f14b1f40c8c254752b137a67"
+  },
+  "keyframes": 695,
+  "map": "7854b374b0a0d425b631d0f7be34c9c53f8dd821fd4e0fa1856274e4343ba712",
+  "views": "3ab4c0b96e61638548087fadf166eb62f4c0cb44f26fcc399eae14c62787499e"
+ }
+]

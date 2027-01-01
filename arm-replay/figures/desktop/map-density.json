@@ -1,0 +1,83 @@
+[
+ {
+  "label": "Upstream",
+  "source": "LBStock5",
+  "cloud": {
+   "cell_m": 0.41,
+   "saturation_count": 16,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 1293073,
+   "density_sha256": "7a413ff3cb0a60a0ec0ff3cc64403ada51c3f03f41fabf38e163102f5e1c5226"
+  },
+  "crop": {
+   "cell_m": 0.16,
+   "saturation_count": 10,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 152388,
+   "density_sha256": "42e3aaabd68e475cb13845c371be2556bf1402cb6acb29d09e60a0a86ce9c473"
+  },
+  "keyframes": 792,
+  "map": "a1c79d9c20b7a3b4d01126c0ea9c3a1293754339f9a04d121b73587f86f68c29",
+  "views": "79d70b6fc88bc5c3b0befc3ff4da79ba836a4a6055f600b80eb454a43920d71c"
+ },
+ {
+  "label": "M217",
+  "source": "LB217c",
+  "cloud": {
+   "cell_m": 0.41,
+   "saturation_count": 16,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 1096855,
+   "density_sha256": "56feb970fb6f91ac0fb27be90f7ac92cfc6fa7227392a0ba6d8a116b4bb66e13"
+  },
+  "crop": {
+   "cell_m": 0.16,
+   "saturation_count": 10,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 187887,
+   "density_sha256": "b9a5bbde45a8afb2947f954d9450fcb0494791b2460d3962c5308dc3d769b512"
+  },
+  "keyframes": 695,
+  "map": "de812dd6b16a8ccbc614da5d6f45927719a691ba34ccca04d99ebd76df7ae96d",
+  "views": "d1f0edce2d6390111265551011f04c1711daed160db5319aea11841340199b85"
+ },
+ {
+  "label": "M244",
+  "source": "X244Five",
+  "cloud": {
+   "cell_m": 0.41,
+   "saturation_count": 16,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 1102279,
+   "density_sha256": "57c9f2565a51436098cc6f5f97b7c353db93909a9568e38ff8884a0c890c0aad"
+  },
+  "crop": {
+   "cell_m": 0.16,
+   "saturation_count": 10,
+   "shape": [
+    1000,
+    1000
+   ],
+   "included": 189519,
+   "density_sha256": "ca1cd536f3ef0ea0f0504a1af7ed7492f252668b68012bac88311881f6b8a0d8"
+  },
+  "keyframes": 695,
+  "map": "aca15a79cbd8e1e46d26512238d79dcca3f78129fcfcdc41f1a2f76dfbfdd9ad",
+  "views": "59f10d6d88cfcece61daa275597ddd5f3a7e706d264cceef3f5b2ab2cc3ac890"
+ }
+]
